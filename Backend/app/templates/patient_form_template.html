@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Patient Export</title>
+  <style>
+    @page { margin: 24mm 18mm; }
+    html, body { height: 100%; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      color: #222;
+      position: relative;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    /* Watermark (data-URI passed from backend) */
+    .pdf-watermark {
+      position: fixed;
+      inset: 0;
+      background: url('{{ logo_data_uri }}') no-repeat center center;
+      background-size: 70%;
+      opacity: 0.07;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .page { position: relative; z-index: 1; }
+
+    h1 { color: #2a4b8d; margin: 0 0 8px 0; }
+    h2 { color: #2a4b8d; margin: 18px 0 8px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    td, th { border: 1px solid #ccc; padding: 8px; text-align: left; font-size: 13px; }
+    th { background: #f3f6ff; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      vertical-align: middle;
+      margin-left: 8px;
+      border: 1px solid #d9dfe7;
+    }
+    .badge.completed { background:#eaf7ea; color:#1c6b1c; border-color:#bfe3bf; }
+    .badge.incomplete { background:#fff3f3; color:#8a2d2d; border-color:#e08d8d; }
+  </style>
+</head>
+<body>
+  <div class="pdf-watermark"></div>
+  <div class="page">
+    <h1>Patient Form Export</h1>
+    <p><b>Name:</b> {{ patient.name }}</p>
+    <p><b>Email:</b> {{ patient.email }}</p>
+    <p><b>Location:</b> {{ patient.location }}</p>
+
+    <h2>Assigned Forms</h2>
+    <table>
+      <thead>
+        <tr><th>Form Title</th><th>Status</th><th>Completed On</th></tr>
+      </thead>
+      <tbody>
+        {% for f in forms %}
+        <tr>
+          <td>{{ f.title }}</td>
+          <td>
+            {% if (f.status or '')|lower == 'completed' %}
+              <span class="badge completed">Completed</span>
+            {% else %}
+              <span class="badge incomplete">Incomplete</span>
+            {% endif %}
+          </td>
+          <td>{{ f.completed_on or f.submitted_at or "-" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

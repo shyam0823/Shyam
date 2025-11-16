@@ -1,0 +1,11 @@
+# k8s/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: webapp-config
+data:
+  VITE_API_BASE_URL: "http://backend:8000/api"
+  DJANGO_SETTINGS_MODULE: "app.settings.prod"
+  N8N_HOST: "n8n"
+  N8N_PORT: "5678"
+  N8N_PROTOCOL: "http"
