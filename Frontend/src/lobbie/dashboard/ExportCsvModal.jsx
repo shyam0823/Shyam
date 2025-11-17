@@ -112,8 +112,28 @@ function ExportCsvModal({
     return payload;
   };
 
+  // Helper: add timestamp so downloads always appear as new (latest) in the browser tray
+  const withTimestamp = (name, fallbackExt = ".zip") => {
+    const stamp = new Date()
+      .toISOString()
+      .replace(/[-:T]/g, "")
+      .replace(/\..+/, ""); // e.g., 20251106_101530 -> 20251106 101530
+    const safeStamp = stamp; // already digits
+
+    // ensure we have an extension
+    let base = name || (opts.includeAnswers ? "forms-export.zip" : "forms-export.csv");
+    const dot = base.lastIndexOf(".");
+    const ext = dot > -1 ? base.slice(dot) : fallbackExt;
+    const stem = dot > -1 ? base.slice(0, dot) : base;
+
+    // Avoid double-stamping when server already sends a timestamp
+    if (/-\d{8}\d{6}$/.test(stem)) return `${stem}${ext}`;
+    return `${stem}-${safeStamp}${ext}`;
+  };
+
   // Call Flask backend and download CSV/ZIP
   const handleCreateCsv = async () => {
+    if (isDownloading) return; // small guard against double-clicks
     setError("");
     setIsDownloading(true);
     try {
@@ -122,30 +142,45 @@ function ExportCsvModal({
       const res = await axios.post(
         "https://gia-xosi.onrender.com/exports/forms/csv",
         payload,
-        { responseType: "blob" }
+        {
+          responseType: "blob",
+          // Make sure we never get a cached response
+          headers: {
+            "Cache-Control": "no-cache, no-store, max-age=0",
+            Pragma: "no-cache",
+          },
+          // Add a cache-buster query param too (even though it's POST)
+          params: { t: Date.now() },
+        }
       );
 
       // Extract filename from header (CSV or ZIP)
       const disposition = res.headers["content-disposition"] || "";
-      let filename = opts.includeAnswers
-        ? "forms-export.zip"
-        : "forms-export.csv";
-      const match = disposition.match(
-        /filename\*=UTF-8''([^;]+)|filename="?([^"]+)"?/i
-      );
+      let filename = opts.includeAnswers ? "forms-export.zip" : "forms-export.csv";
+      const match = disposition.match(/filename\*=UTF-8''([^;]+)|filename="?([^"]+)"?/i);
       if (match) filename = decodeURIComponent(match[1] || match[2]);
 
+      // Always stamp so the browser shows it as a brand-new file in the tray
+      filename = withTimestamp(filename, opts.includeAnswers ? ".zip" : ".csv");
+
       const blob = new Blob([res.data], {
-        type: res.headers["content-type"] || (opts.includeAnswers ? "application/zip" : "text/csv"),
+        type:
+          res.headers["content-type"] ||
+          (opts.includeAnswers ? "application/zip" : "text/csv"),
       });
 
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
+      const url = URL.createObjectURL(blob);
+      a.href = url;
       a.download = filename;
+      a.style.display = "none";
       document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(a.href);
-      a.remove();
+      // a.remove() before revoke sometimes cancels in older browsers; schedule cleanup
+      setTimeout(() => {
+        URL.revokeObjectURL(url);
+        a.remove();
+      }, 0);
 
       onClose?.();
     } catch (err) {

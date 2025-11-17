@@ -1,12 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import "./LoginPage.css";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
+import "./ForgotPasswordPage.css";
 
-// Base URL to your Flask server (no trailing slash)
-//const API = "http://127.0.0.1:5000/";
-const isDevlopment = import.meta.env.MODE === "development"
-const myBaseUrl = isDevlopment? import.meta.env.VITE_API_BASE_URL : import.meta.env.VITE_API_BASE_URL_DEPLOY
+// Base URL decided by env (no trailing slash)
+const isDevlopment = import.meta.env.MODE === "development";
+const myBaseUrl = isDevlopment
+  ? import.meta.env.VITE_API_BASE_URL
+  : import.meta.env.VITE_API_BASE_URL_DEPLOY;
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState(
@@ -14,6 +16,7 @@ export default function ForgotPasswordPage() {
   );
   const [otp, setOtp] = useState("");
   const [newPassword, setNewPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [step, setStep] = useState(email ? 2 : 1);
   const [msg, setMsg] = useState("");
   const [loading, setLoading] = useState(false);
@@ -22,11 +25,14 @@ export default function ForgotPasswordPage() {
   const timerRef = useRef(null);
   const navigate = useNavigate();
 
-  // Endpoints (always use the AUTO one)
   const SEND_OTP_URL = `${myBaseUrl}/forgot-password/auto`;
-  const VERIFY_URL   = `${myBaseUrl}/forgot-password/verify`;
+  const VERIFY_URL = `${myBaseUrl}/forgot-password/verify`;
+
+  // UI should always be 60 seconds regardless of server
+  const OTP_TTL = 60;
 
   const countdownActive = useMemo(() => secondsLeft > 0, [secondsLeft]);
+  const isDanger = countdownActive && secondsLeft <= 10; // last 10s → red
 
   const startCountdown = (expiryEpochSec) => {
     const tick = () => {
@@ -49,7 +55,23 @@ export default function ForgotPasswordPage() {
     };
   }, []);
 
-  // --- robust OTP sender (works for new OTP and cooldown responses) ---
+  // Prevent duplicate auto-send when entering step 2
+  const autoSentRef = useRef(false);
+
+  const handleCancel = () => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+    setSecondsLeft(0);
+    setOtp("");
+    setNewPassword("");
+    setMsg("");
+    sessionStorage.removeItem("fp_email");
+    setStep(1);
+    autoSentRef.current = false;
+  };
+
   const sendOtp = async () => {
     if (!email) {
       setMsg("Please enter your email.");
@@ -58,42 +80,44 @@ export default function ForgotPasswordPage() {
     setLoading(true);
     setMsg("");
     try {
-      const res = await axios.post(SEND_OTP_URL, { email: email.trim().toLowerCase() });
+      const res = await axios.post(SEND_OTP_URL, {
+        email: email.trim().toLowerCase(),
+      });
 
-      // Robust expiry handling
+      // Clamp expiry to exactly 60 seconds for UI
       const now = Math.floor(Date.now() / 1000);
       let exp = Number(res.data?.server_expiry_epoch || 0);
       if (!exp || exp <= now) {
-        const ei = Number(res.data?.expires_in || 60);
-        exp = now + (isFinite(ei) ? ei : 60);
+        exp = now + OTP_TTL;
+      } else {
+        exp = Math.min(exp, now + OTP_TTL);
       }
-      if (exp <= now) exp = now + 1; // guard for tiny clock skews
-
       startCountdown(exp);
 
       const saved = (res.data?.email || email).trim().toLowerCase();
       setEmail(saved);
       sessionStorage.setItem("fp_email", saved);
       setStep(2);
+
       setMsg(res.data?.message || "OTP sent.");
     } catch (err) {
-      const m =
-        err?.response?.data?.message ||
-        err?.message ||
-        "Failed to send OTP";
-      setMsg(m);
+      const status = err?.response?.status;
+      const backendMsg =
+        err?.response?.data?.message || err?.message || "Failed to send OTP";
+      setMsg(status === 404 ? "User does not exist" : backendMsg);
+      setStep(1);
     } finally {
       setLoading(false);
     }
   };
 
-  // Auto-send when landing on step 2 with an email and no active timer
   useEffect(() => {
-    if (step === 2 && email && !countdownActive) {
+    if (step === 2 && email && !countdownActive && !autoSentRef.current) {
+      autoSentRef.current = true;
       sendOtp();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step, email]);
+  }, [step, email, countdownActive]);
 
   const handleSendOtp = async (e) => {
     e.preventDefault();
@@ -101,7 +125,7 @@ export default function ForgotPasswordPage() {
   };
 
   const handleResend = async () => {
-    if (countdownActive) return; // hard block while active
+    if (countdownActive) return;
     await sendOtp();
   };
 
@@ -109,10 +133,7 @@ export default function ForgotPasswordPage() {
     e.preventDefault();
     setMsg("");
 
-    if (!countdownActive) {
-      setMsg("OTP expired. Please resend and try again.");
-      return;
-    }
+    // Allow verifying even if the client timer is 0; backend checks expiry
     if (otp.length !== 6) {
       setMsg("Enter the 6-digit OTP.");
       return;
@@ -125,20 +146,22 @@ export default function ForgotPasswordPage() {
     setLoading(true);
     try {
       const res = await axios.post(VERIFY_URL, {
-        email: (sessionStorage.getItem("fp_email") || email).trim().toLowerCase(),
+        email: (sessionStorage.getItem("fp_email") || email)
+          .trim()
+          .toLowerCase(),
         otp: String(otp || "").trim(),
         new_password: newPassword,
       });
 
       setMsg(res.data?.message || "Password updated.");
-      //Redirect to login after success
       setTimeout(() => {
         sessionStorage.removeItem("fp_email");
         navigate("/login", { replace: true });
       }, 900);
     } catch (err) {
       const r = err?.response;
-      const m = r?.data?.message || r?.statusText || err?.message || "Network Error";
+      const m =
+        r?.data?.message || r?.statusText || err?.message || "Network Error";
       setMsg(m);
     } finally {
       setLoading(false);
@@ -146,35 +169,48 @@ export default function ForgotPasswordPage() {
   };
 
   const resendDisabled = loading || countdownActive || !email;
-  const verifyDisabled = loading || !countdownActive || otp.length !== 6 || !newPassword;
+  // Enable when we have 6 digits & password present; ignore countdown here
+  const verifyDisabled = loading || otp.length !== 6 || !newPassword;
 
   return (
-    <div className="login-container">
-      <div className="login-box">
+    <div className="forgot-container">
+      <div className="forgot-box">
         <h2>Forgot Password</h2>
         {msg && <p style={{ marginTop: 8, textAlign: "center" }}>{msg}</p>}
 
         {step === 1 && (
-          <form onSubmit={handleSendOtp} className="login-form">
+          <form onSubmit={handleSendOtp} className="forgot-form">
             <div className="form-group">
               <label htmlFor="fp-email">Email</label>
               <input
                 type="email"
                 id="fp-email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value.trim().toLowerCase())}
+                onChange={(e) =>
+                  setEmail(e.target.value.trim().toLowerCase())
+                }
                 placeholder="Enter your email"
                 required
               />
             </div>
-            <button className="login-btn" disabled={loading}>
-              {loading ? "Sending..." : "Send OTP"}
-            </button>
+
+            <div className="button-row">
+              <button
+                type="button"
+                className="forgot-btn secondary"
+                onClick={() => navigate("/login")}
+              >
+                Cancel
+              </button>
+              <button className="forgot-btn" disabled={loading}>
+                {loading ? "Sending..." : "Send OTP"}
+              </button>
+            </div>
           </form>
         )}
 
         {step === 2 && (
-          <form onSubmit={handleVerify} className="login-form">
+          <form onSubmit={handleVerify} className="forgot-form">
             <div className="form-group">
               <label>Email</label>
               <input type="email" value={email} readOnly required />
@@ -191,53 +227,96 @@ export default function ForgotPasswordPage() {
                 placeholder="6-digit code"
                 inputMode="numeric"
                 maxLength={6}
-                pattern="\d{6}"
+                pattern="[0-9]{6}"
                 required
               />
+              {otp.length > 0 && otp.length < 6 && (
+                <p style={{ marginTop: 4, fontSize: "0.8rem", color: "#ef4444" }}>
+                  Enter all 6 digits.
+                </p>
+              )}
             </div>
 
-            <div className="form-group">
+            <div className="form-group password-group">
               <label htmlFor="newpass">New Password</label>
-              <input
-                type="password"
-                id="newpass"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="Enter new password"
-                minLength={6}
-                required
-              />
+              <div className="password-wrapper">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  id="newpass"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="Enter new password"
+                  minLength={6}
+                  required
+                />
+                {showPassword ? (
+                  <FaEyeSlash
+                    className="eye-icon"
+                    onClick={() => setShowPassword(false)}
+                    title="Hide password"
+                  />
+                ) : (
+                  <FaEye
+                    className="eye-icon"
+                    onClick={() => setShowPassword(true)}
+                    title="Show password"
+                  />
+                )}
+              </div>
             </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "8px 0 16px" }}>
-              <span>
-                {countdownActive
-                  ? `OTP expires in ${String(Math.floor(secondsLeft / 60)).padStart(2, "0")}:${String(
-                      secondsLeft % 60
-                    ).padStart(2, "0")}`
-                  : "OTP expired"}
-              </span>
+            {/* Timer + Resend styled like Cancel/Verify; last 10s turns red */}
+            <div className="button-row">
               <button
                 type="button"
-                className="login-btn"
-                style={{
-                  padding: "6px 10px",
-                  fontSize: 14,
-                  opacity: resendDisabled ? 0.5 : 1,
-                  pointerEvents: resendDisabled ? "none" : "auto",
-                }}
+                className="forgot-btn secondary countdown"
+                style={
+                  isDanger
+                    ? {
+                        background: "#ef4444",
+                        color: "#fff",
+                        border: "1px solid #ef4444",
+                        boxShadow: "0 6px 16px rgba(239,68,68,0.25)",
+                        opacity: 1, // keep visible even though disabled
+                        cursor: "default",
+                      }
+                    : { opacity: 1, cursor: "default" }
+                }
+                disabled
+                aria-disabled="true"
+                aria-live="polite"
+              >
+                {countdownActive
+                  ? `OTP expires in ${String(Math.floor(secondsLeft / 60)).padStart(
+                      2,
+                      "0"
+                    )}:${String(secondsLeft % 60).padStart(2, "0")}`
+                  : "OTP expired"}
+              </button>
+
+              <button
+                type="button"
+                className="forgot-btn"
                 onClick={handleResend}
                 disabled={resendDisabled}
                 aria-disabled={resendDisabled}
-                title={countdownActive ? "Please wait for the timer to finish" : "Resend OTP"}
               >
                 RESEND OTP
               </button>
             </div>
 
-            <button className="login-btn" disabled={verifyDisabled}>
-              {loading ? "Verifying..." : "VERIFY & UPDATE"}
-            </button>
+            <div className="button-row">
+              <button
+                type="button"
+                className="forgot-btn secondary"
+                onClick={handleCancel}
+              >
+                Cancel
+              </button>
+              <button className="forgot-btn" disabled={verifyDisabled}>
+                {loading ? "Verifying..." : "Verify & Update"}
+              </button>
+            </div>
           </form>
         )}
       </div>

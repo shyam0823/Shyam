@@ -2,9 +2,6 @@ import React, { useState, useEffect } from "react";
 import {
   fetchLocations,
   createLocation,
-  updateLocation,
-  deleteLocation,
-  fetchLocation,
 } from "../../api/LocationAPi.js";
 import "./LocationSettings.css";
 
@@ -12,7 +9,7 @@ function LocationSettings() {
   const [activeTab, setActiveTab] = useState("active");
   const [showForm, setShowForm] = useState(false);
 
-  const [form, setForm] = useState({
+  const emptyForm = {
     name: "",
     phone: "",
     timezone: "",
@@ -24,16 +21,14 @@ function LocationSettings() {
     state: "",
     zip_code: "",
     is_active: true,
-  });
-
+  };
+  const [form, setForm] = useState(emptyForm);
   const [locations, setLocations] = useState([]);
 
-  //  Fetch from backend on mount
   useEffect(() => {
     fetchLocations()
       .then((data) => {
-        // normalize all responses
-        const normalized = data.map((loc) => ({
+        const normalized = (data || []).map((loc) => ({
           ...loc,
           is_active: Boolean(loc.is_active),
         }));
@@ -44,41 +39,20 @@ function LocationSettings() {
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
-    setForm({ ...form, [name]: type === "checkbox" ? checked : value });
+    setForm((f) => ({ ...f, [name]: type === "checkbox" ? checked : value }));
   };
 
-  // Save to backend
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      let newLocation = await createLocation(form);
-
-      // normalize response from backend
-      newLocation = {
-        ...newLocation,
-        is_active: Boolean(newLocation.is_active),
-      };
-
-      setLocations((prev) => [newLocation, ...prev]); // add to top
+      // Backend returns the full inserted row now
+      const created = await createLocation(form);
+      setLocations((prev) => [{ ...created, is_active: Boolean(created.is_active) }, ...prev]);
       setShowForm(false);
-
-      // reset form
-      setForm({
-        name: "",
-        phone: "",
-        timezone: "",
-        schedule_start: "",
-        schedule_end: "",
-        address: "",
-        apartment_suite: "",
-        city: "",
-        state: "",
-        zip_code: "",
-        is_active: true,
-      });
+      setForm(emptyForm);
     } catch (error) {
       console.error("Error creating location:", error);
-      alert("Failed to save location to backend");
+      alert(error?.message || "Failed to save location");
     }
   };
 
@@ -91,7 +65,6 @@ function LocationSettings() {
         </button>
       </div>
 
-      {/* Tabs */}
       <div className="location-filters">
         <label className="radio-label">
           <input
@@ -113,7 +86,6 @@ function LocationSettings() {
         </label>
       </div>
 
-      {/* Table */}
       <table className="location-table">
         <thead>
           <tr>
@@ -124,24 +96,19 @@ function LocationSettings() {
         </thead>
         <tbody>
           {locations
-            .filter((loc) =>
-              activeTab === "active" ? loc.is_active : !loc.is_active
-            )
+            .filter((loc) => (activeTab === "active" ? loc.is_active : !loc.is_active))
             .map((loc) => (
               <tr key={loc.id}>
                 <td>{loc.name}</td>
                 <td>{loc.is_active ? <span className="tick">&#10003;</span> : ""}</td>
                 <td>
-                  <a href="#" className="edit-link">
-                    edit location
-                  </a>
+                  <a href="#" className="edit-link">edit location</a>
                 </td>
               </tr>
             ))}
         </tbody>
       </table>
 
-      {/* Overlay Form */}
       {showForm && (
         <div className="modal-overlay">
           <form className="location-form" onSubmit={handleSubmit}>
@@ -164,22 +131,12 @@ function LocationSettings() {
 
             <div className="form-row">
               <label>Schedule Start</label>
-              <input
-                type="time"
-                name="schedule_start"
-                value={form.schedule_start}
-                onChange={handleChange}
-              />
+              <input type="time" name="schedule_start" value={form.schedule_start} onChange={handleChange} />
             </div>
 
             <div className="form-row">
               <label>Schedule End</label>
-              <input
-                type="time"
-                name="schedule_end"
-                value={form.schedule_end}
-                onChange={handleChange}
-              />
+              <input type="time" name="schedule_end" value={form.schedule_end} onChange={handleChange} />
             </div>
 
             <div className="form-row">
@@ -189,11 +146,7 @@ function LocationSettings() {
 
             <div className="form-row">
               <label>Apartment/Suite</label>
-              <input
-                name="apartment_suite"
-                value={form.apartment_suite}
-                onChange={handleChange}
-              />
+              <input name="apartment_suite" value={form.apartment_suite} onChange={handleChange} />
             </div>
 
             <div className="form-row">
@@ -213,20 +166,13 @@ function LocationSettings() {
 
             <div className="form-row checkbox-row">
               <label>
-                <input
-                  type="checkbox"
-                  name="is_active"
-                  checked={form.is_active}
-                  onChange={handleChange}
-                />
+                <input type="checkbox" name="is_active" checked={form.is_active} onChange={handleChange} />
                 Active
               </label>
             </div>
 
             <div className="button-row">
-              <button type="button" onClick={() => setShowForm(false)}>
-                Cancel
-              </button>
+              <button type="button" onClick={() => setShowForm(false)}>Cancel</button>
               <button type="submit">Save Location</button>
             </div>
           </form>

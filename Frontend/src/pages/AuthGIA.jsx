@@ -6,6 +6,8 @@ import "./AuthGIA.css";
 
 import giaLogo from "../assets/gia-logo.png";
 import doctorImg from "../assets/doctor.png";
+import PhoneInput from "react-phone-input-2";
+import "react-phone-input-2/lib/style.css";
 
 export default function AuthGIA({ onLogin, onRegister }) {
   const [mode, setMode] = useState("signin");
@@ -36,20 +38,6 @@ export default function AuthGIA({ onLogin, onRegister }) {
     setForm((p) => ({ ...p, [name]: type === "checkbox" ? checked : value }));
   };
 
-  // ---------- helpers ----------
-  const decodeRoleFromJWT = (tok) => {
-    try {
-      const [, p] = (tok || "").split(".");
-      const json = JSON.parse(atob(p.replace(/-/g, "+").replace(/_/g, "/")));
-      return String(json?.role || json?.role_group || "").trim().toLowerCase();
-    } catch {
-      return "";
-    }
-  };
-  const canonicalRole = (r) =>
-    String(r || "").trim().toLowerCase() === "admin" ? "admin" : "user";
-  // -----------------------------
-
   const submit = async (e) => {
     e.preventDefault();
     if (loading) return;
@@ -70,19 +58,19 @@ export default function AuthGIA({ onLogin, onRegister }) {
         if (token) localStorage.setItem("token", token);
         if (resp?.user) localStorage.setItem("user", JSON.stringify(resp.user));
 
-        // compute role robustly
-        const role = canonicalRole(
-          resp?.user?.role_group ??
-            resp?.user?.RoleGroup ??
-            resp?.user?.role ??
-            resp?.user?.Role ??
-            decodeRoleFromJWT(token) ??
-            "user"
-        );
+        const role =
+          String(
+            resp?.user?.role_group ||
+              resp?.user?.RoleGroup ||
+              resp?.user?.role ||
+              resp?.user?.Role ||
+              ""
+          )
+            .trim()
+            .toLowerCase() || "user";
 
         localStorage.setItem("role", role);
-        const to = resp?.redirect_url ?? (role === "admin" ? "/dash" : "/customer");
-        nav(to, { replace: true });
+        nav(role === "admin" ? "/dash" : "/customer", { replace: true });
       } else {
         // If role is admin, verify admin code
         if (form.role_group === "admin" && form.admin_code !== "Admin1234") {
@@ -114,28 +102,8 @@ export default function AuthGIA({ onLogin, onRegister }) {
 
         if (!ok) throw new Error(resp?.message || "Registration failed");
 
-        // if backend returns redirect_url/token/user/role, navigate immediately
-        if (resp?.redirect_url || resp?.token || resp?.user || resp?.role) {
-          const token = resp?.token || resp?.access_token;
-          if (token) localStorage.setItem("token", token);
-          if (resp?.user) localStorage.setItem("user", JSON.stringify(resp.user));
-
-          const role = canonicalRole(
-            resp?.role ??
-              resp?.user?.role_group ??
-              resp?.user?.role ??
-              decodeRoleFromJWT(token) ??
-              form.role_group
-          );
-
-          localStorage.setItem("role", role);
-          const to = resp?.redirect_url ?? (role === "admin" ? "/dash" : "/customer");
-          nav(to, { replace: true });
-        } else {
-          // fallback: switch to sign-in as before
-          setMode("signin");
-          window.history.replaceState(null, "", "/login");
-        }
+        setMode("signin");
+        window.history.replaceState(null, "", "/login");
 
         setForm({
           email: "",
@@ -248,15 +216,23 @@ export default function AuthGIA({ onLogin, onRegister }) {
                   </Field>
 
                   <Field label="Mobile Number">
-                    <Input
-                      name="mobile_number"
-                      type="tel"
-                      placeholder="9876543210"
+                    <PhoneInput
+                      country="in"
                       value={form.mobile_number}
-                      onChange={onChange}
-                      required
-                    />
-                  </Field>
+                      onChange={(phone) => {
+                        setForm((prev) => ({
+                          ...prev,
+                          mobile_number: phone,
+                        }));
+                 }}
+                 inputProps={{
+                   name: "mobile_number",
+                   required: true,
+                   placeholder: "9876543210",
+                }}
+             />
+           </Field>
+
 
                   <Field label="Role Group">
                     <Select

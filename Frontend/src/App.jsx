@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
-import { useSearch } from "./context/SearchContext.jsx";
 import "./theme/typography-and-inputs.css";
 import { loadSavedCustomerTheme } from "./Customer/theme.js"; //  customer themes
 import { loadSavedTheme } from "./theme.js";                  //  admin themes (added)
@@ -32,12 +31,18 @@ import UsersSettings from "./lobbie/settings/UsersSettings.jsx";
 import AddUserForm from "./lobbie/settings/AddUserForm.jsx";
 import FormEditor from "./lobbie/settings/FormEditor.jsx";
 import EditUserPage from "./lobbie/settings/EditUserPage.jsx";
+import Data from "./lobbie/settings/Data.jsx";
+import TemplateCreator from "./lobbie/settings/TemplateCreator.jsx";
+
+// Billing page
+import BillingPage from "./lobbie/dashboard/BillingPage.jsx";
 
 // Auth pages (GIA tabbed UI with logo + theme-aware colors)
 import AuthGIA from "./pages/AuthGIA.jsx";
 import LogoutPage from "./pages/LogoutPage.jsx";
 import HomePage from "./homepage/HomePage.jsx";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage.jsx";
+import Protectedroute from "./pages/Protectedroute1.jsx";
 
 // APIs
 import { loginUser } from "./api/LoginApi.js";
@@ -50,7 +55,6 @@ import FormPrintView from "./lobbie/forms/FormPrintView.jsx";
 
 // Other Pages
 import FeedbackDemo from "./lobbie/FeedbackDemo.jsx";
-import TemplateCreator from "./lobbie/settings/TemplateCreator.jsx";
 import CustomerAppointment from "./Customer/CustomerAppointment.jsx";
 import CustomerPage from "./Customer/CustomerPage.jsx";
 import CustomerLayout from "./Customer/CustomerPageLayout.jsx";
@@ -60,7 +64,10 @@ import MedicalHistory from "./pages/MedicalHistory.jsx";
 import ProfilePage from "./pages/ProfilePage.jsx";
 
 // Correct Uploader import
-import Uploader from "./lobbie/settings/Uploader.jsx";
+import DataPage from "./lobbie/settings/Data.jsx"; // note: alias to avoid name clash
+
+// GLOBAL USAGE HEARTBEAT (fires /api/usage/ping from every page)
+import UsageHeartbeat from "./lobbie/components/UsageHeartbeat.jsx";
 
 function App() {
   const [searchText, setSearchText] = useState("");
@@ -80,6 +87,9 @@ function App() {
 
   return (
     <Router>
+      {/* Mount once so time tracking works across the whole app */}
+      <UsageHeartbeat intervalMs={60000} />
+
       <SearchProvider>
         <ExportProvider>
           <Routes>
@@ -94,7 +104,14 @@ function App() {
             <Route path="/profile" element={<ProfilePage />} />
 
             {/* Customer Portal */}
-            <Route path="/customer" element={<CustomerLayout />}>
+            <Route
+              path="/customer"
+              element={
+                <Protectedroute allowedRoles={["user"]}>
+                  <CustomerLayout />
+                </Protectedroute>
+              }
+            >
               <Route index element={<CustomerPage customerId={91} />} />
               <Route path="appointment" element={<CustomerAppointment customerId={91} />} />
               <Route path="forms" element={<AssignedForms />} />
@@ -107,19 +124,28 @@ function App() {
             {/* Public patient form routes */}
             <Route path="/form/:formId" element={<PatientForm />} />
             <Route path="/form-editor/:formId" element={<FormEditor />} />
-            <Route path="/forms-list" element={<PatientFormsList />} />
+            <Route path="/forms/:formId/edit" element={<FormEditor />} /> {/* legacy alias */}
+            <Route path="/forms" element={<PatientFormsList />} />        {/* show all forms */}
+            <Route path="/forms-list" element={<PatientFormsList />} />   {/* alias */}
             <Route path="/print/forms/:formId" element={<FormPrintView />} />
 
             {/* Admin/Dashboard routes */}
-            <Route path="/forms/:formId/edit" element={<FormEditor />} />
-            <Route path="dash" element={<Layout onSearch={setSearchText} />}>
-              <Route index element={<LobbieDashboard />} context={{ searchText }} />
-              <Route path="dashboard" element={<AnalyticsPage />} context={{ searchText }} />
+            <Route
+              path="dash"
+              element={
+                <Protectedroute allowedRoles={["admin"]}>
+                  <Layout onSearch={setSearchText} />
+                </Protectedroute>
+              }
+            >
+              <Route index element={<LobbieDashboard />} />
+              <Route path="dashboard" element={<AnalyticsPage />} />
               <Route path="forms" element={<FormsPage />} />
               <Route path="signature" element={<SignaturePage />} />
               <Route path="send-forms" element={<SendForms />} />
               <Route path="appointments" element={<AppointmentManager />} />
 
+              {/* Settings (has its own sidebar) */}
               <Route path="settings" element={<SettingsLayout />}>
                 <Route index element={<SettingsAccount />} />
                 <Route path="account" element={<SettingsAccount />} />
@@ -134,8 +160,11 @@ function App() {
                 <Route path="users" element={<UsersSettings />} />
                 <Route path="users/add" element={<AddUserForm />} />
                 <Route path="users/:id/edit" element={<EditUserPage />} />
-                  <Route path="uploader" element={<Uploader />} />
+                <Route path="data" element={<Data />} />
               </Route>
+
+              {/* FULL PAGE BILLING — not nested inside settings */}
+              <Route path="billing" element={<BillingPage />} />
             </Route>
 
             {/* Feedback */}

@@ -20,12 +20,19 @@ const toYMD = (d) => {
   return `${y}-${m}-${day}`;
 };
 
+/** "HH:MM" (24h) for current local time */
+const nowHHMM = () => {
+  const n = new Date();
+  const hh = String(n.getHours()).padStart(2, "0");
+  const mm = String(n.getMinutes()).padStart(2, "0");
+  return `${hh}:${mm}`;
+};
+
 /** Pretty print "YYYY-MM-DD" → "Nov 11, 2025" (timezone-safe) */
 const pretty = (ymd) => {
   if (!ymd) return "—";
   const m = ymd.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m) {
-    // Fallback: try Date parse for other shapes
     const d = new Date(ymd);
     if (!Number.isNaN(d.getTime())) {
       return d.toLocaleDateString("en-US", {
@@ -37,12 +44,40 @@ const pretty = (ymd) => {
     return ymd;
   }
   const [, y, mm, dd] = m;
-  const d = new Date(Number(y), Number(mm) - 1, Number(dd)); // local-safe construction
+  const d = new Date(Number(y), Number(mm) - 1, Number(dd));
   return d.toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
     year: "numeric",
   });
+};
+
+/**
+ * Returns true only if the chosen slot is >= NOW.
+ *  - dateYMD: "YYYY-MM-DD"
+ *  - timeHHMM: "HH:MM" (24h). If blank/undefined, we'll allow any time on a future date,
+ *    but require a non-past time when date === today.
+ */
+const isTimeSlotBookable = (dateYMD, timeHHMM) => {
+  if (!dateYMD) return false;
+
+  const now = new Date();
+  const todayYMD = toYMD(now);
+
+  // Future date → always OK (even if no time yet)
+  if (dateYMD > todayYMD) return true;
+
+  // Past date → never OK
+  if (dateYMD < todayYMD) return false;
+
+  // Today: need time and it must be >= now
+  if (!timeHHMM || !/^\d{2}:\d{2}$/.test(timeHHMM)) return false;
+
+  const [H, M] = timeHHMM.split(":").map((n) => parseInt(n, 10));
+  if (Number.isNaN(H) || Number.isNaN(M)) return false;
+
+  const slot = new Date(now.getFullYear(), now.getMonth(), now.getDate(), H, M, 0, 0);
+  return slot.getTime() >= now.getTime();
 };
 
 const AppointmentManager = () => {
@@ -63,6 +98,30 @@ const AppointmentManager = () => {
   const [cancelTargetId, setCancelTargetId] = useState(null);
   const [cancelTargetName, setCancelTargetName] = useState("");
 
+  // === Single-open dropdown menu control (UI only) ===
+  const [openMenuId, setOpenMenuId] = useState(null);
+  const toggleMenu = (id) => setOpenMenuId((prev) => (prev === id ? null : id));
+  const closeMenu = () => setOpenMenuId(null);
+
+  // Close menu on outside click / ESC
+  useEffect(() => {
+    const handleClick = () => setOpenMenuId(null);
+    const handleKey = (e) => { if (e.key === "Escape") setOpenMenuId(null); };
+    window.addEventListener("click", handleClick);
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      window.removeEventListener("click", handleClick);
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, []);
+
+  // Lock body scroll while any modal is open (UI polish)
+  useEffect(() => {
+    const anyModal = showCancel || showPostpone || showForm;
+    document.body.style.overflow = anyModal ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [showCancel, showPostpone, showForm]);
+
   useEffect(() => {
     fetchAppointments();
   }, []);
@@ -71,27 +130,103 @@ const AppointmentManager = () => {
   const fetchAppointments = async () => {
     try {
       const data = await getAppointmentsApi();
-      // Normalize backend fields → always keep appointmentDate/time in camelCase
-      const normalized = (data || []).map((app) => ({
-        ...app,
-        id: app.id ?? app.AppointmentID, // safety
-        appointmentDate: app.AppointmentDate || app.appointmentDate, // "YYYY-MM-DD"
-        appointmentTime: app.AppointmentTime || app.appointmentTime, // "HH:MM:SS"
-        status: app.Status || app.status || "confirmed",
-        purpose: app.purpose || "Regular appointment",
-        PatientName: app.PatientName || app.patientName,
-        PhoneNumber: app.PhoneNumber || app.phoneNumber,
-      }));
+
+      console.log("📥 Raw appointments from backend:", data);
+
+      const normalized = (data || []).map((app, i) => {
+        // Stable UI-only fallback id (does NOT change DB)
+        const fallbackId = [
+          "tmp",
+          app.id ?? app.AppointmentID ?? app.appointment_id ?? "",
+          app.patient_name || app.Patient_name || app.PatientName || app.name || app.patient_fullname || "unknown",
+          app.appointment_date || app.appointmentDate || app.Appointment_date || app.AppointmentDate || "",
+          app.appointment_time || app.appointmentTime || app.Appointment_time || app.AppointmentTime || "",
+          i
+        ].join("-");
+
+        return {
+          id:
+            app.id ??
+            app.AppointmentID ??
+            app.appointment_id ??
+            fallbackId,
+
+          appointment_date:
+            app.appointment_date ||
+            app.appointmentDate ||
+            app.Appointment_date ||
+            app.AppointmentDate ||
+            "",
+
+          appointmen_time:
+            app.appointment_time ||
+            app.appointmentTime ||
+            app.Appointment_time ||
+            app.AppointmentTime ||
+            "",
+
+          status: app.status || app.Status || "confirmed",
+          purpose: app.purpose || "Regular appointment",
+
+          PatientName:
+            app.patient_name ||
+            app.Patient_name ||
+            app.PatientName ||
+            app.name ||
+            app.patient_fullname ||
+            "Unknown",
+
+          PhoneNumber:
+            app.phone_number ||
+            app.Phone_number ||
+            app.PhoneNumber ||
+            app.Phone_Nmuber ||
+            "",
+        };
+      });
+
+      console.log("🆔 IDs:", normalized.map(a => a.id));
+      console.log("✅ Normalized appointments:", normalized);
       setAppointments(normalized);
     } catch (error) {
       console.error("❌ Failed to fetch appointments:", error);
     }
   };
 
-  // Add new appointment
+  // Guard: can we book on the currently selected day?
+  const todayYMD = toYMD(new Date());
+  const selectedDateStr = toYMD(selectedDate);
+  const canBookOnSelectedDate = selectedDateStr >= todayYMD;
+
+  // Add new appointment (with validation against past)
   const addAppointment = async (appointment) => {
     try {
-      await addAppointmentApi(appointment);
+      const dateYMD =
+        appointment?.appointment_date ||
+        appointment?.AppointmentDate ||
+        selectedDateStr;
+
+      let timeHHMM =
+        appointment?.appointment_time ||
+        appointment?.AppointmentTime ||
+        appointment?.time ||
+        "";
+
+      // Normalize "HH:MM:SS" → "HH:MM"
+      if (timeHHMM.length === 8 && timeHHMM.includes(":")) {
+        timeHHMM = timeHHMM.slice(0, 5);
+      }
+
+      if (!isTimeSlotBookable(dateYMD, timeHHMM)) {
+        alert("You can only book an appointment for now or a future time.");
+        return;
+      }
+
+      await addAppointmentApi({
+        ...appointment,
+        appointment_date: dateYMD,
+        appointment_time: timeHHMM,
+      });
       await fetchAppointments();
       setShowForm(false);
     } catch (error) {
@@ -102,16 +237,25 @@ const AppointmentManager = () => {
 
   // Open cancel modal
   const openCancel = (id) => {
+    closeMenu(); // close menu before modal
     const target = appointments.find((a) => a.id === id);
     setCancelTargetId(id);
-    setCancelTargetName(target?.PatientName || target?.patientName || "");
+    setCancelTargetName(target?.patient_name || target?.patientName || "");
     setShowCancel(true);
   };
 
   // Confirm cancel (DELETE in backend)
   const confirmCancel = async () => {
     try {
-      await cancelAppointmentApi(cancelTargetId);
+      if (!cancelTargetId) return;
+      const numericId = Number(cancelTargetId);
+      if (Number.isNaN(numericId)) {
+        console.error("❌ Invalid cancel ID:", cancelTargetId);
+        alert("Cannot cancel unsaved appointment (invalid ID).");
+        return;
+      }
+      console.log("🗑️ Cancelling appointment ID:", numericId);
+      await cancelAppointmentApi(numericId);
       setAppointments((prev) => prev.filter((app) => app.id !== cancelTargetId));
       setShowCancel(false);
     } catch (error) {
@@ -129,9 +273,12 @@ const AppointmentManager = () => {
 
   // Open postpone modal with prefilled values
   const openPostpone = (id) => {
+    closeMenu(); // close menu before modal
     const cur = appointments.find((a) => a.id === id);
-    const currentDate = cur?.appointmentDate || cur?.AppointmentDate || toYMD(new Date());
-    const rawTime = cur?.appointmentTime || cur?.AppointmentTime || "09:00:00";
+    const currentDate =
+      cur?.appointment_date || cur?.AppointmentDate || toYMD(new Date());
+    const rawTime =
+      cur?.appointment_time || cur?.AppointmentTime || "09:00:00";
     const currentTime = rawTime.length === 8 ? rawTime.slice(0, 5) : rawTime;
 
     setPostponeTargetId(id);
@@ -139,13 +286,32 @@ const AppointmentManager = () => {
     setShowPostpone(true);
   };
 
-  // Submit postpone to backend
-  const submitPostpone = async ({ appointmentDate, appointmentTime, reason }) => {
+  // Submit postpone to backend (with validation)
+  const submitPostpone = async ({ appointment_date, appointment_time, reason }) => {
     try {
       if (!postponeTargetId) return;
-      await postponeAppointmentApi(postponeTargetId, {
-        appointmentDate,             // "YYYY-MM-DD"
-        appointmentTime,             // "HH:MM" or "HH:MM:SS"
+      const numericId = Number(postponeTargetId);
+      if (Number.isNaN(numericId)) {
+        console.error("❌ Invalid postpone ID:", postponeTargetId);
+        alert("Cannot reschedule unsaved appointment (invalid ID).");
+        return;
+      }
+
+      // normalize time to HH:MM
+      let timeHHMM = appointment_time || "";
+      if (timeHHMM.length === 8 && timeHHMM.includes(":")) {
+        timeHHMM = timeHHMM.slice(0, 5);
+      }
+
+      if (!isTimeSlotBookable(appointment_date, timeHHMM)) {
+        alert("You can only reschedule to now or a future time.");
+        return;
+      }
+
+      console.log("📅 Postponing appointment ID:", numericId);
+      await postponeAppointmentApi(numericId, {
+        appointment_date,             // "YYYY-MM-DD"
+        appointment_time: timeHHMM,   // "HH:MM"
         reason: reason || "",
       });
       setShowPostpone(false);
@@ -159,19 +325,25 @@ const AppointmentManager = () => {
 
   // Filter by local date string (NO new Date on backend date)
   const getAppointmentsForDate = (date) => {
-    const dateString = toYMD(date); // exact local day the user clicked
+    const dateString = toYMD(date);
     return appointments.filter(
-      (app) => (app.appointmentDate || app.AppointmentDate) === dateString
+      (app) => (app.appointment_date || app.AppointmentDate) === dateString
     );
   };
-
-  const selectedDateStr = toYMD(selectedDate);
 
   const getTotalAppointments = () => appointments.length;
   const getUrgentCases = () =>
     appointments.filter((app) => String(app.status).toLowerCase() === "urgent").length;
-  const getTodaysAppointments = () =>
-    getAppointmentsForDate(selectedDate).length;
+  const getTodaysAppointments = () => getAppointmentsForDate(selectedDate).length;
+
+  // open the form only if selected date is not in the past
+  const handleOpenNew = () => {
+    if (!canBookOnSelectedDate) {
+      alert("You cannot schedule appointments in the past.");
+      return;
+    }
+    setShowForm(true);
+  };
 
   return (
     <div className="appointment-manager">
@@ -180,7 +352,10 @@ const AppointmentManager = () => {
         <p>Doctor Appointment Management System</p>
         <button
           className="new-appointment-btn"
-          onClick={() => setShowForm(true)}
+          onClick={handleOpenNew}
+          disabled={!canBookOnSelectedDate}
+          title={!canBookOnSelectedDate ? "Past dates cannot be booked" : "Create a new appointment"}
+          style={!canBookOnSelectedDate ? { opacity: 0.6, cursor: "not-allowed" } : undefined}
         >
           + New Appointment
         </button>
@@ -229,10 +404,13 @@ const AppointmentManager = () => {
           </h3>
           <AppointmentList
             appointments={getAppointmentsForDate(selectedDate)}
-            onDelete={openCancel}           //  opens cancel modal
+            onDelete={openCancel}            // opens cancel modal
             onUpdate={updateAppointment}
             onPostpone={openPostpone}        // opens modal → PUT postpone
-            onAdd={() => setShowForm(true)}  // enables +Schedule button in empty state
+            onAdd={handleOpenNew}            // guarded: disables past booking
+            openMenuId={openMenuId}          // single-open control (UI)
+            onToggleMenu={toggleMenu}
+            onCloseMenu={closeMenu}
           />
         </div>
       </div>
@@ -243,6 +421,10 @@ const AppointmentManager = () => {
           onSubmit={addAppointment}
           onClose={() => setShowForm(false)}
           selectedDate={selectedDate}
+          /** Hints for form (safe if the component ignores them) */
+          minDate={todayYMD}
+          minTime={selectedDateStr === todayYMD ? nowHHMM() : "00:00"}
+          disallowPast
         />
       )}
 
@@ -253,6 +435,9 @@ const AppointmentManager = () => {
         onSubmit={submitPostpone}
         currentDate={postponePrefill.date}
         currentTime={postponePrefill.time}
+        /** Hints for modal (safe if ignored) */
+        minDate={todayYMD}
+        minTime={postponePrefill.date === todayYMD ? nowHHMM() : "00:00"}
       />
 
       {/* Cancel Modal */}
@@ -260,7 +445,7 @@ const AppointmentManager = () => {
         show={showCancel}
         onClose={() => setShowCancel(false)}
         onConfirm={confirmCancel}
-        patientName={cancelTargetName}
+        patient_name={cancelTargetName}
       />
     </div>
   );

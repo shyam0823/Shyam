@@ -1,178 +1,190 @@
-/* ---------------- Panel ---------------- */
+/* FILE: src/lobbie/DetailView.css */
+
+:root {
+  --panel: #f5f8ff;
+  --brand-a: #0ea5e9;
+  --brand-b: #0284c7;
+  --bg: #ffffff;
+  --border: #e6eef9;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --primary-contrast: #ffffff;
+  --shadow: 0 8px 30px rgba(14, 45, 90, 0.06);
+}
+
+/* Use the entire content column — don't center to a small card */
 .detail-view.forms-like.wide {
-  max-width: 1450px;
-  margin: 16px auto 32px;
-  padding: 10px 10px 18px;
-  background: var(--panel); /* #f5f8ff */
-  border-radius: 16px;
-  box-shadow: var(--shadow); /* 0 6px 22px ... */
+  width: 1250px;
+  max-width: none;
+  margin: 12px 0 32px 0;
+  padding: 14px;
+  background: var(--panel);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
   font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
-/* Title matches your style */
+/* Title */
 .detail-view.forms-like h2 {
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  margin: 8px 10px 12px;
-  background: linear-gradient(90deg, var(--brand-a), var(--brand-b));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  margin: 4px 6px 16px;
+  color: var(--text);
 }
 
-/* ---------------- Top Patients table ---------------- */
+/* Table base */
 .detail-view .patients-table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  background: color-mix(in srgb, var(--brand-b) 6%, var(--panel)); /* #eaf2ff */
-  border-radius: 12px;
+  background: transparent;
+  border-radius: 8px;
   overflow: hidden;
   table-layout: fixed;
 }
 
-.detail-view .patients-table thead th,
-.detail-view .patients-table tbody td {
-  vertical-align: middle;
-}
-
-/* Header */
+/* Header (sticky) */
 .detail-view .patients-table thead th {
-  background: var(--brand-a); /* #0f2e8a */
+  background: linear-gradient(90deg, var(--brand-a), var(--brand-b));
   color: var(--primary-contrast);
   font-weight: 600;
   padding: 12px 14px;
   font-size: 14px;
-  letter-spacing: .2px;
   position: sticky;
   top: 0;
-  z-index: 2;
+  z-index: 4;
 }
-.detail-view .patients-table thead th:first-child { border-top-left-radius: 12px; }
-.detail-view .patients-table thead th:last-child  { border-top-right-radius: 12px; }
+
+/* Rounded corners on header */
+.detail-view .patients-table thead th:first-child { border-top-left-radius: 8px; }
+.detail-view .patients-table thead th:last-child  { border-top-right-radius: 8px; }
 
 /* Body cells */
 .detail-view .patients-table tbody td {
-  padding: 10px 14px;
+  padding: 12px 14px;
   font-size: 14px;
-  color: var(--text); /* #0f172a */
-  border-bottom: 1px solid color-mix(in srgb, var(--brand-b) 15%, var(--border)); /* #dbe7ff */
-  background: color-mix(in srgb, var(--brand-b) 4%, var(--bg)); /* #f2f7ff */
+  color: var(--text);
+  border-bottom: 1px solid rgba(13, 71, 161, 0.06);
+  background: var(--bg);
   text-align: start;
 }
+
+/* Zebra rows */
 .detail-view .patients-table tbody tr:nth-child(even) td {
-  background: color-mix(in srgb, var(--brand-b) 8%, var(--bg)); /* #e9f2ff */
-}
-.detail-view .patients-table tbody tr:hover td {
-  background: color-mix(in srgb, var(--brand-b) 14%, var(--bg)); /* #dce9ff */
+  background: color-mix(in srgb, var(--brand-b) 4%, var(--bg));
 }
 
-/* ---------- Alignment fixes ---------- */
+/* Hover */
+.detail-view .patients-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--brand-b) 10%, var(--bg));
+}
+
+/* First column (checkbox) narrow */
 .patients-table thead th:first-child,
 .patients-table tbody td:first-child {
   text-align: center;
-  padding-left: 0;
-  padding-right: 0;
-  width: 32px;
+  width: 36px;
+  padding-left: 8px;
+  padding-right: 8px;
 }
 
+/* Name column spacing */
 .patients-table thead th:nth-child(2),
 .patients-table tbody td:nth-child(2) {
   padding-left: 12px !important;
   padding-right: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Patient name cell layout (caret + name) */
+/* Patient name cell */
 .patient-cell {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  white-space: nowrap;
+  gap: 8px;
   cursor: pointer;
-  padding-left: 0;
 }
 .caret {
-  width: 8px;
-  height: 8px;
-  border-right: 2px solid var(--primary-strong); /* #0b1f66 */
-  border-bottom: 2px solid var(--primary-strong);
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid rgba(6, 30, 78, 0.9);
+  border-bottom: 2px solid rgba(6, 30, 78, 0.9);
   transform: rotate(-45deg);
   transition: transform 0.15s ease;
 }
 .caret.open { transform: rotate(45deg); }
-.patient-name { font-weight: 700; color: var(--primary-strong); line-height: 1.2; }
+.patient-name { font-weight: 700; color: rgba(6,30,78,0.95); }
 
-/* “Forms” count lighter */
-.patients-table td:nth-child(3) {
-  color: var(--text-muted); /* #475569 */
-  font-weight: 500;
-}
+/* Forms count lighter */
+.patients-table td:nth-child(3) { color: var(--text-muted); font-weight: 600; }
 
-/* -------- Nested sub-table ---------- */
+/* Nested subtable wrapper */
 .subtable-row td { background: transparent !important; border: none; padding-top: 0; }
-
 .subtable-wrapper {
-  margin: 10px 12px 14px;
-  border-radius: 12px;
+  margin: 10px 6px 14px;
+  border-radius: 10px;
   overflow: hidden;
-  background: color-mix(in srgb, var(--brand-b) 6%, var(--panel)); /* #f0f4ff */
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-b) 20%, var(--border)); /* #d6e4ff */
+  background: color-mix(in srgb, var(--brand-b) 6%, var(--panel));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-b) 14%, var(--border));
 }
 
-.forms-subtable {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-}
-
+/* Forms subtable */
+.forms-subtable { width: 100%; border-collapse: separate; border-spacing: 0; }
 .forms-subtable thead th {
-  background: color-mix(in srgb, var(--brand-a) 85%, black); /* dark inner header like #163a9b */
+  background: color-mix(in srgb, var(--brand-b) 80%, black);
   color: var(--primary-contrast);
   font-weight: 600;
   padding: 12px 16px;
-  font-size: 14px;
+  font-size: 13px;
 }
 .forms-subtable tbody td {
-  background: color-mix(in srgb, var(--brand-b) 6%, var(--bg)); /* #eef4ff */
+  background: color-mix(in srgb, var(--brand-b) 4%, var(--bg));
   padding: 12px 16px;
-  border-bottom: 1px solid color-mix(in srgb, var(--brand-b) 20%, var(--border)); /* #d6e4ff */
-  font-size: 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--brand-b) 12%, var(--border));
+  font-size: 13px;
 }
 .forms-subtable tbody tr:nth-child(even) td {
-  background: color-mix(in srgb, var(--brand-b) 10%, var(--bg)); /* #e8f0ff */
+  background: color-mix(in srgb, var(--brand-b) 8%, var(--bg));
 }
 
 /* Status colors */
-.status-complete   { color: var(--success, #0a7a28); font-weight: 600; }
-.status-incomplete { color: var(--warning, #9a3412); font-weight: 600; }
+.status-complete   { color: #0a7a28; font-weight: 700; }
+.status-incomplete { color: #b45309; font-weight: 700; }
 
-/* Pill buttons like screenshot */
-.subtable-actions { display: flex; gap: 10px; }
-
+/* Pill buttons for actions */
+.subtable-actions { display:flex; gap:10px; align-items:center; }
 .pill-btn {
-  min-width: 120px;
-  padding: 8px 16px;
+  min-width: 110px;
+  padding: 8px 14px;
   border-radius: 999px;
-  font-size: 14px;
-  font-weight: 600;
   cursor: pointer;
-  transition: all .2s ease;
+  font-weight: 600;
 }
-
-/* Outline */
 .pill-outline {
-  background: color-mix(in srgb, var(--brand-b) 10%, var(--panel)); /* #e6f0ff */
-  color: var(--brand-a); /* #0f2e8a */
-  border: 1.5px solid color-mix(in srgb, var(--brand-b) 45%, var(--border)); /* #5aa3ff */
+  background: transparent;
+  color: var(--brand-b);
+  border: 1.2px solid color-mix(in srgb, var(--brand-b) 40%, var(--border));
 }
-.pill-outline:hover {
-  background: color-mix(in srgb, var(--brand-b) 18%, var(--panel)); /* #d8e9ff */
-}
-
-/* Solid */
 .pill-solid {
-  background: linear-gradient(135deg, var(--brand-a), var(--brand-b)); /* #2a73ff → #00c2ff */
+  background: linear-gradient(135deg, var(--brand-a), var(--brand-b));
   color: var(--primary-contrast);
   border: none;
 }
-.pill-solid:hover { filter: brightness(0.95); }
+
+/* Responsive: stack columns on narrow screens */
+@media (max-width: 920px) {
+  .patients-table thead { display: none; }
+  .patients-table, .patients-table tbody, .patients-table tr, .patients-table td { display:block; width:100%; }
+  .patients-table tr { margin-bottom: 14px; }
+  .patients-table td { text-align: right; padding-left: 50%; position: relative; }
+  .patients-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 14px;
+    width: 45%;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+}

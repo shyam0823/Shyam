@@ -16,11 +16,51 @@
 }
 
 /* ============ Root ============ */
-.appointment-manager{
-  padding:20px;
-  background:var(--bg);
-  min-height:100vh;
-  font-family:"Segoe UI", Roboto, sans-serif;
+/* Each appointment card should manage its own dropdown */
+.appointment-manager .appointment-card {
+  position: relative;
+  overflow: visible !important;
+  z-index: 1;
+  margin-bottom: 1.25rem; /* spacing between cards */
+}
+
+/* Overlay: positioned directly below the three-dot button */
+.appointment-manager .mini-overlay {
+  position: absolute;
+  top: 100%; /* just below the trigger button */
+  right: 0;
+  z-index: 9999;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  padding: 0.5rem 0;
+  min-width: 220px;
+  animation: dropdownFade 0.2s ease-out;
+}
+
+/* Optional small arrow to connect overlay to button */
+.appointment-manager .mini-overlay::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 20px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  transform: rotate(45deg);
+  box-shadow: -1px -1px 1px rgba(0, 0, 0, 0.05);
+}
+
+/* Smooth open animation */
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ============ Header ============ */
@@ -93,6 +133,8 @@
   border:1.5px solid var(--line); border-radius:10px; margin-bottom:12px; background:var(--surface);
   transition:transform .2s;
 }
+
+
 .appointment-card:hover{ transform:translateY(-2px); }
 
 .appointment-time{ display:flex; flex-direction:column; align-items:center; gap:5px; }
@@ -381,8 +423,8 @@
 
   border: none;
   height: 42px;                         /* equal consistent pill height */
-  padding: 0 24px;                      /* even horizontal padding */
-  border-radius: 999px;                 /* true pill shape */
+  padding: 0 80px;                      /* even horizontal padding */
+  border-radius: 1200px;                 /* true pill shape */
 
   font-size: 15px;
   font-weight: 700;
@@ -473,4 +515,151 @@
 .mini-overlay .mini-overlay__item--danger .mini-overlay__icon {
   background: color-mix(in srgb, #dc2626 12%, white) !important;
   color:#dc2626 !important;
+}
+/* --- Overlay & popover fixes (append at end of file) --- */
+
+/* 1) Make sure nothing clips overlays */
+.appointment-manager,
+.appointments-section,
+.appointment-card {
+  overflow: visible !important;
+}
+
+/* 2) Give cards a baseline stacking level so overlays can sit above */
+.appointment-card {
+  position: relative;      /* creates a positioning context for menus */
+  z-index: 1;
+}
+
+/* 3) The three-dots menu/popover that shows "Postpone / Cancel" */
+.appointment-card .action-menu,
+.appointment-card .appointment-actions-menu,
+.appointment-card .dropdown,
+.appointment-card .popover,
+.appointment-card [role="menu"] {
+  position: absolute;      /* anchor to the trigger/card */
+  right: 0;                /* adjust if your menu opens left */
+  top: calc(100% + 8px);   /* sits under the trigger */
+  z-index: 3000;           /* above cards and headers */
+  /* optional hardening if a library injects its own styles */
+  isolation: isolate; 
+  will-change: transform;
+}
+
+/* If your trigger has a wrapper, ensure it's a positioning reference */
+.appointment-card .action-menu-trigger,
+.appointment-card .menu-trigger {
+  position: relative;
+  z-index: 2;
+}
+
+/* 4) True modals for Postpone & Cancel: stay above everything */
+.modal-backdrop,
+.postpone-modal-backdrop,
+.cancel-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.38);
+  z-index: 10000;
+}
+
+.modal,
+.postpone-modal,
+.cancel-modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 10001;
+}
+
+.modal .modal-card,
+.postpone-modal .modal-card,
+.cancel-modal .modal-card {
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 14px;
+  box-shadow: var(--shadow, 0 20px 48px rgba(15, 23, 42, 0.18));
+}
+
+/* 5) Guard rails: make sure no ancestor accidentally creates a new stacking context */
+.appointment-manager,
+.appointments-section {
+  transform: none !important;   /* avoids transform-based stacking contexts */
+  filter: none !important;
+  perspective: none !important;
+}
+/* --- FINAL overlay fix (append at end) --- */
+
+/* 0) Ensure ancestors don't clip/stack weirdly */
+.appointment-manager,
+.appointments-section,
+.appointment-card {
+  overflow: visible !important;
+  transform: none !important;
+  filter: none !important;
+  perspective: none !important;
+}
+
+/* 1) Remove the per-card stacking trap */
+.appointment-card {
+  position: relative;
+  z-index: auto !important;   /* override earlier z-index:1 */
+}
+
+/* 2) When interacting with a card, float it above its siblings */
+.appointment-card:hover,
+.appointment-card:focus-within {
+  z-index: 999 !important;
+}
+
+/* 3) The dots menu / popover */
+.appointment-card .action-menu,
+.appointment-card .appointment-actions-menu,
+.appointment-card .dropdown,
+.appointment-card .popover,
+.appointment-card [role="menu"],
+.appointment-card .dropdown-menu {
+  position: absolute;          /* anchored to the card */
+  right: 0;                    /* set per your UI */
+  top: calc(100% + 8px);
+  z-index: 10000 !important;   /* above everything in the list */
+  isolation: isolate;
+  will-change: transform;
+}
+
+/* 4) If your trigger has its own wrapper, keep it above card chrome */
+.appointment-card .action-menu-trigger,
+.appointment-card .menu-trigger {
+  position: relative;
+  z-index: 2;
+}
+
+/* 5) True modals (postpone/cancel) stay on very top */
+.modal-backdrop,
+.postpone-modal-backdrop,
+.cancel-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.38);
+  z-index: 100000 !important;
+}
+
+.modal,
+.postpone-modal,
+.cancel-modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 100001 !important;
+}
+
+.modal .modal-card,
+.postpone-modal .modal-card,
+.cancel-modal .modal-card {
+  background: var(--surface,#fff);
+  border: 1px solid var(--border,#e5e7eb);
+  border-radius: 14px;
+  box-shadow: var(--shadow,0 20px 48px rgba(15,23,42,.18));
 }

@@ -1,49 +1,224 @@
+/* =========================
+   FORMS HEADER (CLEANED)
+   ========================= */
+
 .forms-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 20px;
-  background: var(--bg);
-  border-bottom: 1px solid #e6e9ee;
+  padding: 6px 0 12px;
 }
 
 .forms-title h1 {
   margin: 0;
-  font-size: 22px;
-  color: #1f2937;
-  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--text);
+  font-weight: 800;
 }
 
 .location-text {
-  margin: 2px 0 0;
+  margin: 4px 0 0;
+  color: var(--text-muted);
   font-size: 13px;
-  color: #6b7280;
 }
 
-.forms-actions {
-  display: flex;
-  gap: 14px;
+/* -------------------------
+   OPTIONS TRIGGER (RIGHT)
+   ------------------------- */
+
+.forms-controls {
+  position: relative;
+  margin-right: 0 !important;
+  padding-right: 0 !important;
 }
 
-/* --- pill button (matches your Generate CSV style) --- */
-.btn-pill {
-  border: 0;
-  padding: 10px 18px;
-  border-radius: 999px;
-  font-size: 15px;
+/* Use a very specific selector to beat global `button,.btn` rules */
+.forms-header .forms-controls .forms-trigger {
+  /* layout */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+
+  /* visual */
+  background: transparent !important; /* flat baseline */
+  border: 1px solid color-mix(in srgb, var(--text) 8%, var(--border)) !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
   font-weight: 700;
-  color: var(--primary-contrast);
   cursor: pointer;
-  background: linear-gradient(90deg, #2b7bdc 0%, #06c4e8 100%);
-  box-shadow: 0 6px 16px rgba(0, 123, 255, 0.25);
-  transition: transform 0.05s ease, filter 0.2s ease;
-}
-.btn-pill:hover { filter: brightness(1.05); }
-.btn-pill:active { transform: translateY(1px); }
 
-/* small screens */
-@media (max-width: 640px) {
-  .forms-header { padding: 12px 14px; }
-  .forms-actions { gap: 10px; }
-  .forms-title h1 { font-size: 18px; }
+  /* force WHITE text/icon */
+  color: #fff !important;
+  text-shadow: none !important;
+  outline: 0;
+  transition: background .2s ease-in-out, border-color .2s ease-in-out, box-shadow .2s ease-in-out, color .2s ease-in-out;
+}
+
+/* white label */
+.forms-header .forms-controls .forms-trigger .trigger-label {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+/* lucide chevron -> white (stroke + fill) */
+.forms-header .forms-controls .forms-trigger .chev,
+.forms-header .forms-controls .forms-trigger .chev * {
+  color: #fff !important;
+  stroke: #fff !important;
+  fill: #fff !important;
+  opacity: .95 !important;
+  transition: transform .18s;
+}
+.forms-header .forms-controls .forms-trigger .chev.open { transform: rotate(180deg); }
+
+/* Hover: soft theme tint; keep white text */
+.forms-header .forms-controls .forms-trigger:hover {
+  background: color-mix(in srgb, var(--brand-b) 15%, #ffffff) !important;
+  border-color: color-mix(in srgb, var(--brand-b) 35%, var(--border)) !important;
+  color: #fff !important;
+  box-shadow: 0 3px 8px rgba(0,0,0,.08);
+}
+
+.forms-header .forms-controls .forms-trigger:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+
+.forms-header .forms-controls .forms-trigger:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--brand-b) 40%, transparent);
+  outline-offset: 2px;
+}
+
+/* -------------------------
+   OVERLAY (GLASS PANEL)
+   ------------------------- */
+
+.forms-overlay {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: 360px;
+  max-width: min(92vw, 360px);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 12px;
+
+  background: rgba(255,255,255,.78) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(1.05);
+  backdrop-filter: blur(10px) saturate(1.05);
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.12);
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity .16s ease, transform .16s ease;
+  z-index: 1200;
+}
+.forms-overlay.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+.overlay-section {
+  background: rgba(255,255,255,.52) !important;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px;
+}
+
+.overlay-title {
+  font-weight: 800;
+  color: var(--text);
+  margin: 4px 6px 8px;
+  font-size: 14px;
+}
+
+.overlay-list { display: grid; gap: 8px; }
+
+/* -------------------------
+   OVERLAY ITEMS
+   ------------------------- */
+
+.forms-overlay .overlay-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+
+  padding: 12px 14px;
+  border-radius: 12px;
+
+  background: rgba(255,255,255,.6) !important;
+  border: 1px solid color-mix(in srgb, var(--text) 8%, var(--border)) !important;
+
+  color: var(--text) !important;
+  font-weight: 700;
+  cursor: pointer;
+
+  box-shadow: 0 2px 6px rgba(0,0,0,.04);
+  transition: background .15s ease, border-color .15s ease, box-shadow .15s ease, color .15s ease, transform .02s ease;
+}
+
+.forms-overlay .overlay-item:hover {
+  background: color-mix(in srgb, var(--brand-b) 10%, rgba(255,255,255,.88)) !important;
+  border-color: color-mix(in srgb, var(--brand-b) 30%, var(--border)) !important;
+  color: var(--brand-a) !important;
+  box-shadow: 0 6px 14px rgba(0,0,0,.08);
+}
+
+.forms-overlay .overlay-item.active {
+  background: rgba(255,255,255,.9) !important;
+  border-color: color-mix(in srgb, var(--brand-b) 40%, var(--border)) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-b) 20%, transparent);
+  color: var(--brand-a) !important;
+}
+
+.forms-overlay .overlay-item:disabled {
+  opacity: .55 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  filter: grayscale(.1);
+}
+
+.overlay-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 6px 2px 2px;
+}
+
+/* keep icons tidy */
+.forms-overlay .overlay-item svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  opacity: .95;
+}
+/* === Options: brand pill with white text (visible) === */
+.forms-header .forms-controls .forms-trigger {
+  background: linear-gradient(135deg, var(--brand-a), var(--brand-b)) !important;
+  border: 1px solid color-mix(in srgb, var(--brand-b) 60%, var(--border)) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,.08);
+}
+
+.forms-header .forms-controls .forms-trigger:hover {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--brand-a) 90%, black 10%),
+    color-mix(in srgb, var(--brand-b) 90%, black 10%)
+  ) !important;
+  border-color: color-mix(in srgb, var(--brand-b) 75%, var(--border)) !important;
+}
+
+/* keep label + chevron white */
+.forms-header .forms-controls .forms-trigger .trigger-label,
+.forms-header .forms-controls .forms-trigger .chev,
+.forms-header .forms-controls .forms-trigger .chev * {
+  color: #fff !important;
+  stroke: #fff !important;
+  fill: #fff !important;
 }

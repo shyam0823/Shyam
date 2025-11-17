@@ -1,192 +1,260 @@
-/* =========================================================
-   GIA Profile — Compact, Full-Width, Neutral Avatar
-   (scoped to .gia-profile-* only) — Tokenized
-   ========================================================= */
+/* src/pages/ProfilePage.css */
+:root { --bg:#f6f7fb; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#e5e7eb; --primary:#3b82f6; --purple:#a855f7; }
+body{ background:var(--bg); }
+*{ box-sizing:border-box; }
 
-/* ---------- Shell ---------- */
-.gia-profile-shell{
-  background: var(--bg);
-  min-height: 100vh;
-  color: var(--text-muted);
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+/* Top bar */
+.gia-topbar{
+  position:sticky; top:0; z-index:20; display:grid;
+  grid-template-columns:auto auto 1fr auto; align-items:center; gap:12px;
+  padding:10px 16px; background:#fff; border-bottom:1px solid var(--border);
+}
+.back-btn{
+  all:unset; display:inline-grid; place-items:center; width:36px; height:32px;
+  border:1px solid var(--border); border-radius:8px; cursor:pointer; color:#334155;
+  background:#fff !important; box-shadow:none !important;
+}
+.back-btn:hover{ background:#f8fafc; }
+.brand{ display:flex; gap:6px; align-items:center; font-weight:700; color:var(--text); margin-left:6px; }
+
+/* TEXT-ONLY NAV (no pills) */
+.plain-nav{ display:flex; gap:24px; align-items:center; justify-self:center; }
+.plain-link{
+  all:unset;
+  cursor:pointer; font-weight:800; color:#475569; padding:8px 0;
+}
+.plain-link:hover{ color:var(--primary); }
+.plain-link.active{ color:var(--primary); border-bottom:2px solid var(--primary); }
+
+/* Avatar button */
+.avatar-btn{ width:40px; height:40px; padding:0; border:1px solid var(--border) !important; background:#fff !important; border-radius:999px; overflow:hidden; cursor:pointer; box-shadow:none !important; }
+.avatar-btn img{ width:100%; height:100%; object-fit:cover; display:block; border-radius:50%; }
+
+/* layout & cards */
+.page-main{ max-width:1120px; margin:18px auto; padding:0 16px; display:grid; gap:16px; }
+.card{ background:#fff; border:1px solid var(--border); border-radius:18px; padding:18px; }
+
+/* OVERVIEW */
+.ov-hero{
+  display:grid; grid-template-columns: 84px 1fr auto; gap:16px; padding:20px;
+  background:#fff; border:1px solid var(--border); border-radius:18px;
+}
+.ov-avatar img{ width:72px; height:72px; border-radius:50%; border:1px solid var(--border); object-fit:cover; }
+.ov-name{ font-size:20px; font-weight:800; color:#1f2937; }
+.ov-email{ color:#6b7280; margin-top:2px; }
+.ov-usage{ margin-top:6px; font-weight:700; color:#334155; }
+.ov-actions{ display:flex; align-items:start; }
+.ov-edit{ height:36px; padding:0 14px; border-radius:999px; border:1px solid var(--border); background:#fff !important; box-shadow:none !important; font-weight:700; cursor:pointer; }
+.ov-edit:hover{ background:#f8fafc; }
+
+/* Time management */
+.tm-head{ display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.tm-filters{ display:flex; gap:8px; align-items:center; }
+.tm-filters select, .tm-filters input[type="date"]{
+  height:36px; border:1px solid var(--border); border-radius:8px; background:#fff; padding:0 10px;
+}
+.usage-wrap{ margin-top:8px; }
+
+/* Instagram-like bars with theme color + value bubble */
+.usage-bars{
+  display:flex; align-items:flex-end; gap:16px; height:auto; padding:14px 10px;
+  background:linear-gradient(to bottom, rgba(0,0,0,.02), transparent); border-radius:12px;
+}
+.usage-col{ display:flex; flex-direction:column; align-items:center; gap:6px; flex:1; position:relative; }
+.bar-rail{ width:100%; display:flex; align-items:flex-end; justify-content:center; position:relative; }
+.usage-col .bar{
+  width:30px; border-radius:10px;
+  background: linear-gradient(180deg, var(--primary), #5ea0ff);
+  box-shadow:0 8px 16px rgba(59,130,246,.30); transition:height .25s ease, transform .15s ease;
+}
+.usage-col:hover .bar{ transform:translateY(-3px); }
+.usage-col .lbl{ font-size:12px; color:#475569; }
+.usage-col .bar-value{
+  position:absolute; top:-6px; transform:translateY(-100%);
+  font-size:12px; font-weight:700; color:#334155; background:#fff; border:1px solid var(--border);
+  padding:2px 10px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+.usage-col.is-today .bar{
+  background: linear-gradient(180deg, var(--purple), #c084fc);
+  box-shadow:0 10px 18px rgba(168,85,247,.35);
+}
+.usage-col.is-today .bar-value{ border-color:rgba(168,85,247,.35); }
+
+/* Devices / activity */
+.device-list{ list-style:none; padding:0; margin:12px 0 0; display:grid; gap:10px; }
+.device-item{ border:1px solid var(--border); border-radius:12px; padding:10px 12px; background:#fff; }
+.device-top{ display:flex; justify-content:space-between; }
+.device-sub{ margin-top:4px; }
+.muted{ color:#64748b; }
+
+/* -------- Overlays (shared) -------- */
+.overlay-backdrop{
+  position:fixed; inset:0; display:grid; place-items:center; background:rgba(15,23,42,.45);
+  z-index:40; padding:16px;
+}
+.overlay-card{
+  width:min(680px, 96vw); background:#fff; border:1px solid var(--border); border-radius:16px;
+  box-shadow:0 20px 60px rgba(0,0,0,.2); overflow:hidden;
+}
+.overlay-head{
+  display:flex; align-items:center; justify-content:space-between; padding:12px 16px;
+  border-bottom:1px solid var(--border); background:#f8fafc;
+}
+.overlay-head.no-x{ justify-content:flex-start; gap:10px; }
+.overlay-body{ padding:16px; }
+.overlay-row{ display:flex; gap:12px; align-items:center; }
+.overlay-avatar{ width:56px; height:56px; border-radius:50%; border:1px solid var(--border); object-fit:cover; }
+.overlay-name{ font-weight:800; font-size:16px; }
+.overlay-change{ margin-top:16px; }
+.overlay-change-head{ font-weight:700; margin-bottom:8px; }
+.overlay-change-body{ display:flex; gap:10px; }
+.center-actions{ justify-content:center; }
+.overlay-primary{
+  background:var(--primary); color:#fff; border:none; height:40px; padding:0 16px;
+  border-radius:10px; font-weight:700; cursor:pointer;
+}
+.overlay-ghost{
+  background:#fff; color:#0f172a; border:1px solid var(--border); height:40px; padding:0 16px;
+  border-radius:10px; font-weight:700; cursor:pointer;
+}
+.wide{ min-width:180px; }
+.row-actions{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+.row-actions.single{ grid-template-columns:1fr; }
+
+/* Transparent red close controls (no background) */
+.overlay-close{
+  appearance:none; border:none; background:transparent;
+  color:#ef4444; border-radius:999px; height:28px; padding:0 10px; font-weight:700; cursor:pointer;
+}
+.overlay-close:hover{ opacity:.9; }
+.overlay-close.x{ width:32px; height:28px; padding:0; display:grid; place-items:center; }
+
+/* Success toast / notice (for “profile picture updated successfully”) */
+.notice-success{
+  margin-top:10px; padding:10px 12px; border-radius:10px;
+  background:rgba(16,185,129,.10); color:#047857; border:1px solid rgba(16,185,129,.25);
+  font-weight:700;
 }
 
-/* ---------- Top bar ---------- */
-.gia-profile-topbar{
-  height: 56px;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 16px;
-  box-shadow: var(--shadow);
+/* Password form inside overlay */
+.pw-form{ display:grid; gap:12px; max-width:520px; }
+.pw-form.inside-overlay{ padding:16px; margin:0 auto; }
+.pw-form label{ display:grid; gap:6px; color:#475569; font-weight:600; text-align:center; }
+.pw-form input{
+  height:40px; border:1px solid var(--border); border-radius:10px; padding:0 12px; width:100%;
+  text-align:center; /* center placeholders & text as requested */
 }
-.gia-profile-topbar .brand{
-  font-weight: 700;
-  color: var(--text);
-  gap: 8px;
-  display: flex;
-  align-items: center;
+.pw-msg{ margin-top:8px; font-weight:700; text-align:left; }
+.pw-field{ position:relative; }
+.pw-field .eye{
+  position:absolute; right:6px; top:50%; transform:translateY(-50%);
+  width:28px; height:28px; border:none; border-radius:8px;
+  background:transparent; cursor:default;
 }
-.gia-profile-topbar .back-btn{
-  all: unset;
+.pw-field .eye::before{
+  content:""; display:block; width:20px; height:20px; margin:4px auto 0;
+  /* eye-off icon in currentColor (black) */
+  mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20C7 20 2.73 16.11 1 12c.69-1.64 1.74-3.1 3.05-4.29M9.9 4.24A10.94 10.94 0 0 1 12 4c5 0 9.27 3.89 11 8a11.65 11.65 0 0 1-2.28 3.4"/><path d="M1 1l22 22"/><path d="M14.12 14.12A3 3 0 0 1 9.88 9.88"/></svg>') no-repeat center / contain;
+  background: currentColor;
+}
+
+/* Center the Cancel / Update pair with equal size */
+.pw-actions{ display:flex; gap:12px; justify-content:center; margin-top:6px; }
+.pw-actions .overlay-ghost,
+.pw-actions .overlay-primary{ min-width:220px; height:42px; }
+
+/* Security / center helpers */
+.center-card{ display:grid; justify-items:center; }
+.center{ text-align:center; }
+.mfa-row{ display:flex; justify-content:center; align-items:center; gap:18px; padding:8px 0; }
+.mfa-row.center{ justify-content:center; }
+.mfa-ctrls button{ min-width:160px; }
+.mfa-verify{ display:flex; gap:10px; justify-content:center; align-items:center; margin-top:10px; }
+.mfa-verify input{ height:40px; border:1px solid var(--border); border-radius:10px; padding:0 12px; min-width:220px; }
+.mfa-modal-body{ padding:16px; }
+
+/* Buttons reused */
+.primary-btn{
+  background:var(--primary) !important; color:#fff !important; border:none; height:40px; padding:0 16px;
+  border-radius:10px; font-weight:700; box-shadow:none !important;
+}
+/* --- fix: make X (close) truly transparent + red, regardless of global button styles --- */
+.overlay-close{
+  all: unset;            /* wipe any inherited button styles (including !important) */
+  display: grid;
+  place-items: center;
+  color: #ef4444;
+  cursor: pointer;
+  width: 32px;
+  height: 28px;
+  border-radius: 999px;
+}
+.overlay-close:hover { opacity: .9; }
+
+/* --- fix: eye button transparent (confirm only), not affected by global button !important --- */
+.pw-field .eye{
+  all: unset;            /* kills global `button, .btn` rules with !important */
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  cursor: default;
+}
+.pw-field .eye::before{
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 4px auto 0;
+  background: currentColor;
+  /* eye-off icon (like your 4th image) */
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20C7 20 2.73 16.11 1 12c.69-1.64 1.74-3.1 3.05-4.29M9.9 4.24A10.94 10.94 0 0 1 12 4c5 0 9.27 3.89 11 8a11.65 11.65 0 0 1-2.28 3.4"/><path d="M1 1l22 22"/><path d="M14.12 14.12A3 3 0 0 1 9.88 9.88"/></svg>') no-repeat center / contain;
+}
+/* --- tiny popup toast --- */
+.gia-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: rgba(30, 30, 30, 0.95);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.25);
+  font-size: 14px;
+  z-index: 9999;
+}
+
+/* password field eye icon (transparent) */
+.pw-field {
+  position: relative;
+}
+.pw-field .eye-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--text-weak, #6b7280);
+  cursor: default; /* only shows on hover, not a click toggle */
   display: inline-grid;
   place-items: center;
-  width: 36px !important;
-  height: 32px !important;
-  border-radius: 8px;
-  background: linear-gradient(135deg, var(--brand-a), var(--brand-b));
-  border: 1px solid var(--border);
-  color: var(--primary-contrast);
-  cursor: pointer;
-  box-shadow: var(--shadow);
-  line-height: 1;
+  padding: 2px;
+  border-radius: 6px;
+  user-select: none;
 }
-.gia-profile-topbar .back-btn:hover{
-  background: linear-gradient(135deg, var(--brand-b), var(--brand-a));
+.pw-field .eye-icon:hover {
+  color: var(--text, #111827);
+}
+.pw-field .eye-icon:focus-visible {
+  outline: 2px solid #8ab4f8;
+  outline-offset: 2px;
 }
 
-/* ---------- Full-width layout ---------- */
-.gia-profile-layout{
-  display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 16px;
-  width: 100%;
-  max-width: none;
-  margin: 16px 12px;
-}
-
-/* ---------- Sidebar ---------- */
-.gia-profile-sidebar{
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.sidebar-user{ display:flex; flex-direction:column; align-items:center; text-align:center; }
-.sidebar-avatar{
-  width: 56px; height: 56px; border-radius: 50%; overflow: hidden;
-  margin-bottom: 8px; box-shadow: var(--shadow);
-}
-/* Neutralize avatar tint */
-.sidebar-avatar img,
-.hero-avatar img{
-  width:100%; height:100%; object-fit:cover; display:block;
-  filter: grayscale(1) saturate(0) brightness(0.95);
-}
-.sidebar-name{ font-weight:700; color: var(--text); font-size:14px; }
-.sidebar-email{ color: var(--text-muted); font-size:12px; }
-
-.gia-profile-nav{ display:flex; flex-direction:column; gap:6px; }
-.nav-item{
-  display:flex; align-items:center; gap:10px; padding:9px 12px;
-  border-radius:10px; border:1px solid transparent; background: var(--bg);
-  font-weight:600; color: var(--text); cursor:pointer;
-  transition: background .18s ease, box-shadow .18s ease, border-color .18s ease;
-  font-size:13px;
-}
-.nav-item:hover{
-  background: color-mix(in srgb, var(--brand-b) 10%, var(--panel));
-  border-color: color-mix(in srgb, var(--brand-b) 35%, var(--border));
-}
-.nav-item.active{
-  color: var(--primary-contrast);
-  background: linear-gradient(135deg, var(--brand-a), var(--brand-b));
-  box-shadow: var(--shadow);
-}
-
-/* ---------- Main ---------- */
-.gia-profile-main{ display:flex; flex-direction:column; gap:16px; }
-
-/* Hero (compact) */
-.gia-profile-hero{
-  display:flex; align-items:center; gap:14px; padding:16px;
-  background: var(--surface); border:1px solid var(--border);
-  border-radius: 12px; box-shadow: var(--shadow);
-}
-.hero-avatar{ position:relative; width:64px; height:64px; border-radius:50%; overflow:hidden; }
-.edit-pic{
-  position:absolute; bottom:0; right:0; transform:translate(20%,20%);
-  width:24px; height:24px; border-radius:50%;
-  border:1px solid var(--border);
-  background: linear-gradient(135deg, var(--brand-a), var(--brand-b));
-  color: var(--primary-contrast); cursor:pointer;
-}
-
-.hero-meta .hero-name{ font-size:18px; font-weight:700; color: var(--text); }
-.hero-meta .hero-email{ color: var(--text-muted); font-size:12px; }
-
-/* ---------- Overview cards ---------- */
-.gia-profile-grid{
-  display:grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap:14px;
-}
-.gia-profile-tile{
-  grid-column: span 6;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-  padding: 14px;
-  transition: box-shadow .18s ease, transform .06s ease;
-}
-.gia-profile-tile:hover{
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
-}
-.gia-profile-tile h3{
-  margin: 0 0 4px; color: var(--text); font-weight:700; font-size:14px;
-}
-.gia-profile-tile p{
-  margin: 0 0 10px; color: var(--text-muted); font-size:13px;
-}
-
-@media (max-width: 1100px){
-  .gia-profile-tile{ grid-column: span 12; }
-}
-
-/* ---------- Buttons (compact) ---------- */
-.linkish{
-  background: var(--brand-b);
-  border: 1px solid var(--brand-a);
-  border-radius: 999px;
-  color: var(--primary-contrast);
-  font-weight: 700; height: 36px; padding: 0 12px; font-size: 13px;
-  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-  width: fit-content;
-}
-.gia-profile-btn{
-  display: inline-flex; align-items: center; justify-content: center;
-  height: 38px; padding: 0 14px; border-radius: 999px;
-  font-weight: 700; font-size: 13px;
-  color: var(--primary-contrast);
-  background: linear-gradient(135deg, var(--brand-a), var(--brand-b));
-  border: 1px solid transparent;
-}
-
-/* ---------- General text scale ---------- */
-.gia-profile-main h2{ margin:0 0 8px; color: var(--text); font-size:16px; font-weight:700; }
-.gia-profile-main p, .gia-profile-main li{ color: var(--text-muted); font-size:13px; }
-
-/* ---------- Responsive ---------- */
-@media (max-width: 980px){
-  .gia-profile-layout{ grid-template-columns: 1fr; }
-  .gia-profile-sidebar{ width: 100%; }
-  .gia-profile-hero{ flex-direction: column; align-items: flex-start; }
-}
-
-/* ---------- Avatar fallback ---------- */
-.avatar-fallback{
-  width: 100%; height: 100%;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--panel);
-  color: var(--text-muted);
-  font-weight: 700; font-size: 20px; border-radius: 50%;
+/* ensure any default button styles don't bleed into our icon */
+.pw-field .eye-icon button,
+.pw-field .eye-icon {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }

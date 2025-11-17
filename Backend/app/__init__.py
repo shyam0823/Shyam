@@ -137,10 +137,12 @@ def create_app():
     app.register_blueprint(logout_bp)
     app.register_blueprint(Appointment_bp)
 
-    # Register forgot and homepage under /api so frontend /api/home/* works
+    # Register forgot under /api (keeps previous behaviour for forgot-password endpoints)
     app.register_blueprint(forgot_bp, url_prefix="/api")
+
+    # Register customer, profile, customer homepage and other blueprints
     app.register_blueprint(customer_bp)
-    app.register_blueprint(profile_bp)  # profile routes with password + usage
+    app.register_blueprint(profile_bp)
     app.register_blueprint(Customer_bp)
 
     # Mount data API under /api (endpoints available at /api/data)
@@ -149,10 +151,12 @@ def create_app():
     app.register_blueprint(bp_exports)
     app.register_blueprint(bp_export_compat)
     app.register_blueprint(bp_export_csv, url_prefix="/exports/forms")
-    app.register_blueprint(homepage_bp)
+
+    # IMPORTANT: register homepage_bp under /api so endpoints like /api/home/forms
+    # are served by the real handlers that query your database (not by demo stubs).
+    app.register_blueprint(homepage_bp, url_prefix="/api")
 
     app.register_blueprint(branding_bp)
-
 
     # -------------------------------------------------------------------------
     # STATIC FILES & FRONTEND

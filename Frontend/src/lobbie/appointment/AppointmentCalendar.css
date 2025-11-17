@@ -190,3 +190,57 @@ button:hover,
   color: var(--text, #122015) !important;
   font-family: "Inter", "Segoe UI", Roboto, sans-serif !important;
 }
+/* Only past days WITH appointments → red badge */
+.calendar-day.past-has-appointments {
+  background: #fff5f5; /* soft red background */
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  cursor: not-allowed;
+}
+
+/* Make their indicator red */
+.calendar-day.past-has-appointments .appointment-indicator {
+  background: #ef4444;  /* red */
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+/* Keep future days green */
+.calendar-day.has-appointments:not(.past-has-appointments) .appointment-indicator {
+  background: var(--success, #16a34a);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+/* 🔴 Transparent red X button — static, no hover */
+.appointment-form .close-btn,
+.appointment-form .modal-close,
+.appointment-form button[aria-label="Close"],
+.appointment-form [data-close="modal"] {
+    background: transparent !important;  /* fully transparent background */
+    color: #e53935 !important;           /* red X color */
+    border: none !important;
+    box-shadow: none !important;
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 0 !important;
+    position: absolute !important;
+    top: 10px !important;
+    right: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    transition: none !important; /* disable all transitions */
+}
+
+/* remove hover glow, color, or background */
+.appointment-form .close-btn:hover,
+.appointment-form .close-btn:focus,
+.appointment-form .close-btn:active {
+    background: transparent !important;
+    color: #e53935 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}

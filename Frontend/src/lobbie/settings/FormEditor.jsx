@@ -483,6 +483,8 @@ const FormEditor = () => {
       const payload = {
         patientId,
         fields: form.fields.map((f) => ({
+          // ✅ include response_id so backend doesn't get NULL
+          response_id: f.response_id,
           field_id: f.field_id,
           response_value:
             f.field_type === "Check"

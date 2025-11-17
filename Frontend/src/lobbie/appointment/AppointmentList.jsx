@@ -1,25 +1,30 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useRef, useEffect } from "react";
 
-const AppointmentList = ({ appointments, onDelete, onUpdate, onAdd, onPostpone }) => {
-  // Hooks ALWAYS run (top-level, never conditional)
-  const [openMenuId, setOpenMenuId] = useState(null);
+const AppointmentList = ({
+  appointments,
+  onDelete,
+  onUpdate,
+  onAdd,
+  onPostpone,
+  openMenuId,     // from parent (UI only)
+  onToggleMenu,   // from parent (UI only)
+  onCloseMenu,    // from parent (UI only)
+}) => {
   const menuRef = useRef(null);
 
   // Close dropdown on outside click or ESC
   useEffect(() => {
     const onDown = (e) => {
-      if (menuRef.current && !menuRef.current.contains(e.target)) setOpenMenuId(null);
+      if (menuRef.current && !menuRef.current.contains(e.target)) onCloseMenu();
     };
-    const onEsc = (e) => e.key === "Escape" && setOpenMenuId(null);
+    const onEsc = (e) => e.key === "Escape" && onCloseMenu();
     document.addEventListener("mousedown", onDown);
     document.addEventListener("keydown", onEsc);
     return () => {
       document.removeEventListener("mousedown", onDown);
       document.removeEventListener("keydown", onEsc);
     };
-  }, []);
-
-  const toggleMenu = (id) => setOpenMenuId((cur) => (cur === id ? null : id));
+  }, [onCloseMenu]);
 
   const getStatusColor = (status) => {
     if (!status) return "#6c757d";
@@ -38,7 +43,6 @@ const AppointmentList = ({ appointments, onDelete, onUpdate, onAdd, onPostpone }
   return (
     <div className="appointment-list">
       {isEmpty ? (
-        // Empty state rendered WITHOUT returning before hooks
         <div className="no-appointments">
           <p>No appointments scheduled for this date</p>
           <button className="schedule-btn" onClick={onAdd}>
@@ -46,17 +50,26 @@ const AppointmentList = ({ appointments, onDelete, onUpdate, onAdd, onPostpone }
           </button>
         </div>
       ) : (
-        appointments.map((appointment) => {
-          const id = appointment.id;
+        appointments.map((appointment, idx) => {
+          const id = appointment.id; // backend/normalized id used for actions
+          // UI-only unique key for the menu, even if id is missing or duplicated
+          const menuKey = id ?? `row-${idx}`;
+
           const status = appointment.Status || appointment.status;
           const phone = appointment.PhoneNumber || appointment.phoneNumber;
           const name = appointment.PatientName || appointment.patientName;
 
           return (
-            <div key={id} className="appointment-card">
+            <div
+              key={menuKey}
+              className="appointment-card"
+              onMouseLeave={() => {
+                if (openMenuId === menuKey) onCloseMenu();
+              }}
+            >
               <div className="appointment-time">
                 <span className="time">
-                  {formatTime(appointment.AppointmentTime || appointment.appointmentTime)}
+                  {formatTime(appointment.appointmen_time || appointment.appointmentTime)}
                 </span>
                 <span
                   className="status-badge"
@@ -92,24 +105,30 @@ const AppointmentList = ({ appointments, onDelete, onUpdate, onAdd, onPostpone }
                 >
                   Start Visit
                 </button>
-                
-                {/* <button className="delete-btn" title="Delete Appointment"
-                onClick={() => onDelete(appointment.id)} > ⋮ </button> */ }
 
                 {/* 3 dots trigger */}
                 <button
                   className="more-btn"
                   title="More actions"
-                  onClick={() => toggleMenu(id)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onToggleMenu(menuKey);  // parent toggles the only open menu
+                  }}
                   aria-haspopup="menu"
-                  aria-expanded={openMenuId === id}
+                  aria-expanded={openMenuId === menuKey}
                 >
                   ⋮
                 </button>
 
-                {/* Mini overlay menu */}
-                {openMenuId === id && (
-                  <div ref={menuRef} className="mini-overlay" role="menu" aria-label="Appointment actions">
+                {/* Mini overlay menu (only when this row's menuKey matches) */}
+                {openMenuId === menuKey && (
+                  <div
+                    ref={menuRef}
+                    className="mini-overlay"
+                    role="menu"
+                    aria-label="Appointment actions"
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     <div className="mini-overlay__arrow" />
                     <div className="mini-overlay__header">{name}</div>
 
@@ -117,8 +136,8 @@ const AppointmentList = ({ appointments, onDelete, onUpdate, onAdd, onPostpone }
                       className="mini-overlay__item"
                       role="menuitem"
                       onClick={() => {
-                        setOpenMenuId(null);
-                        onPostpone && onPostpone(id);
+                        onCloseMenu();
+                        onPostpone && onPostpone(id); // actions use real backend id
                       }}
                     >
                       <span className="mini-overlay__icon">
@@ -134,8 +153,8 @@ const AppointmentList = ({ appointments, onDelete, onUpdate, onAdd, onPostpone }
                       className="mini-overlay__item mini-overlay__item--danger"
                       role="menuitem"
                       onClick={() => {
-                        setOpenMenuId(null);
-                        onDelete && onDelete(id); // Cancel = Delete
+                        onCloseMenu();
+                        onDelete && onDelete(id); // actions use real backend id
                       }}
                     >
                       <span className="mini-overlay__icon">

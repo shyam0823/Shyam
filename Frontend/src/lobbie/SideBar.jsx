@@ -1,124 +1,79 @@
-import React, { useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+// Sidebar.jsx
+import React from "react";
+import { NavLink } from "react-router-dom";
 import "./SideBar.css";
-import LoginLogoutIcon from "../pages/LoginLogoutIcon";
- 
-// Dropdown content map for sidebar icons
-const dropdownContent = {
-  "/dash/forms": (
-    <div className="sidebar-dropdown-card">
-      <div className="sidebar-dropdown-header">Lobbie Settings</div>
-      <div className="sidebar-dropdown-body">
-        Settings for your Lobbie account.<br />
-        <br />
-        Add or modify other staff members or locations, manage forms, add branding to your Lobbie account and more.
-      </div>
-    </div>
-  ),
-  "/dash/settings": (
-    <div className="sidebar-dropdown-card">
-      <div className="sidebar-dropdown-header">Your Profile</div>
-      <div className="sidebar-dropdown-body">
-        Change details about your personal profile.<br />
-        <br />
-        Add personal integrations such as Google or Microsoft/Outlook Calendar integrations.
-      </div>
-    </div>
-  ),
-  // Example for other icons (provide your own text)
-  "/dash/dashboard": (
-    <div className="sidebar-dropdown-card">
-      <div className="sidebar-dropdown-header">Analytics</div>
-      <div className="sidebar-dropdown-body">
-        View analytics and reports about your forms and activities here.
-      </div>
-    </div>
-  ),
-  "/feedback": (
-    <div className="sidebar-dropdown-card">
-      <div className="sidebar-dropdown-header">Feedback</div>
-      <div className="sidebar-dropdown-body">
-        Submit feedback or view feedback collected from users.
-      </div>
-    </div>
-  ),
-  "/dash/appointments": (
-    <div className="sidebar-dropdown-card">
-      <div className="sidebar-dropdown-header">Appointments</div>
-      <div className="sidebar-dropdown-body">
-        Manage your appointments and scheduling here.
-      </div>
-    </div>
-  ),
-  "/dash/signature": (
-    <div className="sidebar-dropdown-card">
-      <div className="sidebar-dropdown-header">Patient</div>
-      <div className="sidebar-dropdown-body">
-        Manage patient forms and personal details here.
-      </div>
-    </div>
-  ),
-};
- 
-const sidebarLinks = [
-  { icon: "🏥", route: "/dash", label: "Home" },
-  { icon: "📊", route: "/dash/dashboard", label: "Analytics" },
-  { icon: "😊", route: "/feedback", label: "Feedback" },
-  { icon: "📋", route: "/dash/forms", label: "Forms" },
-  { icon: "⚙️", route: "/dash/settings", label: "Settings" },
-  { icon: "📅", route: "/dash/appointments", label: "Appointments" },
-  { icon: "👤", route: "/dash/signature", label: "Patient" },
+
+import {
+  FiHome,
+  FiBarChart2,
+  FiFileText,
+  FiCalendar,
+  FiUser,
+  FiSmile,
+  FiSettings,
+} from "react-icons/fi";
+
+/* Sidebar links (icons from react-icons) */
+const links = [
+  { icon: <FiBarChart2 />, route: "/dash/dashboard", label: "Analytics" },
+  { icon: <FiFileText />, route: "/dash/forms", label: "Patients" },
+  { icon: <FiCalendar />, route: "/dash/appointments", label: "Appointments" },
+  { icon: <FiUser />, route: "/dash/signature", label: "Signature" },
+  { icon: <FiSmile />, route: "/feedback", label: "Feedback" },
+  { icon: <FiSettings />, route: "/dash/settings", label: "Settings" },
 ];
- 
-function Sidebar() {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const [dropdownActive, setDropdownActive] = useState(null);
- 
-  const isActive = (route) => location.pathname.startsWith(route);
- 
+
+export default function Sidebar() {
   return (
-    <div className="sidebar">
-      {/* Home Icon */}
-      <div
-        className={`sidebar-logo nav-item${isActive(sidebarLinks[0].route) ? " active" : ""}`}
-        onClick={() => navigate(sidebarLinks[0].route)}
-        style={{ cursor: "pointer" }}
-        title={sidebarLinks[0].label}
+    <aside className="sidebar" role="navigation" aria-label="Main sidebar">
+      {/* Logo / Home — `end` ensures exact-match only */}
+      <NavLink
+        to="/dash"
+        end
+        className={({ isActive }) =>
+          `sidebar-logo ${isActive ? "logo-active" : ""}`
+        }
+        title="GIA"
       >
-        <span className="logo-icon">{sidebarLinks[0].icon}</span>
-      </div>
- 
-      {/* Navigation Icons with dropdowns */}
-      <nav className="sidebar-nav">
-        {sidebarLinks.slice(1).map(({ icon, route, label }, idx) => (
-          <div
+        <div className="logo-icon" aria-hidden>
+          <FiHome />
+        </div>
+        <div className="logo-text">GIA</div>
+      </NavLink>
+
+      <div className="sidebar-heading">Main</div>
+
+      <nav className="sidebar-nav" aria-label="Primary">
+        {links.map(({ icon, route, label }) => (
+          <NavLink
             key={route}
-            className={`nav-item${isActive(route) ? " active" : ""}`}
-            onClick={() => navigate(route)}
+            to={route}
+            className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
             title={label}
-            style={{ cursor: "pointer", position: "relative" }}
-            onMouseEnter={() => setDropdownActive(route)}
-            onMouseLeave={() => setDropdownActive(null)}
           >
-            <span className="nav-icon">{icon}</span>
-            {dropdownActive === route && (
-              <div className="sidebar-dropdown">
-                {dropdownContent[route]}
-              </div>
-            )}
-          </div>
+            <div className="nav-icon" aria-hidden>
+              {icon}
+            </div>
+
+            <div className="nav-label">{label}</div>
+          </NavLink>
         ))}
       </nav>
- 
-      {/* Login/Logout 
-      <div className="login-logout">
-        <LoginLogoutIcon />
-      </div>*/}
-    </div>
+
+      <div className="sidebar-heading">Pages</div>
+
+      <nav className="sidebar-nav" aria-label="Pages">
+        <NavLink
+          to="/profile"
+          className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
+          title="Profile"
+        >
+          <div className="nav-icon">
+            <FiUser />
+          </div>
+          <div className="nav-label">Profile</div>
+        </NavLink>
+      </nav>
+    </aside>
   );
 }
- 
-export default Sidebar;
- 
- 

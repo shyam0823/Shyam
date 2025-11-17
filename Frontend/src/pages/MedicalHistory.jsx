@@ -3,7 +3,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import "./MedicalHistory.css";
 
-//const API_BASE = "http://127.0.0.1:5000";
+//const API_BASE = "https://gia-xosi.onrender.com";
 const isDevlopment = import.meta.env.MODE === "development"
 const myBaseUrl = isDevlopment? import.meta.env.VITE_API_BASE_URL : import.meta.env.VITE_API_BASE_URL_DEPLOY
 

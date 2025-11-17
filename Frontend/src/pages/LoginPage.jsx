@@ -14,34 +14,30 @@ const LoginPage = () => {
     setLoading(true);
 
     try {
-      // 🔹 Call backend API
       const result = await loginUser(email, password);
       console.log("Login response:", result);
 
-      // 🔹 Validate response success
       const isSuccess =
+        result?.status === "success" ||
         result?.success === true ||
-        String(result?.status || "").toLowerCase() === "success" ||
-        String(result?.message || "").toLowerCase().includes("login") ||
-        String(result?.message || "").toLowerCase().includes("successful");
+        String(result?.message || "").toLowerCase().includes("login");
 
       if (!isSuccess) {
         alert(result?.message || "❌ Login failed. Please try again.");
         return;
       }
 
-      // 🔹 Save token (handle both token & access_token cases)
       const token = result?.token || result?.access_token;
       if (token) {
+        // store under both keys so all pages find it
+        localStorage.setItem("authToken", token);
         localStorage.setItem("token", token);
       }
 
-      // 🔹 Save user info
       if (result?.user) {
         localStorage.setItem("user", JSON.stringify(result.user));
       }
 
-      // 🔹 Detect role from various possible keys
       const roleRaw =
         result?.user?.role_group ||
         result?.user?.RoleGroup ||
@@ -51,19 +47,11 @@ const LoginPage = () => {
       const role = String(roleRaw).trim().toLowerCase();
       localStorage.setItem("role", role);
 
-      console.log("Detected role:", role || "N/A");
-
-      // 🔹 Success message
       alert("Login successful!");
 
-      // 🔹 Navigate based on role
       if (role === "admin") {
-        navigate("/dash", { replace: true }); // Admin → Dashboard
-      } else if (role === "user") {
-        navigate("/customer", { replace: true }); // User → Customer Portal
+        navigate("/dash", { replace: true });
       } else {
-        // Unknown role → fallback
-        console.warn("Unknown role, defaulting to /customer");
         navigate("/customer", { replace: true });
       }
     } catch (error) {
@@ -77,7 +65,6 @@ const LoginPage = () => {
   return (
     <div className="login-container">
       <div className="login-box">
-        {/* Header */}
         <div className="login-header">
           <img
             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQX-tviCnKExYEC23Ytc1BQZ_oNJxilc9V10Q&s"
@@ -86,7 +73,6 @@ const LoginPage = () => {
           />
         </div>
 
-        {/* Login Form */}
         <form className="login-form" onSubmit={handleSubmit}>
           <h2>Member Login</h2>
 
@@ -131,3 +117,4 @@ const LoginPage = () => {
 };
 
 export default LoginPage;
+

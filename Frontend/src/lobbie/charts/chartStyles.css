@@ -1,0 +1,29 @@
+/* FILE: src/lobbie/charts/chartStyles.css */
+
+.chart-card {
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 8px 26px rgba(10, 24, 55, 0.06);
+  border: 1px solid rgba(12, 58, 110, 0.04);
+}
+
+.chart-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+
+.chart-header h3 {
+  margin:0;
+  font-size:1.15rem;
+  font-weight:700;
+  color:var(--text);
+}
+
+/* Apex tooltip tweaks for readability */
+.apexcharts-tooltip {
+  font-size: 0.95rem !important;
+  line-height: 1.25;
+}

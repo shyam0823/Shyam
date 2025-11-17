@@ -3,21 +3,22 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { loadSavedTheme } from "../theme";
 
 // dashboard modals
-import ExportCsvModal from "./dashboard/ExportCsvModal.jsx";
-import AssignFormsModal from "./dashboard/AssignFormsModal.jsx";
+import ExportCsvModal from "./dashboard/ExportCsvModal";
+import AssignFormsModal from "./dashboard/AssignFormsModal";
 
-//API
+// API
 import {
   fetchLobbyDashboard,
   assignFormsToPatient,
   fetchForms,
   archivePatients,
   unarchivePatients,
-} from "../api/lobbieDashboardApi.js";
+} from "../api/lobbieDashboardApi";
 
-//components
+// components
 import FormsHeader from "./components/FormsHeader";
-import FormsTabs from "./components/FormsTabs";
+// FormsTabs is now a NO-OP; safe to keep the import, or you can delete the usage entirely.
+// import FormsTabs from "./components/FormsTabs";
 import FormsFilters from "./components/FormsFilters";
 import FormsTable from "./components/FormsTable";
 import ThemedSelect from "./components/ThemedSelect"; // themed dropdown (react-select)
@@ -47,7 +48,6 @@ const LobbieDashboard = () => {
   const [dueFilter, setDueFilter] = useState("All");
 
   const [isCsvModalOpen, setCsvModalOpen] = useState(false);
-  const [isRefreshing, setIsRefreshing] = useState(false);
   const [formsData, setFormsData] = useState([]);
   const [allForms, setAllForms] = useState([]);
   const [isAssignModalOpen, setAssignModalOpen] = useState(false);
@@ -63,7 +63,7 @@ const LobbieDashboard = () => {
   const [printOpen, setPrintOpen] = useState(false);            //  added
   const [printTarget, setPrintTarget] = useState(null);         //  added
 
-  // Page-size options for ThemedSelect (kept for clarity, not used directly below)
+  // Page-size options for ThemedSelect (kept for clarity)
   const pageSizeOptions = [5, 10, 20, 50, 100, 200].map((n) => ({ value: n, label: String(n) }));
 
   // -------------------- Sync global search --------------------
@@ -114,7 +114,6 @@ const LobbieDashboard = () => {
 
   // -------------------- Refresh Data --------------------
   const handleRefresh = useCallback(async () => {
-    setIsRefreshing(true);
     try {
       const resp = await fetchLobbyDashboard();
       let data = Array.isArray(resp) ? resp : [];
@@ -163,8 +162,6 @@ const LobbieDashboard = () => {
     } catch (err) {
       console.error("fetchLobbyDashboard failed", err);
       setFormsData([]);
-    } finally {
-      setIsRefreshing(false);
     }
   }, []);
 
@@ -289,7 +286,7 @@ const LobbieDashboard = () => {
     );
   };
 
-  const groupPatients = (list) =>
+  const toGroups = (list) =>
     list.reduce((acc, form) => {
       if (!form.patientId) return acc;
       if (!acc[form.patientId]) {
@@ -305,13 +302,11 @@ const LobbieDashboard = () => {
     }, {});
 
   const applyFilters = (list) => {
-    const grouped = groupPatients(list);
-    const groupedArray = Object.values(grouped);
-    for (const p of groupedArray) {
-      p.forms.sort((a, b) => recencyScore(b) - recencyScore(a));
-    }
+    const grouped = toGroups(list);
+    const arr = Object.values(grouped);
+    for (const p of arr) p.forms.sort((a, b) => recencyScore(b) - recencyScore(a));
 
-    return groupedArray.filter((patient) => {
+    return arr.filter((patient) => {
       const patientName = patient?.patient || "";
       const matchesPatient =
         !patientFilter ||
@@ -329,13 +324,7 @@ const LobbieDashboard = () => {
         patient.forms.some((f) =>
           (f.status || "").toLowerCase().includes(statusFilter.toLowerCase())
         );
-
-      return (
-        matchesPatient &&
-        matchesTemplate &&
-        matchesPractitioner &&
-        matchesStatus
-      );
+      return matchesPatient && matchesTemplate && matchesPractitioner && matchesStatus;
     });
   };
 
@@ -346,7 +335,6 @@ const LobbieDashboard = () => {
         : selectedTab === "Inactive"
         ? formsData.filter((f) => f.status === "Inactive")
         : formsData.filter((f) => f.status === "Active");
-
     return applyFilters(filtered);
   };
 
@@ -358,7 +346,7 @@ const LobbieDashboard = () => {
     currentPage * rowsPerPage
   );
 
-  // react-select change for page size
+  // Page size change
   const handleRowsChangeSelect = (opt) => {
     const val = Number(opt?.value ?? rowsPerPage);
     setRowsPerPage(val);
@@ -390,22 +378,22 @@ const LobbieDashboard = () => {
   // -------------------- Render --------------------
   return (
     <div className="lobbie-dashboard">
+      {/* Header with RIGHT overlay menu (view + actions) */}
       <FormsHeader
+        view={selectedTab}
+        onChangeView={(v) => { setSelectedTab(v); setCurrentPage(1); }}
+        onArchiveSelected={handleArchiveSelected}
+        onRestoreSelected={handleUnarchiveSelected}
         onGenerateCsv={openCsvModal}
         onSendForms={handleSendForms}
-        onRefresh={handleRefresh}
-        isRefreshing={isRefreshing}
-        onResetFilters={resetFilters}
+        selectedCount={selectedPatients.length}
       />
 
       {isCsvModalOpen && <ExportCsvModal onClose={closeCsvModal} />}
 
-      <FormsTabs
-        selectedTab={selectedTab}
-        setSelectedTab={setSelectedTab}
-        onArchive={handleArchiveSelected}
-        onUnarchive={handleUnarchiveSelected}
-      />
+      {/* TABS REMOVED from UI (now inside FormsHeader overlay)
+      <FormsTabs ... />
+      */}
 
       <FormsFilters
         patientFilter={patientFilter}
@@ -435,34 +423,22 @@ const LobbieDashboard = () => {
         onOpenPrint={onOpenPrint}
       />
 
-      {/* Footer bar with ThemedSelect (NO native <select>) */}
+      {/* Footer bar with ThemedSelect */}
       <div className="footer-bar">
-        {/* left: total count */}
         <div className="count-badge">
           {filteredData.length} forms
         </div>
 
-        {/* middle: "Show" dropdown + numbered pager */}
         <div className="pager-wrap">
           <div className="show-wrap" style={{ paddingRight: 10 }}>
             <span className="show-label">Show:</span>
-
-            {/* Themed React-Select replacing native <select> */}
             <div style={{ width: 120 }}>
               <ThemedSelect
                 size="sm"
                 menuPlacement="top"
                 value={{ value: rowsPerPage, label: String(rowsPerPage) }}
-                onChange={(opt) => {
-                  if (opt?.value) {
-                    setRowsPerPage(opt.value);
-                    setCurrentPage(1);
-                  }
-                }}
-                options={[5, 10, 20, 50, 100, 200].map((n) => ({
-                  value: n,
-                  label: String(n),
-                }))}
+                onChange={handleRowsChangeSelect}
+                options={pageSizeOptions}
               />
             </div>
           </div>
@@ -531,7 +507,6 @@ const LobbieDashboard = () => {
           </div>
         </div>
 
-        {/* right: arrow */}
         <button
           className="go-arrow"
           onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}

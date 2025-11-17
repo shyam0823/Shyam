@@ -19,8 +19,8 @@ const PostponeModal = ({ show, onClose, onSubmit, currentDate, currentTime }) =>
       return;
     }
     onSubmit({
-      appointmentDate: date,     // "YYYY-MM-DD"
-      appointmentTime: time,     // "HH:MM"
+      appointment_date: date,     // "YYYY-MM-DD"
+      appointment_time: time,     // "HH:MM"
       reason,
     });
   };

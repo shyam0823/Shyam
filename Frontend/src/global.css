@@ -330,9 +330,10 @@ th.col-header {
 .side-nav,
 .left-nav,
 .nav-rail {
-  background: var(--surface) !important;
+  background: var(--sidebar-bg, var(--surface)) !important;
   border-right: 1px solid var(--border) !important;
   box-shadow: none !important;
+  width: 200px;
 }
 
 /* Sidebar items (default) */
@@ -344,6 +345,7 @@ th.col-header {
   color: var(--text) !important;
   background: transparent !important;
   border-radius: 10px;
+  
 }
 
 /* Sidebar icons (remove legacy blue squares) */

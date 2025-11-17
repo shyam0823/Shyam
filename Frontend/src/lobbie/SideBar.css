@@ -1,109 +1,179 @@
-/* Sidebar.css — Tokenized Version */
+/* ---------------- SideBar.css (Theme-Ready) ---------------- */
+
+:root {
+  /* Theme tokens – override these globally if needed */
+  --sidebar-start: #073b58;
+  --sidebar-end: #0b4f6b;
+  --sidebar-bg: linear-gradient(180deg, var(--sidebar-start), var(--sidebar-end));
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --text-on-sidebar: #ffffff;
+  --primary: #1b86f2;
+  --primary-contrast: #ffffff;
+  --focus-ring: rgba(27,134,242,0.08);
+}
+
+/* ---------------- Global sidebar containers (THEME MODE) ---------------- */
+/* GLOBAL sidebar override — SAFE and theme-aware */
+.app-sidebar,
+.side-nav,
+.left-nav,
+.nav-rail {
+  background: var(--surface) !important;
+  border-right: 1px solid var(--border) !important;
+  box-shadow: none !important;
+  width: 200px;
+}
+
+/* DO NOT override .sidebar here */
+
+/* ---------------- Sidebar container ---------------- */
 .sidebar {
-  width: 60px;
-  background: var(--panel);
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  border-right: 1px solid var(--border);
-  color: var(--text);
+  width: 240px;
+  min-height: 100vh;
+  padding: 20px 12px;
+  background: var(--sidebar-bg) !important;
+  color: var(--text-on-sidebar);
+  box-sizing: border-box;
+  font-family: Inter, "Segoe UI", Tahoma, sans-serif;
+  border-radius: 10px;
+  overflow: hidden;
 }
 
+/* ---------------- Logo item ---------------- */
 .sidebar-logo {
-  margin: 24px 0 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
+  text-decoration: none;
+  border-radius: 10px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* Navigation */
+.sidebar-logo .logo-icon,
+.sidebar-logo .logo-text {
+  color: var(--text-on-sidebar) !important;
+  text-decoration: none !important;
+}
+
+.sidebar-logo.logo-active {
+  background: rgba(255,255,255,0.08) !important;
+  color: var(--text-on-sidebar) !important;
+}
+
+/* ---------------- Logo icon ---------------- */
+.logo-icon {
+  flex: 0 0 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.08);
+  border-radius: 8px;
+  font-size: 18px;
+  color: var(--text-on-sidebar);
+}
+
+.logo-text {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--text-on-sidebar);
+}
+
+/* ---------------- Section heading ---------------- */
+.sidebar-heading {
+  color: rgba(255,255,255,0.9);
+  font-weight: 600;
+  font-size: 13px;
+  margin: 12px 0 6px 6px;
+}
+
+/* ---------------- Nav wrapper ---------------- */
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
-.nav-item {
-  padding: 12px 0;
-  width: 100%;
+/* ---------------- Nav item ---------------- */
+.sidebar .nav-item {
   display: flex;
-  justify-content: center;
   align-items: center;
+  gap: 8px;
+  padding: 10px 10px;
+  width: 100%;
   border-radius: 8px;
-  color: var(--text);
-  transition: background 0.2s ease, color 0.2s ease;
+  text-decoration: none;
+  color: var(--text-on-sidebar) !important;
+  transition: background .12s ease, transform .06s ease;
+  justify-content: flex-start;
+  box-sizing: border-box;
 }
 
-.nav-item.active {
-  background: color-mix(in srgb, var(--brand-b) 15%, var(--bg));
-  color: var(--brand-a);
-  font-weight: 600;
-}
-
-.nav-item:hover {
-  background: color-mix(in srgb, var(--brand-b) 8%, var(--panel));
-  color: var(--brand-a);
-}
-
-.nav-icon {
-  font-size: 22px;
-}
-
-/* Auth buttons */
-.sidebar-auth-buttons {
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding-bottom: 24px;
-}
-
-.sidebar-auth-buttons .nav-item {
+/* ---------------- Nav icon & label ---------------- */
+.sidebar .nav-icon {
+  flex: 0 0 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  font-size: 18px;
+  color: rgba(207,232,255,0.9);
 }
 
-.sidebar-auth-buttons .nav-item.login:hover,
-.sidebar-auth-buttons .nav-item.logout:hover {
-  background: color-mix(in srgb, var(--brand-b) 10%, var(--panel));
-  color: var(--brand-a);
-  border-radius: 8px;
-}
-
-/* Dropdown */
-.sidebar-dropdown {
-  position: absolute;
-  left: 50px;
-  top: -2px;
-  z-index: 20;
-  min-width: 285px;
-  max-width: 350px;
-  background: var(--surface);
-  border-radius: 8px;
-  box-shadow: var(--shadow);
-  border: 1px solid var(--border);
-  font-size: 16px;
-  color: var(--text);
-  padding: 0;
-  animation: fadeIn 0.14s ease;
-}
-
-.sidebar-dropdown-card {
-  padding: 18px 18px 16px 18px;
-}
-
-.sidebar-dropdown-header {
-  font-weight: 600;
-  font-size: 17px;
-  margin-bottom: 7px;
-  color: var(--brand-a);
-}
-
-.sidebar-dropdown-body {
+.sidebar .nav-label {
+  flex: none;
+  margin-left: 4px;
   font-size: 15px;
-  color: var(--text);
-  line-height: 1.4;
+  color: var(--text-on-sidebar) !important;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-/* Animation */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-7px); }
-  to { opacity: 1; transform: translateY(0); }
+/* ---------------- Hover ---------------- */
+.sidebar .nav-item:hover {
+  background: rgba(255,255,255,0.14) !important;
+  color: #000 !important;
+}
+
+.sidebar .nav-item:hover .nav-label,
+.sidebar .nav-item:hover .nav-icon {
+  color: #000 !important;
+}
+
+/* ---------------- Active ---------------- */
+.sidebar .nav-item.active {
+  background: linear-gradient(90deg, #48e6ff 0%, #14bff0 100%) !important;
+  color: var(--primary-contrast) !important;
+  font-weight: 700;
+}
+
+.sidebar .nav-item.active .nav-label,
+.sidebar .nav-item.active .nav-icon {
+  color: var(--primary-contrast) !important;
+}
+
+/* ---------------- Anchor safety ---------------- */
+.sidebar a {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+/* ---------------- Force left alignment ---------------- */
+.sidebar .nav-item,
+.sidebar .sidebar-logo {
+  justify-content: flex-start !important;
+  text-align: left !important;
+  align-items: center !important;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 420px) {
+  .sidebar { width: 200px; padding: 12px; }
+  .logo-text { font-size: 16px; }
+  .nav-label { font-size: 14px; }
 }

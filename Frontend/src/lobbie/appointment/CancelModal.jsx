@@ -1,14 +1,12 @@
 import React, { useEffect } from "react";
 import "./CancelModal.css";
 
-const CancelModal = ({ show, onClose, onConfirm, patientName }) => {
+const CancelModal = ({ show, onClose, onConfirm, patient_name }) => {
   if (!show) return null;
 
   // Close on Esc
   useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === "Escape") onClose?.();
-    };
+    const onKey = (e) => e.key === "Escape" && onClose?.();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
@@ -21,29 +19,27 @@ const CancelModal = ({ show, onClose, onConfirm, patientName }) => {
         className="cancel-modal"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="cancel-modal-title"
+        aria-labelledby="cancel-title"
         onClick={stop}
       >
-        <div className="cancel-header" id="cancel-modal-title">
-          Cancel Appointment
-        </div>
+        <h3 id="cancel-title" className="cm-title">Cancel Appointment</h3>
 
-        <div className="cancel-body">
-          <p className="cancel-text">
+        <div className="cm-body">
+          <p className="cm-text">
             Are you sure you want to cancel{" "}
-            <strong>{patientName || "this appointment"}</strong>?
+            <strong>{patient_name || "this appointment"}</strong>?
           </p>
-          <p className="cancel-subtext">
+          <p className="cm-subtext">
             This action cannot be undone and the appointment will be permanently
             removed.
           </p>
         </div>
 
-        <div className="cancel-actions">
-          <button className="cancel-btn cancel-no" onClick={onClose}>
-            No, keep it
+        <div className="cm-actions">
+          <button className="cm-btn cm-btn--ghost" onClick={onClose}>
+            Cancel
           </button>
-          <button className="cancel-btn cancel-yes" onClick={onConfirm}>
+          <button className="cm-btn cm-btn--primary" onClick={onConfirm}>
             Yes, cancel it
           </button>
         </div>

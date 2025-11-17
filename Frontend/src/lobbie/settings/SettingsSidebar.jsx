@@ -2,22 +2,22 @@ import React from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import "./SettingsSidebar.css";
 
-
 // Correct relative path: settings → (.. up to lobbie) → components/ThemeDropdown
 import ThemeDropdown from "../components/ThemeDropdown.jsx";
 
+// NOTE: Billing now points to the full-page route (/dash/billing)
 const settingsLinks = [
   { label: "Account", route: "/dash/settings/account" },
   { label: "Appointment Types", route: "/dash/settings/appointment-types" },
   { label: "Automation", route: "/dash/settings/automation" },
-  { label: "Billing", route: "/dash/settings/billing" },
+  { label: "Billing", route: "/dash/billing" },               
   { label: "Branding and Identity", route: "/dash/settings/branding" },
   { label: "Forms", route: "/dash/settings/forms" },
   { label: "Integrations API", route: "/dash/settings/integrations" },
   { label: "Locations", route: "/dash/settings/locations" },
   { label: "Notifications", route: "/dash/settings/notifications" },
   { label: "Users", route: "/dash/settings/users" },
-  { label: "Upload", route: "/dash/settings/uploader"}
+  { label: "Data", route: "/dash/settings/data" }
 ];
 
 export default function SettingsSidebar() {
@@ -35,6 +35,7 @@ export default function SettingsSidebar() {
           <div
             key={route}
             className={`settings-nav-item${
+              // Mark active when the exact route matches (works for /dash/billing too)
               location.pathname === route ? " active" : ""
             }`}
             onClick={() => navigate(route)}
