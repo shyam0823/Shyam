@@ -1,262 +1,629 @@
-"use client"
-
-import { useState, useEffect } from "react"
-import { useNavigate } from "react-router-dom"
-import "./HomePage.css"
-
-function HomePage() {
-  const navigate = useNavigate()
-
-  const heroImages = [
-    "https://thumbs.dreamstime.com/b/close-up-hands-helping-hands-elderly-home-care-close-up-hands-helping-hands-elderly-home-care-mother-daughter-mental-117352153.jpg",
-    "https://www.shutterstock.com/image-photo/holding-hands-help-elderly-person-260nw-2433950777.jpg",
-    "https://images.pexels.com/photos/3768131/pexels-photo-3768131.jpeg?cs=srgb&dl=pexels-olly-3768131.jpg&fm=jpg",
-    "https://www.shutterstock.com/image-photo/woman-doctor-service-help-support-260nw-1688433571.jpg",
-    "https://static.vecteezy.com/system/resources/thumbnails/016/341/683/small_2x/homecare-nursing-service-and-elderly-people-cardiology-healthcare-close-up-of-young-hispanic-female-doctor-nurse-check-mature-caucasian-man-patient-heartbeat-using-stethoscope-during-visit-free-photo.jpg",
-    "https://media.istockphoto.com/id/1487980045/photo/caregiver-doing-regular-check-up-of-senior-woman-in-her-home.jpg?s=612x612&w=0&k=20&c=Gzw1-TGLxqNnIz_CwMohwk9GIr88zxaP99Il_6f1Q_A=",
-  ]
-
-  const [currentImageIndex, setCurrentImageIndex] = useState(0)
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % heroImages.length)
-    }, 5000) // Change image every 5 seconds
-
-    return () => clearInterval(interval)
-  }, [heroImages.length])
-
-  const handleEmployeePortalClick = () => {
-    navigate("/login")
-  }
-
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import "./HomePage.css";
+import { FaPhoneAlt, FaEnvelope, FaSearch, FaSun } from "react-icons/fa";
+import { FaLocationDot } from "react-icons/fa6";
+import { FaCalendarAlt } from "react-icons/fa";
+ 
+const HomePage = () => {
+  const navigate = useNavigate();
   return (
-    <div className="homepage-container">
-      {/* Header */}
-      <header className="homepage-header">
-        <div className="logo-section">
-          <img
-            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQX-tviCnKExYEC23Ytc1BQZ_oNJxilc9V10Q&s"
-            alt="GIA Homecare Services"
-            className="home-logo"
-          />
-          <div className="logo-text">
-            <div className="main-title">HOMECARE SERVICES</div>
-            <div className="sub-title">Excellent Care just for You</div>
+    <div className="homepage">
+ 
+      {/* ---- Top Bar ---- */}
+      <div className="top-bar">
+        <div className="left-info">
+          <span><FaEnvelope /> info@example.com</span>
+          <span><FaPhoneAlt /> +1 66589 14556</span>
+        </div>
+ 
+        <div className="right-info">
+          <FaSun className="icon" />
+ 
+          <img src="https://flagcdn.com/us.svg" className="flag" alt="flag" />
+ 
+          <select className="currency">
+            <option>USD</option>
+            <option>INR</option>
+            <option>EUR</option>
+          </select>
+ 
+          <div className="social-icons">
+            <i className="fab fa-facebook"></i>
+            <i className="fab fa-instagram"></i>
+            <i className="fab fa-twitter"></i>
+            <i className="fab fa-linkedin"></i>
           </div>
-        </div>
-        <nav className="nav-section">
-          <a href="#aboutus">ABOUT US</a>
-          <a href="#services">SERVICES</a>
-          <a href="#servicearea">SERVICE AREA</a>
-          <a href="#referral">REFERRAL</a>
-          <a href="#employment">EMPLOYMENT</a>
-        </nav>
-        <div className="portal-section">
-          <button className="employee-portal-btn" onClick={handleEmployeePortalClick}>
-            EMPLOYEE PORTAL
-          </button>
-        </div>
-      </header>
-
-      {/* Hero Section */}
-      <div className="hero-section">
-        <div className="hero-image-container">
-          {heroImages.map((image, index) => (
-            <img
-              key={index}
-              src={image || "/placeholder.svg"}
-              alt="Homecare"
-              className={`homepage-image ${index === currentImageIndex ? "active" : ""}`}
-            />
-          ))}
-        </div>
-        <div className="hero-overlay">
-          <span className="hero-title">Your Partner in Home-Based Healthcare</span>
         </div>
       </div>
-
-      {/* Half Image - Half Content Section */}
-      <section className="care-section">
-        <div className="care-image">
-          <img src="https://images.pexels.com/photos/7551667/pexels-photo-7551667.jpeg?cs=srgb&dl=pexels-kampus-7551667.jpg&fm=jpg" alt="Care" />
+ 
+      {/* ---- Navbar ---- */}
+      <nav className="main-navbar">
+        <div className="logo">
+          <img
+            src="src/assets/gia-logo.png"
+            alt="logo"
+          />
+          <h3>HOMECARE SERVICES</h3>
         </div>
-        <div className="care-content">
-          <h2>Professional Care You Can Trust</h2>
-          <div className="care-icon">
-            <span role="img" aria-label="dove">
-              🕊️
-            </span>
+ 
+        <ul className="nav-links">
+          <li className="active">Home</li>
+          <li>About Us</li>
+          <li>Service</li>
+          <li>Blog</li>
+          <li>Employment</li>
+          <li>Contact Us</li>
+        </ul>
+ 
+        <div className="nav-buttons">
+          <button className="login-btn" onClick={() => navigate("/login")}>
+        Login
+      </button>
+        </div>
+      </nav>
+ 
+      {/* ---- Hero Section ---- */}
+      <section className="hero">
+ 
+        <div className="hero-left">
+          <div className="hero-rating">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="avatar" />
+            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="avatar" />
+            <img src="https://randomuser.me/api/portraits/men/78.jpg" alt="avatar" />
+ 
+            <div className="rate-info">
+              <h4>1K+ Appointments</h4>
+              <span className="stars">★★★★★ 5.0 Ratings</span>
+            </div>
           </div>
-          <p>
-            At <b>GIA Home Care Services (GIAHCS)</b>, we are dedicated to improving the quality of life for those we
-            serve through compassionate, personalized, and professional care. Our mission is to empower individuals to
-            thrive in the comfort of their homes by providing reliable support tailored to their unique needs. Whether
-            it's offering daily assistance, skilled nursing care, or fostering greater independence, we work
-            hand-in-hand with families to create solutions that enhance well-being and dignity.
+ 
+          <h1>
+            Discover Health: Find Your <br />
+            Trusted<span className="">🎥</span>Doctors Today
+          </h1>
+ 
+          {/* Search Bar */}
+          <div className="search-bar">
+            <div className="input-field">
+              <FaSearch />
+              <input type="text" placeholder="Search doctors, clinics, hospitals..." />
+            </div>
+ 
+            <div className="input-field">
+              <FaLocationDot />
+              <input type="text" placeholder="Location" />
+            </div>
+ 
+            <div className="input-field">
+              <FaCalendarAlt />
+              <input type="date" />
+            </div>
+ 
+            <button className="search-btn">
+              <FaSearch /> Search
+            </button>
+          </div>
+        </div>
+ 
+        <div className="hero-right">
+          <img
+            src="https://images.pexels.com/photos/5452201/pexels-photo-5452201.jpeg"
+            alt="doctor"
+            className="doctor-img"
+          />
+ 
+          <div className="appointment-box">
+            <h2>1K</h2>
+            <p>Appointments Completed</p>
+          </div>
+        </div>
+ 
+      </section>
+ 
+      {/* ---- Services Icon Section ---- */}
+<section className="services-box">
+  <div className="service-item">
+  <div className="service-icon purple ">
+    <img src="src/assets/img/icons/list-icon-01.svg" alt="" />
+  </div>
+  <p>Book Appointment</p>
+</div>
+ 
+ 
+  <div className="service-item">
+    <div className="service-icon blue">
+      <img src="src/assets/img/icons/list-icon-02.svg" alt="Book Appointment" />
+    </div>
+    <p>Talk to Doctors</p>
+  </div>
+ 
+  <div className="service-item">
+    <div className="service-icon pink">
+      <img src="src/assets/img/icons/list-icon-03.svg" alt="Book Appointment" />
+    </div>
+    <p>Hospitals & Clinics</p>
+  </div>
+  <div className="service-item">
+    <div className="service-icon teal">
+      <img src="src/assets/img/icons/list-icon-04.svg" alt="Book Appointment" />
+    </div>
+    <p>Healthcare</p>
+  </div>
+ 
+  <div className="service-item">
+    <div className="service-icon violet">
+      <img src="src/assets/img/icons/list-icon-05.svg" alt="Book Appointment" />
+    </div>
+    <p>Medicine & Supplies</p>
+  </div>
+ 
+  <div className="service-item">
+    <div className="service-icon orange">
+      <img src="src/assets/img/icons/list-icon-06.svg" alt="Book Appointment" />
+    </div>
+    <p>Lab Testing</p>
+  </div>
+ 
+  <div className="service-item">
+    <div className="service-icon green">
+      <img src="src/assets/img/icons/list-icon-07.svg" alt="Book Appointment" />
+    </div>
+    <p>Home Care</p>
+  </div>
+</section>
+{/* ---- Top Specialties Section ---- */}
+<section className="specialties-section">
+ 
+  <div className="specialties-top">
+    <button className="specialties-pill">● Top Specialties ●</button>
+    <h2>Highlighting the Care & Support</h2>
+  </div>
+ 
+  {/* Slider Container */}
+  <div className="specialties-slider-wrapper">
+   
+    {/* Left Button */}
+    <button className="slide-btn left" onClick={() => {
+      document.getElementById("specialtyScroll").scrollBy({ left: -300, behavior: "smooth" });
+    }}>
+      ❮
+    </button>
+ 
+    <div className="specialties-slider" id="specialtyScroll">
+ 
+      {/* Cards */}
+      {[
+        {
+          img: "https://images.pexels.com/photos/6129059/pexels-photo-6129059.jpeg",
+          icon: "https://cdn-icons-png.flaticon.com/512/2966/2966327.png",
+          name: "Cardiology",
+          doctors: "254 Doctors"
+        },
+        {
+          img: "https://images.pexels.com/photos/6749772/pexels-photo-6749772.jpeg",
+          icon: "https://cdn-icons-png.flaticon.com/512/2966/2966333.png",
+          name: "Orthopedics",
+          doctors: "151 Doctors"
+        },
+        {
+          img: "https://images.pexels.com/photos/4386467/pexels-photo-4386467.jpeg",
+          icon: "https://cdn-icons-png.flaticon.com/512/2966/2966325.png",
+          name: "Neurology",
+          doctors: "176 Doctors"
+        },
+        {
+          img: "https://images.pexels.com/photos/7088521/pexels-photo-7088521.jpeg",
+          icon: "https://cdn-icons-png.flaticon.com/512/2966/2966328.png",
+          name: "Pediatrics",
+          doctors: "124 Doctors"
+        },
+        {
+          img: "https://images.pexels.com/photos/7176327/pexels-photo-7176327.jpeg",
+          icon: "https://cdn-icons-png.flaticon.com/512/2966/2966331.png",
+          name: "Psychiatry",
+          doctors: "112 Doctors"
+        },
+        {
+          img: "https://images.pexels.com/photos/6749774/pexels-photo-6749774.jpeg",
+          icon: "https://cdn-icons-png.flaticon.com/512/2966/2966326.png",
+          name: "Endocrinology",
+          doctors: "104 Doctors"
+        },
+        {
+          img: "https://images.pexels.com/photos/5452201/pexels-photo-5452201.jpeg",
+          icon: "https://cdn-icons-png.flaticon.com/512/2966/2966330.png",
+          name: "Pulmonology",
+          doctors: "41 Doctors"
+        },
+        {
+          img: "https://images.pexels.com/photos/4386465/pexels-photo-4386465.jpeg",
+          icon: "https://cdn-icons-png.flaticon.com/512/2966/2966334.png",
+          name: "Urology",
+          doctors: "39 Doctors"
+        }
+      ].map((item, index) => (
+        <div className="specialty-card" key={index}>
+          <div className="specialty-img" style={{ backgroundImage: `url(${item.img})` }}>
+            <img className="specialty-icon" src={item.icon} alt="icon" />
+          </div>
+          <h3>{item.name}</h3>
+          <p>{item.doctors}</p>
+        </div>
+      ))}
+ 
+    </div>
+ 
+    {/* Right Button */}
+    <button className="slide-btn right" onClick={() => {
+      document.getElementById("specialtyScroll").scrollBy({ left: 300, behavior: "smooth" });
+    }}>
+      ❯
+    </button>
+ 
+  </div>
+</section>
+{/* ---- WHY BOOK WITH US ---- */}
+<section className="why-section">
+ 
+  {/* BLUE PILL TITLE */}
+  <div className="why-pill">● Why Book With Us ●</div>
+ 
+  <div className="why-container">
+ 
+    {/* LEFT IMAGES GRID */}
+    <div className="why-images">
+      <img src="src/assets/img/img-02.jpg" className="big-img" alt="" />
+      <div className="grid-row">
+        <img src="src/assets/img/img-01.jpg" className="small-img" alt="" />
+        <img src="src/assets/img/lab-image.jpg" className="small-img" alt="" />
+      </div>
+    </div>
+ 
+    {/* RIGHT TEXT CONTENT */}
+    <div className="why-text">
+      <h1>
+        We are committed to <br />
+        understanding your <span className="blue-text">unique needs</span> <br />
+        and <span className="blue-text">delivering care.</span>
+      </h1>
+ 
+      <p className="why-description">
+        As a trusted healthcare provider in our community, we are passionate about promoting
+        health and wellness beyond the clinic. We actively engage in community outreach programs,
+        health fairs, and educational workshops.
+      </p>
+ 
+      {/* Accordion */}
+      <div className="accordion">
+        <div className="accordion-item open">
+          <div className="accordion-header">
+            <span>01 . Our Vision</span>
+            <span className="minus">−</span>
+          </div>
+          <p className="accordion-content">
+            We envision a community where everyone has access to high-quality healthcare
+            and the resources they need to lead healthy, fulfilling lives.
           </p>
         </div>
-      </section>
-
-      {/* Services Section */}
-      <div className="services-section" id="services">
-        <h2 className="services-title">Our Services</h2>
-        <div className="services-grid">
-          <div className="service-card">
-            <div className="service-icon">
-              <img src="https://cdn-icons-png.flaticon.com/512/1077/1077012.png" alt="Group Adult Foster Care" />
-            </div>
-            <h3>Group Adult Foster Care Services</h3>
-            <span className="service-more">MORE</span>
-          </div>
-
-          <div className="service-card">
-            <div className="service-icon">
-              <img src="https://cdn-icons-png.flaticon.com/512/2920/2920259.png" alt="Skilled Nursing" />
-            </div>
-            <h3>Skilled Nursing Services</h3>
-            <span className="service-more">MORE</span>
-          </div>
-
-          <div className="service-card">
-            <div className="service-icon">
-              <img src="https://cdn-icons-png.flaticon.com/512/4320/4320355.png" alt="Private Duty Live-In" />
-            </div>
-            <h3>Private Duty Live-In Services</h3>
-            <span className="service-more">MORE</span>
-          </div>
-
-          <div className="service-card">
-            <div className="service-icon">
-              <img src="https://cdn-icons-png.flaticon.com/512/3082/3082048.png" alt="Homemaker Services" />
-            </div>
-            <h3>Homemaker Services</h3>
-            <span className="service-more">MORE</span>
+ 
+        <div className="accordion-item">
+          <div className="accordion-header">
+            <span>02 . Our Mission</span>
+            <span className="plus">+</span>
           </div>
         </div>
       </div>
-
-      {/* Why Choose Us */}
-      <div className="why-choose-us">
-        <div className="why-content">
-          <h2 className="why-title">Why Choose Us?</h2>
-
-          <div className="why-item">
-            <div className="why-number">1</div>
-            <div className="why-text">
-              <h3>Comprehensive and Specialized Care Services</h3>
-              <p>
-                We offer a range of personalized care options, including private duty nursing, adult foster care, and
-                group adult foster care. This ensures that each client is cared for in a way that fits their unique
-                needs.
-              </p>
-            </div>
-          </div>
-
-          <div className="why-item highlighted">
-            <div className="why-number">2</div>
-            <div className="why-text">
-              <h3>Experienced and Compassionate Team</h3>
-              <p>
-                Our team is made up of trained caregivers, skilled nurses, and care managers dedicated to delivering
-                exceptional service with dignity and respect. We continually invest in training and professional
-                development.
-              </p>
-            </div>
-          </div>
-
-          <div className="why-item">
-            <div className="why-number">3</div>
-            <div className="why-text">
-              <h3>Personalized Support and Reliable Caregivers</h3>
-              <p>
-                Trust and consistency are at the core of our services. Our caregivers provide reliable, compassionate,
-                and personalized support that helps clients feel safe and cared for at home.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="why-image">
-          <img src="https://static.vecteezy.com/system/resources/previews/043/286/915/non_2x/asian-female-doctor-wearing-surgical-gown-touching-the-arm-of-an-elderly-patient-sitting-on-a-wheelchair-encouraging-do-not-worry-about-treatment-concept-of-medical-services-in-hospitals-photo.jpg" alt="Caregiver assisting elderly woman" />
-        </div>
-      </div>
-
-      {/* Footer */}
-      <footer className="contactus-footer">
-        <div className="contactus-info-row">
-          <div className="contactus-info-col">
-            <h3 className="contactus-heading">Office Location</h3>
-            <div className="contactus-icon-circle">
-              <span className="contactus-icon">&#128205;</span>
-            </div>
-            <p>
-              997 Millbury Street <br />
-              Unit 4, Worcester, MA 01607
-            </p>
-          </div>
-          <div className="contactus-info-col">
-            <h3 className="contactus-heading">Phone Number</h3>
-            <div className="contactus-icon-circle">
-              <span className="contactus-icon">&#128222;</span>
-            </div>
-            <p>(508) 304-6985</p>
-          </div>
-          <div className="contactus-info-col">
-            <h3 className="contactus-heading">Email Address</h3>
-            <div className="contactus-icon-circle">
-              <span className="contactus-icon">&#9993;</span>
-            </div>
-            <p>info@giahomecareservices.com</p>
-          </div>
-          <div className="contactus-info-col">
-            <h3 className="contactus-heading">Office Hours</h3>
-            <div className="contactus-icon-circle">
-              <span className="contactus-icon">&#128336;</span>
-            </div>
-            <p>
-              Weekdays: 9AM - 5PM <br />
-              Weekends: CLOSED
-            </p>
-          </div>
-        </div>
-
-        <div className="contactus-details-map-row">
-          <div className="contactus-map-col">
-            <iframe
-              title="GIA Homecare Office Location"
-              src="https://www.google.com/maps?q=997+Millbury+St+Unit+4,+Worcester,+MA+01607&output=embed"
-              width="100%"
-              height="300"
-              frameBorder="0"
-              allowFullScreen
-              aria-hidden="false"
-              tabIndex="0"
-            ></iframe>
-          </div>
-          <div className="contactus-details-col">
-            <h2 className="contactus-contact-title">Contact Us</h2>
-            <div className="contactus-contact-sub">Feel free to contact us anytime!</div>
-            <div className="contactus-detail-row">
-              <span className="contactus-icon">&#128205;</span>
-              <span className="contactus-detail-label">Address:</span>
-              <span className="contactus-detail-value">997 Millbury Street Unit 4, Worcester MA 01607</span>
-            </div>
-            <div className="contactus-detail-row">
-              <span className="contactus-icon">&#9993;</span>
-              <span className="contactus-detail-label">Email:</span>
-              <span className="contactus-detail-value">info@giahomecareservices.com</span>
-            </div>
-            <div className="contactus-detail-row">
-              <span className="contactus-icon">&#128222;</span>
-              <span className="contactus-detail-label">Phone:</span>
-              <span className="contactus-detail-value">508-304-6985</span>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
-  )
-}
-
-export default HomePage
+  </div>
+ 
+  {/* ---- BOTTOM STEPS ---- */}
+  <div className="steps-section">
+ 
+    <div className="step-item">
+      <div className="step-icon blue-step">
+        <img src="src/assets/img/icons/way-icon.svg" alt="Book Appointment" />
+      </div>
+      <h3>Search For Doctors</h3>
+      <p>Search for a doctor based on specialization, location, or availability for treatments.</p>
+    </div>
+ 
+    <div className="step-item">
+      <div className="step-icon orange-step">
+        <img src="src/assets/img/icons/medical-icon-02.svg" alt="Book Appointment" />
+      </div>
+      <h3>Check Doctor Profile</h3>
+      <p>Explore detailed doctor profiles to make informed healthcare decisions.</p>
+    </div>
+ 
+    <div className="step-item">
+      <div className="step-icon cyan-step">
+        <img src="src/assets/img/icons/list-icon-01.svg" alt="Book Appointment" />
+      </div>
+      <h3>Schedule Appointment</h3>
+      <p>Select your preferred doctor, time slot, and confirm your appointment.</p>
+    </div>
+ 
+    <div className="step-item">
+      <div className="step-icon purple-step">
+        <img src="src/assets/img/icons/medical-icon-04.svg" alt="Book Appointment" />
+      </div>
+      <h3>Get Your Solution</h3>
+      <p>Discuss your health concerns and receive personalized treatment advice.</p>
+    </div>
+ 
+  </div>
+ 
+</section>
+{/* ======================= TESTIMONIALS ========================= */}
+<section className="testimonial-section">
+ 
+  <div className="testimonial-pill">● Testimonials ●</div>
+ 
+  <h2 className="testimonial-title">1k Users Trust Gia Homecare Worldwide</h2>
+ 
+  <div className="testimonial-row">
+ 
+    {/* 1 */}
+    <div className="testimonial-card">
+      <div className="stars">★★★★★</div>
+      <h3>Nice Treatment</h3>
+      <p className="review-text">
+        I had a wonderful experience the staff was friendly and attentive,
+        and Dr. Smith took the time to explain everything clearly.
+      </p>
+ 
+      <div className="reviewer">
+        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="" />
+        <div>
+          <h4>Deny Hendrawan</h4>
+          <span>United States</span>
+        </div>
+      </div>
+    </div>
+ 
+    {/* 2 */}
+    <div className="testimonial-card">
+      <div className="stars">★★★★★</div>
+      <h3>Good Hospitality</h3>
+      <p className="review-text">
+        Genuinely cares about his patients. He helped me understand my
+        condition and worked with me to create a plan.
+      </p>
+ 
+      <div className="reviewer">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="" />
+        <div>
+          <h4>Johnson DWayne</h4>
+          <span>United States</span>
+        </div>
+      </div>
+    </div>
+ 
+    {/* 3 */}
+    <div className="testimonial-card">
+      <div className="stars">★★★★★</div>
+      <h3>Nice Treatment</h3>
+      <p className="review-text">
+        I had a great experience with Dr. Chen. She was not only professional
+        but made me feel comfortable discussing anything.
+      </p>
+ 
+      <div className="reviewer">
+        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="" />
+        <div>
+          <h4>Rayan Smith</h4>
+          <span>United States</span>
+        </div>
+      </div>
+    </div>
+ 
+  </div>
+ 
+</section>
+{/* ======================= STATS SECTION ========================= */}
+<section className="stats-section">
+ 
+  <div className="stat-box">
+    <h1>100+</h1>
+    <div className="underline green"></div>
+    <p>Doctors Available</p>
+  </div>
+ 
+  <div className="stat-box">
+    <h1>40+</h1>
+    <div className="underline purple"></div>
+    <p>Specialities</p>
+  </div>
+ 
+  <div className="stat-box">
+    <h1>1000+</h1>
+    <div className="underline blue"></div>
+    <p>Bookings Done</p>
+  </div>
+ 
+  <div className="stat-box">
+    <h1>58+</h1>
+    <div className="underline pink"></div>
+    <p>Hospitals & Clinic</p>
+  </div>
+ 
+  <div className="stat-box">
+    <h1>150+</h1>
+    <div className="underline yellow"></div>
+    <p>Lab Tests Available</p>
+  </div>
+ 
+</section>
+{/* ======================= FAQ SECTION ========================= */}
+<section className="faq-section">
+ 
+  <button className="faq-pill">● FAQ's ●</button>
+ 
+  <h2 className="faq-title">Your Questions are Answered</h2>
+ 
+  <div className="faq-item open">
+    <div className="faq-question">
+      <span>How do I book an appointment with a doctor?</span>
+      <span className="faq-minus">−</span>
+    </div>
+    <p className="faq-answer">
+      Yes, simply visit our website and log in or create an account.
+      Search for a doctor based on specialization, location, or availability
+      & confirm your booking.
+    </p>
+  </div>
+ 
+  <div className="faq-item">
+    <div className="faq-question">
+      <span>Can I request a specific doctor when booking my appointment?</span>
+      <span className="faq-plus">+</span>
+    </div>
+  </div>
+ 
+  <div className="faq-item">
+    <div className="faq-question">
+      <span>What should I do if I need to cancel or reschedule my appointment?</span>
+      <span className="faq-plus">+</span>
+    </div>
+  </div>
+ 
+  <div className="faq-item">
+    <div className="faq-question">
+      <span>What if I'm running late for my appointment?</span>
+      <span className="faq-plus">+</span>
+    </div>
+  </div>
+ 
+  <div className="faq-item">
+    <div className="faq-question">
+      <span>Can I book appointments for family members or dependents?</span>
+      <span className="faq-plus">+</span>
+    </div>
+  </div>
+ 
+</section>
+{/* ======================= FOOTER TOP CTA ========================= */}
+<section className="footer-cta">
+  <div className="footer-cta-left">
+    <h1>Working for Your Better <br /> Health.</h1>
+  </div>
+ 
+  <div className="footer-cta-right">
+    <div className="cta-item">
+      <div className="cta-icon">
+        <img src="src/assets/img/icons/comment-icon.svg" alt="" />
+        <i className="fas fa-headset"></i>
+      </div>
+      <div>
+        <h4>Customer Support</h4>
+        <p>+1 56589 54598</p>
+      </div>
+    </div>
+ 
+    <div className="cta-item">
+      <div className="cta-icon">
+        <img src="src/assets/img/icons/medical-icon-03.svg" alt="" />
+        <i className="fas fa-envelope"></i>
+      </div>
+      <div>
+        <h4>Drop Us an Email</h4>
+        <p>info1256@example.com</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+ 
+{/* ======================= MAIN FOOTER ========================= */}
+<footer className="footer-area">
+ 
+  <div className="footer-columns">
+ 
+    {/* Company */}
+    <div className="footer-column">
+      <h3>Company</h3>
+      <p>About</p>
+      <p>Features</p>
+      <p>Works</p>
+      <p>Careers</p>
+      <p>Locations</p>
+    </div>
+ 
+    {/* Treatments */}
+    <div className="footer-column">
+      <h3>Treatments</h3>
+      <p>Dental</p>
+      <p>Cardiac</p>
+      <p>Spinal Cord</p>
+      <p>Hair Growth</p>
+      <p>Anemia & Disorder</p>
+    </div>
+ 
+    {/* Specialities */}
+    <div className="footer-column">
+      <h3>Specialities</h3>
+      <p>Transplant</p>
+      <p>Cardiologist</p>
+      <p>Oncology</p>
+      <p>Pediatrics</p>
+      <p>Gynacology</p>
+    </div>
+ 
+    {/* Utilities */}
+    <div className="footer-column">
+      <h3>Utilites</h3>
+      <p>Pricing</p>
+      <p>Contact</p>
+      <p>Request A Quote</p>
+      <p>Premium Membership</p>
+      <p>Integrations</p>
+    </div>
+ 
+    {/* Newsletter */}
+    <div className="footer-column newsletter">
+      <h3>Newsletter</h3>
+      <p>Subscribe & Stay Updated from the Gia Homecare</p>
+ 
+      <div className="newsletter-box">
+        <input type="email" placeholder="Enter Email Address" />
+        <button className="send-btn">
+          <i className="fas fa-paper-plane"></i> Send
+        </button>
+      </div>
+ 
+      <h3 className="connect-title">Connect With Us</h3>
+ 
+      <div className="social-row">
+        <i className="fab fa-facebook"></i>
+        <i className="fab fa-x-twitter"></i>
+        <i className="fab fa-instagram"></i>
+        <i className="fab fa-linkedin"></i>
+        <i className="fab fa-pinterest"></i>
+      </div>
+    </div>
+ 
+  </div>
+ 
+  {/* COPYRIGHT BAR */}
+  <div className="footer-bottom">
+    <p>Copyright © 2025 Gia Homecare. All Rights Reserved</p>
+ 
+    <div className="payment-icons">
+      <img src="src/assets/img/icons/card-01.svg" alt="" />
+      <img src="src/assets/img/icons/card-02.svg" alt="" />
+      <img src="src/assets/img/icons/card-04.svg" alt="" />
+      <img src="src/assets/img/icons/card-05.svg" alt="" />
+      <img src="src/assets/img/icons/card-06.svg" alt="" />
+      <img src="src/assets/img/icons/card-03.svg" alt="" />
+    </div>
+  </div>
+ 
+</footer>
+ 
+ 
+    </div>
+  );
+};
+ 
+export default HomePage;
