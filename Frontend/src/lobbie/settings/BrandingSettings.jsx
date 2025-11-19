@@ -11,7 +11,7 @@ function BrandingSettings() {
   const [message, setMessage] = useState("");
 
   // 🌐 API base URL (adjust if your Flask runs on a different port)
-  const API_BASE = "https://gia-xosi.onrender.com";
+  const API_BASE = "http://127.0.0.1:5000";
 
   // Fetch existing branding data from Flask
   useEffect(() => {

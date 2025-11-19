@@ -1,12 +1,16 @@
+// src/pages/AssignedForms.jsx
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
+import { api } from "../api/api"; // centralized axios instance with auth interceptor
 import { fetchPatientById } from "../api/PatientApi.js";
 import "./CustomerPage.css";
 
 /* ---------------- helpers ---------------- */
 const getToken = () =>
-  localStorage.getItem("token") || localStorage.getItem("access_token") || "";
+  localStorage.getItem("auth_token") ||
+  localStorage.getItem("token") ||
+  localStorage.getItem("access_token") ||
+  "";
 
 const getUser = () => {
   try {
@@ -90,7 +94,7 @@ export default function AssignedForms() {
   const [loading, setLoading] = useState(true);
   const [displayName, setDisplayName] = useState("");
 
-  // Load assigned forms
+  // Load assigned forms (uses api instance -> auth header automatically applied)
   useEffect(() => {
     if (!roleIsCustomer(role)) {
       setRows([]);
@@ -98,20 +102,89 @@ export default function AssignedForms() {
       return;
     }
 
-    const source = axios.CancelToken.source();
+    let mounted = true;
     setLoading(true);
 
-    axios
-      .get(`/home/patient_forms/${patientId}`, {
-        headers: { Authorization: `Bearer ${token}` },
-        cancelToken: source.token,
-      })
-      .then((res) => setRows(Array.isArray(res.data) ? res.data : []))
-      .catch((err) => console.error("Load patient forms failed:", err))
-      .finally(() => setLoading(false));
+    (async () => {
+      try {
+        // Use the endpoint that returns assignments from form_status
+        // (this endpoint exists in your backend and returns completion info)
+        const res = await api.get(`/api/home/patient_forms/${patientId}`);
 
-    return () => source.cancel();
-  }, [patientId, role, token]);
+        // Debug log in case shapes differ
+        console.log("DEBUG: raw forms response", res && res.data ? res.data : res);
+
+        // normalize the various shapes backend might return
+        let payload = res?.data ?? res;
+
+        if (payload && !Array.isArray(payload)) {
+          if (Array.isArray(payload.results)) payload = payload.results;
+          else if (Array.isArray(payload.items)) payload = payload.items;
+          else if (Array.isArray(payload.forms)) payload = payload.forms;
+          else if (payload.forms && typeof payload.forms === "object" && !Array.isArray(payload.forms)) {
+            payload = Object.values(payload.forms);
+          } else if (Object.keys(payload).length && !Array.isArray(payload)) {
+            const maybeArray = Object.values(payload).filter(
+              (v) => v && (v.form_id || v.FormID || v.name || v.form_name || v.title)
+            );
+            if (maybeArray.length) payload = maybeArray;
+          }
+        }
+
+        const arr = Array.isArray(payload) ? payload : [];
+
+        const normalized = arr.map((r) => {
+          const id =
+            r?.form_id ??
+            r?.FormID ??
+            r?.formId ??
+            r?.id ??
+            r?.ID ??
+            r?.formId ??
+            r?.form_id;
+          const name =
+            r?.form_name ??
+            r?.FormName ??
+            r?.form ??
+            r?.name ??
+            r?.title ??
+            `Form ${id}`;
+          const rawFields = r?.Fields ?? r?.fields ?? r?.questions ?? r?.fields_list ?? [];
+          const fields = Array.isArray(rawFields)
+            ? rawFields.map((f) => ({
+                field_id: f?.field_id ?? f?.FieldID ?? f?.id ?? f?.ID ?? null,
+                label: f?.label ?? f?.Label ?? f?.field_label ?? f?.question ?? "",
+                type: f?.type ?? f?.Type ?? f?.field_type ?? "text",
+              }))
+            : [];
+          const completion =
+            r?.completion ??
+            r?.completion_percentage ??
+            r?.progress ??
+            r?.progress_pct ??
+            r?.completion_percentage;
+          const status = r?.status ?? (Number(completion) >= 100 ? "Completed" : "Active");
+
+          return { ...r, form_id: id, form_name: name, fields, completion, status };
+        });
+
+        if (!mounted) return;
+        setRows(normalized);
+      } catch (err) {
+        console.error(
+          "Load patient forms failed (normalized fetch):",
+          err?.response?.data ?? err?.message ?? err
+        );
+        if (mounted) setRows([]);
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    })();
+
+    return () => {
+      mounted = false;
+    };
+  }, [patientId, role]);
 
   // Compute name dynamically
   useEffect(() => {
@@ -124,21 +197,18 @@ export default function AssignedForms() {
     if (!derived && patientId) {
       fetchPatientById(patientId)
         .then((p) => {
-          const first =
-            p.first_name || p.FirstName || p.name?.split(" ")[0] || "";
-          const last =
-            p.last_name || p.LastName || p.name?.split(" ").slice(1).join(" ") || "";
+          const first = p.first_name || p.FirstName || p.name?.split(" ")[0] || "";
+          const last = p.last_name || p.LastName || p.name?.split(" ").slice(1).join(" ") || "";
           const full =
-            p.full_name ||
-            p.name ||
-            `${first} ${last}`.trim() ||
-            `Patient #${patientId}`;
+            p.full_name || p.name || `${first} ${last}`.trim() || `Patient #${patientId}`;
           setDisplayName(full);
           const u = getUser();
           const updatedUser = { ...u, first_name: first, last_name: last, full_name: full };
           localStorage.setItem("user", JSON.stringify(updatedUser));
         })
-        .catch((err) => console.error("Failed to fetch patient:", err));
+        .catch((err) => {
+          console.error("Failed to fetch patient:", err?.response?.data ?? err?.message ?? err);
+        });
     }
   }, [rows, user, claims, patientId]);
 
@@ -158,26 +228,17 @@ export default function AssignedForms() {
           {!loading &&
             rows.map((r) => {
               const formId = r.form_id ?? r.formId;
-              const name = r.form_name ?? r.form ?? "Untitled Form";
+              const name = r.form_name ?? r.form ?? r.title ?? "Untitled Form";
 
               const completionRaw =
-                r.completion ??
-                r.completion_percentage ??
-                r.progress ??
-                r.progress_pct ??
-                0;
+                r.completion ?? r.completion_percentage ?? r.progress ?? r.progress_pct ?? 0;
 
               const completionVal = Math.max(0, Math.min(100, num(completionRaw)));
               const completion = completionVal.toFixed(2);
 
-              const status =
-                r.status || (completionVal >= 100 ? "Completed" : "Active");
+              const status = r.status || (completionVal >= 100 ? "Completed" : "Active");
 
-              const patientName =
-                r.patient_name ||
-                r.PatientName ||
-                displayName ||
-                `Patient #${patientId}`;
+              const patientName = r.patient_name || r.PatientName || displayName || `Patient #${patientId}`;
 
               return (
                 <div key={formId} className="form-card">
@@ -193,9 +254,7 @@ export default function AssignedForms() {
                   <div className="row">
                     <Link
                       className="btn"
-                      to={`/form-editor/${formId}?patient=${patientId}&forms=${allFormIds.join(
-                        ","
-                      )}&from=customer`}
+                      to={`/form-editor/${formId}?patient=${patientId}&forms=${allFormIds.join(",")}&from=customer`}
                     >
                       Fill / Edit
                     </Link>

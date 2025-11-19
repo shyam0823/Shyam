@@ -1,21 +1,23 @@
-import axios from "axios";
+// src/api/lobbiedashboardApi.js
+// Updated to use centralized safeGet/safePost/safePut helpers
+// This avoids hardcoding /api or /home prefixes and prevents 404s when blueprints
+// are mounted under different url_prefix values.
 
-const BASE_URL = "https://gia-xosi.onrender.com/home";
+import { safeGet, safePost, safePut } from "./api";
 
 // -------------------- Dashboard Data --------------------
 
 // Fetch dashboard data (patients with their assigned forms)
-export async function fetchLobbyDashboard() {
-  const response = await axios.get(`${BASE_URL}/data_grouped`);
-  return response.data;
+export async function fetchLobbyDashboard(params = {}) {
+  // safeGet will try sensible permutations (/home/data_grouped, /api/home/data_grouped, /data_grouped, etc.)
+  return safeGet("/home/data_grouped", params);
 }
 
 // -------------------- Forms --------------------
 
 // Fetch list of all form templates
-export async function fetchForms() {
-  const response = await axios.get(`${BASE_URL}/forms`);
-  return response.data;
+export async function fetchForms(params = {}) {
+  return safeGet("/home/forms", params);
 }
 
 // Assign multiple forms to a patient
@@ -27,8 +29,7 @@ export async function assignFormsToPatient(patientId, formIds, options = {}) {
     dueDate: options.dueDate || null,
     location: options.location || "GIA HR",
   };
-  const response = await axios.post(`${BASE_URL}/assign_forms`, payload);
-  return response.data;
+  return safePost("/home/assign_forms", payload);
 }
 
 // Fetch details for a single form, optionally scoped to a patient
@@ -37,8 +38,7 @@ export async function fetchFormDetails(formId, patientId = null) {
   if (patientId && patientId !== "null") {
     params.patientId = patientId;
   }
-  const response = await axios.get(`${BASE_URL}/forms/${formId}`, { params });
-  return response.data;
+  return safeGet(`/home/forms/${formId}`, params);
 }
 
 // Update a form’s responses; returns updated completion percentage
@@ -47,8 +47,7 @@ export async function updateForm(formId, payload, patientId = null) {
   if (patientId && patientId !== "null") {
     params.patientId = patientId;
   }
-  const response = await axios.put(`${BASE_URL}/forms/${formId}`, payload, { params });
-  return response.data;
+  return safePut(`/home/forms/${formId}`, payload, { params });
 }
 
 // -------------------- Patients --------------------
@@ -59,10 +58,7 @@ export async function archivePatients(patientIds = []) {
     throw new Error("No patientIds provided");
   }
 
-  const response = await axios.put(`${BASE_URL}/patients/archive`, {
-    patientIds,
-  });
-  return response.data;
+  return safePut(`/home/patients/archive`, { patientIds });
 }
 
 //Unarchive patients
@@ -71,10 +67,7 @@ export async function unarchivePatients(patientIds = []) {
     throw new Error("No patientIds provided");
   }
 
-  const response = await axios.put(`${BASE_URL}/patients/unarchive`, {
-    patientIds,
-  });
-  return response.data;
+  return safePut(`/home/patients/unarchive`, { patientIds });
 }
 
 // -------------------- Analytics --------------------
@@ -82,8 +75,7 @@ export async function unarchivePatients(patientIds = []) {
 // Fetch analytics summary for forms
 export async function fetchFormsAnalytics(params = {}) {
   try {
-    const response = await axios.get(`${BASE_URL}/analytics/forms`, { params });
-    return response.data;
+    return await safeGet("/home/analytics/forms", params);
   } catch (err) {
     console.error("fetchFormsAnalytics failed:", err);
     return {
@@ -102,8 +94,7 @@ export async function fetchFormsAnalytics(params = {}) {
 // Fetch analytics summary for patients
 export async function fetchPatientsAnalytics(params = {}) {
   try {
-    const response = await axios.get(`${BASE_URL}/analytics/patients`, { params });
-    return response.data;
+    return await safeGet("/home/analytics/patients", params);
   } catch (err) {
     console.error("fetchPatientsAnalytics failed:", err);
     return {

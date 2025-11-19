@@ -24,7 +24,7 @@ function SettingsAccount() {
 
   const handleSave = async () => {
     try {
-      const res = await axios.post("https://gia-xosi.onrender.com/account/update", formData);
+      const res = await axios.post("http://127.0.0.1:5000/account/update", formData);
       if (res.status === 200) {
         alert("Account updated successfully!");
       }

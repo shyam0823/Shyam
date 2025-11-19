@@ -12,7 +12,7 @@ function PatientForm() {
 
   // Fetch form details
   useEffect(() => {
-    fetch(`https://gia-xosi.onrender.com/home/forms/${formId}`)
+    fetch(`http://127.0.0.1:5000/home/forms/${formId}`)
       .then(res => res.json())
       .then(setForm)
       .catch(err => console.error("Error loading form", err));
@@ -24,7 +24,7 @@ function PatientForm() {
 
   const handleSubmit = async () => {
     try {
-      const resp = await fetch(`https://gia-xosi.onrender.com/home/forms/${formId}`, {
+      const resp = await fetch(`http://127.0.0.1:5000/home/forms/${formId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

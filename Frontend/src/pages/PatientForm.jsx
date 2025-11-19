@@ -9,7 +9,7 @@ function PatientForm() {
 
   // Fetch form details from backend
   useEffect(() => {
-    fetch(`https://gia-xosi.onrender.com/home/forms/${formId}`)
+    fetch(`http://127.0.0.1:5000/home/forms/${formId}`)
       .then((res) => res.json())
       .then((data) => {
         if (!data.error) {
@@ -38,7 +38,7 @@ function PatientForm() {
     setStatusMsg("Submitting...");
 
     try {
-      const res = await fetch(`https://gia-xosi.onrender.com/home/forms/${formId}`, {
+      const res = await fetch(`http://127.0.0.1:5000/home/forms/${formId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

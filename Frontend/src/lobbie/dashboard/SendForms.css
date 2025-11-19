@@ -382,3 +382,119 @@
   color: var(--text);
   font-weight: 500;
 }
+/* ---------- DeliveryControl: glassy pill + popover (add to SendForms.css) ---------- */
+
+.delivery-control {
+  margin-top: 12px;
+  position: relative;
+  max-width: 720px;
+  width: 100%;
+}
+
+.delivery-control-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #374151;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* the pill that opens the popover */
+.delivery-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,250,255,0.98));
+  border: 1px solid rgba(15,23,42,0.06);
+  box-shadow: 0 8px 28px rgba(2,6,23,0.06);
+  border-radius: 12px;
+  cursor: pointer;
+  min-width: 180px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* small icon on the left of pill */
+.pill-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(99,102,241,0.06);
+  color: #374151;
+}
+
+/* label text inside pill */
+.pill-text {
+  flex: 1 1 auto;
+  text-align: left;
+}
+
+/* caret on right */
+.pill-caret {
+  margin-left: 6px;
+  color: #6b7280;
+  font-weight: 700;
+}
+
+/* popover container */
+.delivery-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 340px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), #fff);
+  border-radius: 12px;
+  border: 1px solid rgba(15,23,42,0.06);
+  box-shadow: 0 18px 40px rgba(2,6,23,0.12);
+  padding: 10px;
+  z-index: 3000;
+}
+
+/* each delivery row */
+.delivery-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fff, #fff);
+  border: 1px solid rgba(15,23,42,0.03);
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.delivery-item:last-child {
+  margin-bottom: 0;
+}
+.delivery-item:hover {
+  background: rgba(99,102,241,0.04);
+}
+.delivery-item-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #374151;
+  background: rgba(15,23,42,0.03);
+}
+.delivery-item-body { flex: 1 1 auto; text-align: left; }
+.delivery-item-title { font-weight: 700; color: #0f172a; }
+.delivery-item-desc { font-size: 13px; color: #6b7280; margin-top: 2px; }
+
+.delivery-item-check {
+  color: #2563eb;
+  font-weight: 800;
+  margin-left: 6px;
+}
+
+/* small helper muted */
+.muted { color: #6b7280; }
+
+/* Responsive: make popover full width on very small screens */
+@media (max-width: 520px) {
+  .delivery-popover { left: 0; right: 0; width: auto; margin: 0 10px; }
+  .delivery-pill { width: 100%; justify-content: space-between; }
+}

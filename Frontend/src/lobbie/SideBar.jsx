@@ -18,8 +18,6 @@ const links = [
   { icon: <FiBarChart2 />, route: "/dash/dashboard", label: "Analytics" },
   { icon: <FiFileText />, route: "/dash/forms", label: "Patients" },
   { icon: <FiCalendar />, route: "/dash/appointments", label: "Appointments" },
-  { icon: <FiUser />, route: "/dash/signature", label: "Signature" },
-  { icon: <FiSmile />, route: "/feedback", label: "Feedback" },
   { icon: <FiSettings />, route: "/dash/settings", label: "Settings" },
 ];
 

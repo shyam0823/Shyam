@@ -1,3 +1,4 @@
+// Topbar.jsx
 import React, { useEffect, useRef, useState } from "react";
 import "./Topbar.css";
 import { useNavigate } from "react-router-dom";
@@ -24,6 +25,23 @@ const HelpIcon = (p) => (
     <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="2"/>
     <path d="M9.5 9a2.5 2.5 0 114.5 1.5C13 11.5 12 12 12 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
     <circle cx="12" cy="17" r="1.2" fill="currentColor"/>
+  </svg>
+);
+
+/* Feedback icon (thumb inside speech bubble). Clicking navigates to feedback page. */
+const FeedbackIcon = (p) => (
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" {...p}>
+    <path d="M21 15a2 2 0 0 1-2 2H9l-4 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke="currentColor" strokeWidth="1.25" fill="none" strokeLinejoin="round"/>
+    <path d="M9 11.5v4" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round"/>
+    <path d="M12 9.5c0-1 1-3 3-3s2 1.5 2 2.5-0.2 2-0.2 2.5S17.2 12 16 12h-3" stroke="currentColor" strokeWidth="1.25" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+);
+
+/* Notification (bell) icon */
+const BellIcon = (p) => (
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" {...p}>
+    <path d="M15 17H9a3 3 0 01-3-3v-3a6 6 0 1112 0v3a3 3 0 01-3 3z" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M13.73 21a2 2 0 01-3.46 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
   </svg>
 );
 
@@ -103,7 +121,7 @@ function Topbar() {
   };
 
   // --- API base + token for fetching latest avatar from /api/me
-  const API_BASE = import.meta.env.VITE_API_BASE || "https://gia-xosi.onrender.com/";
+  const API_BASE = import.meta.env.VITE_API_BASE || "http://127.0.0.1:5000/";
   const authToken =
     localStorage.getItem("authToken") ||
     localStorage.getItem("token") ||
@@ -284,6 +302,32 @@ function Topbar() {
               <button className="menu-clear" onClick={handleClearAll}>Clear All</button>
             </div>
           </div>
+        </div>
+
+        {/* Feedback (icon only) -> navigate to feedback page */}
+        <div
+          className="icon-ghost anti-pill"
+          role="button"
+          tabIndex={0}
+          onClick={() => { navigate("/feedback"); }}
+          onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && navigate("/feedback")}
+          title="Feedback"
+          aria-label="Feedback"
+        >
+          <FeedbackIcon />
+        </div>
+
+        {/* Notifications (bell) -> navigate to notifications settings page */}
+        <div
+          className="icon-ghost anti-pill"
+          role="button"
+          tabIndex={0}
+          onClick={() => { navigate("/dash/settings/notifications"); }}
+          onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && navigate("/dash/settings/notifications")}
+          title="Notifications"
+          aria-label="Notifications"
+        >
+          <BellIcon />
         </div>
 
         {/* Support (icon only) */}

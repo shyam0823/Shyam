@@ -13,7 +13,16 @@ const FormsTable = ({
   setSelectedPatient,
   setAssignModalOpen,
   formatDate,          // optional – if provided, we’ll use it
-  onOpenPrint,
+  onOpenPrint,         // will be forwarded to ActionMenu (dropdown)
+  onOpenUpdatePractitioners,
+  onOpenExpireForms,
+  onOpenGenerateLink,
+  onOpenQR,
+  onOpenPatientLink,
+  onOpenResend,
+  onOpenViewPatient,
+  onChangeLocation,
+  onToggleNotifications,
 }) => {
   // --- U.S. date formatter (MM/DD/YYYY) ---
   const formatDateUS = (value) => {
@@ -65,7 +74,6 @@ const FormsTable = ({
             <th>SMS Sent</th>
             <th>Created</th>
             <th>Location</th>
-            <th>Print/PDF</th>
             <th>Action</th>
           </tr>
         </thead>
@@ -116,21 +124,6 @@ const FormsTable = ({
                   <td>{top?.location || "—"}</td>
 
                   <td>
-                    <button
-                      className="print-text-btn"
-                      onClick={() =>
-                        onOpenPrint({
-                          patientId: patient.patientId,
-                          patientName: patient.patient,
-                        })
-                      }
-                    >
-                      <i className="printer-icon"></i>
-                      Print / PDF
-                    </button>
-                  </td>
-
-                  <td>
                     <ActionMenu
                       patientId={patient.patientId}
                       patientName={patient.patient}
@@ -141,6 +134,16 @@ const FormsTable = ({
                         });
                         setAssignModalOpen(true);
                       }}
+                      onOpenPrint={onOpenPrint}
+                      onOpenUpdatePractitioners={onOpenUpdatePractitioners}
+                      onOpenExpireForms={onOpenExpireForms}
+                      onOpenGenerateLink={onOpenGenerateLink}
+                      onOpenQR={onOpenQR}
+                      onOpenPatientLink={onOpenPatientLink}
+                      onOpenResend={onOpenResend}
+                      onOpenViewPatient={onOpenViewPatient}
+                      onChangeLocation={onChangeLocation}
+                      onToggleNotifications={onToggleNotifications}
                     />
                   </td>
                 </tr>
@@ -149,8 +152,8 @@ const FormsTable = ({
                 {hasRealForms && expandedPatients.includes(patient.patientId) && (
                   <tr className="nested-table-row">
                     <td></td>
-                    {/* colSpan reflects extra Print/PDF column */}
-                    <td colSpan="10" style={{ paddingLeft: "40px" }}>
+                    {/* colSpan updated to reflect removal of Print/PDF column (now 10 total columns) */}
+                    <td colSpan="9" style={{ paddingLeft: "40px" }}>
                       <table className="nested-forms-table">
                         <thead>
                           <tr>
@@ -182,19 +185,7 @@ const FormsTable = ({
                               </td>
                               <td>
                                 <div style={{ display: "flex", gap: "10px" }}>
-                                  <button
-                                    className="print-text-btn"
-                                    onClick={() =>
-                                      onOpenPrint({
-                                        patientId: patient.patientId,
-                                        patientName: patient.patient,
-                                      })
-                                    }
-                                  >
-                                    <i className="printer-icon"></i>
-                                    Print/PDF
-                                  </button>
-
+                                  {/* Removed nested Print/PDF button here per request */}
                                   <button
                                     className="table-action-btn"
                                     onClick={() =>
@@ -221,7 +212,7 @@ const FormsTable = ({
 
           {filteredData.length === 0 && (
             <tr>
-              <td colSpan="11">No patients found</td>
+              <td colSpan="10">No patients found</td>
             </tr>
           )}
         </tbody>

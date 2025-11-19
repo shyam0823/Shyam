@@ -22,8 +22,37 @@ import "./ActionMenu.css";
  * - Dropdown is rendered via portal to document.body and positioned using btn bounding rect.
  * - Supports drop-up when not enough space below.
  * - Clicks inside dropdown won't close it (outside click handler closes).
+ *
+ * Props:
+ *  - patientId
+ *  - patientName
+ *  - onAssignForm(patientId)
+ *  - onOpenPrint({ patientId, patientName })
+ *  - onOpenUpdatePractitioners(patientId)
+ *  - onOpenExpireForms(patientId)
+ *  - onOpenGenerateLink(patientId)
+ *  - onOpenQR(patientId)
+ *  - onOpenPatientLink(patientId)
+ *  - onOpenResend(patientId)
+ *  - onOpenViewPatient(patientId)
+ *  - onChangeLocation(patientId)
+ *  - onToggleNotifications(patientId)
  */
-const ActionMenu = ({ patientId, patientName, onAssignForm }) => {
+const ActionMenu = ({
+  patientId,
+  patientName,
+  onAssignForm,
+  onOpenPrint,
+  onOpenUpdatePractitioners,
+  onOpenExpireForms,
+  onOpenGenerateLink,
+  onOpenQR,
+  onOpenPatientLink,
+  onOpenResend,
+  onOpenViewPatient,
+  onChangeLocation,
+  onToggleNotifications,
+}) => {
   const [isOpen, setIsOpen] = useState(false);
   const [dropdownStyle, setDropdownStyle] = useState(null);
   const btnRef = useRef(null);
@@ -120,8 +149,12 @@ const ActionMenu = ({ patientId, patientName, onAssignForm }) => {
         onClick={(e) => {
           e.stopPropagation();
           setIsOpen(false);
-          // TODO: implement update practitioner flow
-          alert("Update Practitioner(s) - not implemented yet");
+          if (typeof onOpenUpdatePractitioners === "function") {
+            onOpenUpdatePractitioners(patientId);
+          } else {
+            // fallback alert if parent didn't pass handler
+            alert("Update Practitioner(s) - not implemented");
+          }
         }}
       >
         <FaUserEdit className="dropdown-icon" /> Update Practitioner(s)
@@ -143,7 +176,11 @@ const ActionMenu = ({ patientId, patientName, onAssignForm }) => {
         onClick={(e) => {
           e.stopPropagation();
           setIsOpen(false);
-          alert("Delete/Expire Forms - not implemented yet");
+          if (typeof onOpenExpireForms === "function") {
+            onOpenExpireForms(patientId);
+          } else {
+            alert("Delete/Expire Forms - not implemented");
+          }
         }}
       >
         <FaTrashAlt className="dropdown-icon" /> Delete/Expire Forms
@@ -154,8 +191,11 @@ const ActionMenu = ({ patientId, patientName, onAssignForm }) => {
         onClick={(e) => {
           e.stopPropagation();
           setIsOpen(false);
-          // generate link placeholder
-          alert("Generate Direct Forms Link - not implemented");
+          if (typeof onOpenGenerateLink === "function") {
+            onOpenGenerateLink(patientId);
+          } else {
+            alert("Generate Direct Forms Link - not implemented");
+          }
         }}
       >
         <FaLink className="dropdown-icon" /> Generate Direct Forms Link
@@ -166,7 +206,11 @@ const ActionMenu = ({ patientId, patientName, onAssignForm }) => {
         onClick={(e) => {
           e.stopPropagation();
           setIsOpen(false);
-          alert("Generate Forms QR Code - not implemented");
+          if (typeof onOpenQR === "function") {
+            onOpenQR(patientId);
+          } else {
+            alert("Generate Forms QR Code - not implemented");
+          }
         }}
       >
         <FaQrcode className="dropdown-icon" /> Generate Forms QR Code
@@ -177,21 +221,30 @@ const ActionMenu = ({ patientId, patientName, onAssignForm }) => {
         onClick={(e) => {
           e.stopPropagation();
           setIsOpen(false);
-          alert("Patient Direct Forms Link - not implemented");
+          if (typeof onOpenPatientLink === "function") {
+            onOpenPatientLink(patientId);
+          } else {
+            alert("Patient Direct Forms Link - not implemented");
+          }
         }}
       >
         <FaExternalLinkAlt className="dropdown-icon" /> Patient Direct Forms Link
       </button>
 
+      {/* Print / PDF */}
       <button
         className="dropdown-item"
         onClick={(e) => {
           e.stopPropagation();
           setIsOpen(false);
-          alert("Print All Forms as PDF - not implemented");
+          if (typeof onOpenPrint === "function") {
+            onOpenPrint({ patientId, patientName });
+          } else {
+            alert("Print All Forms as PDF - not implemented");
+          }
         }}
       >
-        <FaPrint className="dropdown-icon" /> Print All Forms as PDF
+        <FaPrint className="dropdown-icon" /> Print / PDF
       </button>
 
       <button
@@ -199,7 +252,11 @@ const ActionMenu = ({ patientId, patientName, onAssignForm }) => {
         onClick={async (e) => {
           e.stopPropagation();
           setIsOpen(false);
-          alert("Re-Send Forms - not implemented");
+          if (typeof onOpenResend === "function") {
+            onOpenResend(patientId);
+          } else {
+            alert("Re-Send Forms - not implemented");
+          }
         }}
       >
         <FaPaperPlane className="dropdown-icon" /> Re-Send Forms
@@ -210,7 +267,11 @@ const ActionMenu = ({ patientId, patientName, onAssignForm }) => {
         onClick={(e) => {
           e.stopPropagation();
           setIsOpen(false);
-          alert("View Patient - not implemented");
+          if (typeof onOpenViewPatient === "function") {
+            onOpenViewPatient(patientId);
+          } else {
+            alert("View Patient - not implemented");
+          }
         }}
       >
         <FaEye className="dropdown-icon" /> View Patient
@@ -221,7 +282,11 @@ const ActionMenu = ({ patientId, patientName, onAssignForm }) => {
         onClick={(e) => {
           e.stopPropagation();
           setIsOpen(false);
-          alert("Change Location - not implemented");
+          if (typeof onChangeLocation === "function") {
+            onChangeLocation(patientId);
+          } else {
+            alert("Change Location - not implemented");
+          }
         }}
       >
         <FaMapMarkerAlt className="dropdown-icon" /> Change Location
@@ -232,7 +297,11 @@ const ActionMenu = ({ patientId, patientName, onAssignForm }) => {
         onClick={(e) => {
           e.stopPropagation();
           setIsOpen(false);
-          alert("De-activate/Restore Notifications - not implemented");
+          if (typeof onToggleNotifications === "function") {
+            onToggleNotifications(patientId);
+          } else {
+            alert("De-activate/Restore Notifications - not implemented");
+          }
         }}
       >
         <FaBan className="dropdown-icon" /> De-activate/Restore Notifications

@@ -116,6 +116,11 @@
 .caret.open { transform: rotate(45deg); }
 .patient-name { font-weight: 700; color: rgba(6,30,78,0.95); }
 
+.patient-name {
+    margin: 0 0 6px 0;
+    font-size: 15px;
+}
+
 /* Forms count lighter */
 .patients-table td:nth-child(3) { color: var(--text-muted); font-weight: 600; }
 

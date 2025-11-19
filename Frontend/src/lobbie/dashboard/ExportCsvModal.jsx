@@ -140,7 +140,7 @@ function ExportCsvModal({
       const payload = buildPayload();
 
       const res = await axios.post(
-        "https://gia-xosi.onrender.com/exports/forms/csv",
+        "http://127.0.0.1:5000/exports/forms/csv",
         payload,
         {
           responseType: "blob",

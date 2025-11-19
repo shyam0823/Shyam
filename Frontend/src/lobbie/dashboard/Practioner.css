@@ -1,0 +1,634 @@
+/* Practioner.css
+   Theme-aware styles for the Practitioner modal
+   Uses CSS variables from your global theme:
+   --surface, --panel, --bg, --text, --text-muted, --brand-a, --brand-b, --border, --shadow, --primary-contrast
+*/
+
+/* ------------------------------
+   Backdrop / Overlay (frosted)
+   ------------------------------ */
+.modal-backdrop,
+.practitioner-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+
+  /* Frosted white glass look */
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px) saturate(160%);
+  -webkit-backdrop-filter: blur(8px) saturate(160%);
+
+  /* subtle depth */
+  background-image: linear-gradient(
+    to bottom right,
+    rgba(255,255,255,0.62),
+    rgba(255,255,255,0.46)
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ------------------------------
+   Modal card
+   ------------------------------ */
+.modal-card,
+.practitioner-modal {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 22px;
+  border: 1px solid rgba(0,0,0,0.04);
+  font-family: "Inter", Arial, sans-serif;
+  animation: practModalSlideUp .26s cubic-bezier(.2,.9,.2,1);
+}
+
+/* Scrollbar for modal content */
+.modal-card::-webkit-scrollbar,
+.practitioner-modal::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.modal-card::-webkit-scrollbar-thumb,
+.practitioner-modal::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--brand-a) 30%, transparent);
+  border-radius: 8px;
+}
+
+/* ------------------------------
+   Header: title + close button
+   ------------------------------ */
+.practitioner-header,
+.modal-card > .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.practitioner-title,
+.modal-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.practitioner-close {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 6px;
+  border-radius: 8px;
+}
+.practitioner-close:hover {
+  background: color-mix(in srgb, var(--brand-b) 6%, var(--panel));
+  color: var(--brand-b);
+}
+
+/* ------------------------------
+   Body: loading / error / list
+   ------------------------------ */
+.practitioner-body {
+  margin-top: 12px;
+}
+
+/* inline error */
+.practitioner-error {
+  color: var(--danger, #b91c1c);
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+/* practitioner list container */
+.practitioner-list {
+  max-height: 340px;
+  overflow: auto;
+  padding-right: 6px;
+  margin-top: 6px;
+  border-radius: 8px;
+}
+
+/* each practitioner row (card-like) */
+.practitioner-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  transition: background .12s ease, border-color .12s ease;
+}
+.practitioner-row:hover {
+  background: color-mix(in srgb, var(--brand-b) 4%, var(--panel));
+  border-color: var(--brand-b);
+}
+
+/* name + email column */
+.practitioner-info {
+  display: flex;
+  flex-direction: column;
+}
+.practitioner-name {
+  font-weight: 700;
+  color: var(--text);
+}
+.practitioner-email {
+  font-size: .95rem;
+  color: var(--text-muted);
+}
+
+/* ------------------------------
+   Custom checkbox visuals
+   ------------------------------ */
+
+/* container that holds the checkbox control (absolute) */
+.practitioner-checkbox {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+}
+
+/* hide the native checkbox (we'll style custom box) */
+.practitioner-row input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* the visual checkbox box */
+.practitioner-box {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--brand-a) 5%, transparent);
+  transition: all .12s ease;
+  display: inline-block;
+}
+
+/* checked */
+.practitioner-row.checked .practitioner-box {
+  background: linear-gradient(135deg, var(--brand-a), var(--brand-b));
+  border-color: transparent;
+}
+.practitioner-row.checked .practitioner-box::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 3px;
+  width: 7px;
+  height: 14px;
+  border: solid var(--primary-contrast);
+  border-width: 0 3px 3px 0;
+  transform: rotate(43deg);
+  border-radius: 2px;
+}
+
+/* disabled look */
+.practitioner-row.disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  background: var(--panel);
+}
+
+/* ------------------------------
+   Footer: actions
+   ------------------------------ */
+.practitioner-footer {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* cancel */
+.practitioner-cancel {
+  border: none;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .12s ease, transform .06s ease;
+}
+.practitioner-cancel:hover {
+  background: var(--bg);
+}
+
+/* save */
+.practitioner-save {
+  border: none;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-weight: 800;
+  color: var(--primary-contrast);
+  background: linear-gradient(135deg, var(--brand-a), var(--brand-b));
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform .06s ease, box-shadow .12s ease, opacity .12s ease;
+}
+.practitioner-save:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+.practitioner-save:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+/* subtle helper / muted text */
+.practitioner-muted {
+  color: var(--text-muted);
+  font-size: .95rem;
+}
+
+/* ------------------------------
+   Small screens
+   ------------------------------ */
+@media (max-width: 640px) {
+  .modal-card,
+  .practitioner-modal {
+    max-width: 96%;
+    padding: 16px;
+    border-radius: 12px;
+  }
+  .practitioner-title { font-size: 1.05rem; }
+  .practitioner-row { padding: 10px 6px; }
+  .practitioner-list { max-height: 48vh; }
+  .practitioner-save, .practitioner-cancel { width: 100%; text-align: center; }
+}
+
+/* ------------------------------
+   Animations
+   ------------------------------ */
+@keyframes practModalSlideUp {
+  from { transform: translateY(18px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ------------------------------
+   Utility classes (optional)
+   ------------------------------ */
+.hidden { display: none !important; }
+.faded { color: var(--text-muted); }
+
+/* ------------------------------
+   Compatibility helpers
+   If your markup uses different classnames, add them as aliases:
+   ------------------------------ */
+.practitioner-modal .header { display: flex; }
+
+/* End of Practioner.css */
+
+/* --------------------------------------------------------------------
+   Practioner.css (updated)
+   Changes summary:
+   - icon buttons (close/delete) use flat transparent visual
+   - footer actions centered on modal footer
+   - create-area button group centered (requested)
+---------------------------------------------------------------------*/
+
+/* ------------------------------
+   Header: adjustments for flat icon buttons
+   ------------------------------ */
+
+/* Close button (transparent, square, no radius) */
+.practitioner-close {
+  background: transparent;          /* fully transparent */
+  border: none;                     /* no border */
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 6px;                     /* keeps click target decent */
+  border-radius: 0;                 /* removed rounded corners */
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  box-shadow: none;                 /* remove shadow for flat look */
+}
+.practitioner-close:hover {
+  /* subtle hover feedback without adding a visible box */
+  color: var(--brand-b);
+  background: transparent;
+  transform: none;
+  opacity: 0.9;
+}
+.practitioner-close:focus {
+  outline: 2px solid color-mix(in srgb, var(--brand-a) 25%, transparent);
+  outline-offset: 2px;
+}
+
+/* ------------------------------
+   Delete icon (transparent & square)
+   Add this class to the delete button in your markup:
+     <button class="practitioner-delete" aria-label="Delete">...</button>
+   ------------------------------ */
+.practitioner-delete {
+  background: transparent;    /* transparent background */
+  border: none;               /* no border */
+  padding: 6px;               /* preserve hit area */
+  border-radius: 0;           /* square corners */
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--brand-b);
+  box-shadow: none;           /* remove drop shadow */
+}
+.practitioner-delete:hover {
+  background: transparent;
+  opacity: 0.92;
+  color: color-mix(in srgb, var(--brand-b) 10%, var(--text));
+}
+.practitioner-delete:focus {
+  outline: 2px solid color-mix(in srgb, var(--brand-a) 25%, transparent);
+  outline-offset: 2px;
+}
+
+/* ------------------------------
+   Footer: actions (centered)
+   ------------------------------ */
+.practitioner-footer {
+  margin-top: 18px;
+
+  /* Center the Create/Cancel buttons as requested */
+  display: flex;
+  justify-content: center;   /* <-- centered horizontally */
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* cancel */
+.practitioner-cancel {
+  border: none;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .12s ease, transform .06s ease;
+}
+.practitioner-cancel:hover {
+  background: var(--bg);
+}
+
+/* save (create) */
+.practitioner-save {
+  border: none;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-weight: 800;
+  color: var(--primary-contrast);
+  background: linear-gradient(135deg, var(--brand-a), var(--brand-b));
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform .06s ease, box-shadow .12s ease, opacity .12s ease;
+}
+.practitioner-save:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+.practitioner-save:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+/* ------------------------------
+   Final modal overrides — keep at the bottom
+   ------------------------------ */
+
+/* 1) Keep modal action buttons (Save/Cancel) centered in footer even if inline styles exist */
+.practitioner-footer,
+.modal-card .practitioner-footer,
+.practitioner-modal .practitioner-footer {
+  justify-content: center !important;   /* override inline justify-content */
+  gap: 12px !important;
+  padding-top: 12px !important;
+}
+
+/* 2) Make the header close "X" transparent + square + no radius
+   Targets: any button with aria-label="Close" inside the modal. */
+.modal-card button[aria-label="Close"],
+.practitioner-modal button[aria-label="Close"],
+.modal-card .practitioner-close,
+.practitioner-modal .practitioner-close {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--text-muted) !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 0 !important;        /* remove rounded corner */
+  padding: 6px !important;            /* keep hit area */
+  display: inline-grid !important;
+  place-items: center !important;
+}
+
+/* keep a subtle hover color but no background box */
+.modal-card button[aria-label="Close"]:hover,
+.practitioner-modal button[aria-label="Close"]:hover {
+  background: transparent !important;
+  color: var(--brand-b) !important;
+  opacity: 0.95 !important;
+}
+
+/* 3) Icon delete buttons: transparent + no radius
+   - If you already add class .practitioner-delete use that.
+   - Otherwise the attribute selector targets the delete button with title="Delete practitioner". */
+.modal-card button.practitioner-delete,
+.practitioner-modal button.practitioner-delete,
+.modal-card button[title="Delete practitioner"],
+.practitioner-modal button[title="Delete practitioner"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: inherit !important;          /* icon color follows surrounding text or var(--danger) */
+  width: 34px !important;
+  height: 34px !important;
+  padding: 6px !important;
+  border-radius: 0 !important;        /* remove rounded corners */
+  display: inline-grid !important;
+  place-items: center !important;
+}
+
+/* hold hover to subtle tint only (no box) */
+.modal-card button.practitioner-delete:hover,
+.practitioner-modal button.practitioner-delete:hover,
+.modal-card button[title="Delete practitioner"]:hover,
+.practitioner-modal button[title="Delete practitioner"]:hover {
+  background: transparent !important;
+  color: color-mix(in srgb, var(--danger, #c44) 85%, transparent) !important;
+  opacity: 0.95 !important;
+}
+
+/* 4) Prevent global button rules from forcing backgrounds/borders for *icon* buttons
+   We only target small icon-like buttons inside the modal, not the Save/Cancel primary buttons. */
+.modal-card > .header button,
+.practitioner-modal > .header button,
+.modal-card .practitioner-list button,
+.practitioner-modal .practitioner-list button {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  color: inherit !important;
+}
+
+/* 5) Ensure Save / Create / Cancel (full action buttons) remain styled as primary where you want them.
+   Use these selectors if you want to customize them independently (they won't be affected by the icon overrides). */
+.practitioner-save {
+  border-radius: 10px !important;
+  padding: 9px 16px !important;
+  background: linear-gradient(135deg, var(--brand-a), var(--brand-b)) !important;
+  color: var(--primary-contrast, #fff) !important;
+  border: none !important;
+  box-shadow: var(--shadow) !important;
+}
+.practitioner-cancel {
+  border-radius: 10px !important;
+  padding: 9px 14px !important;
+  background: var(--panel) !important;
+  color: var(--text) !important;
+  border: none !important;
+}
+
+/* 6) Small screens keep the same overrides */
+@media (max-width: 640px) {
+  .modal-card button[aria-label="Close"],
+  .practitioner-modal button[aria-label="Close"],
+  .modal-card button.practitioner-delete,
+  .practitioner-modal button.practitioner-delete {
+    width: 40px !important;
+    height: 40px !important;
+    padding: 8px !important;
+  }
+}
+
+/* ====== Modal final overrides — place at the BOTTOM of Practioner.css ====== */
+
+/* 1) Make the create-area a positioning container */
+.practitioner-create-area {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding-right: 8px !important; /* preserve some right gutter */
+}
+
+/* 2) Center the button group horizontally using absolute centering.
+     This keeps the left label naturally aligned while the buttons sit at modal center. */
+.practitioner-create-area .practitioner-create-buttons {
+  position: absolute !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  gap: 10px !important;
+  align-items: center !important;
+  z-index: 3 !important;
+  pointer-events: auto !important;
+}
+
+/* 3) Make sure the left label stays on the left and does not get overlapped visually */
+.practitioner-create-area > div:first-child {
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  padding-left: 2px !important;
+  color: var(--text-muted, #666) !important;
+}
+
+/* 4) Style the toggle buttons so global .btn rules don't stomp them */
+.practitioner-open-create,
+.practitioner-cancel-create {
+  border-radius: 10px !important;
+  padding: 8px 12px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* primary open create style */
+.practitioner-open-create {
+  background: linear-gradient(135deg, var(--brand-a, #5563d8), var(--brand-b, #8f93f7)) !important;
+  color: var(--primary-contrast, #fff) !important;
+  border: none !important;
+}
+
+/* cancel-new appearance (subtle) */
+.practitioner-cancel-create {
+  background: var(--panel, #f1f1f6) !important;
+  color: var(--text, #111) !important;
+  border: 1px solid var(--border, #e6e6e6) !important;
+}
+
+/* 5) Force footer actions to center (overrides inline styles / global rules) */
+.practitioner-footer,
+.modal-card .practitioner-footer,
+.practitioner-modal .practitioner-footer {
+  display: flex !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  padding-top: 12px !important;
+  box-sizing: border-box !important;
+}
+
+/* keep footer buttons styled as you intended */
+.practitioner-save {
+  border-radius: 10px !important;
+  padding: 9px 16px !important;
+  background: linear-gradient(135deg, var(--brand-a, #5563d8), var(--brand-b, #8f93f7)) !important;
+  color: var(--primary-contrast, #fff) !important;
+  border: none !important;
+  box-shadow: var(--shadow, 0 8px 24px rgba(15,23,42,.08)) !important;
+}
+.practitioner-cancel {
+  border-radius: 10px !important;
+  padding: 9px 14px !important;
+  background: var(--panel, #f1f1f6) !important;
+  color: var(--text, #111) !important;
+  border: none !important;
+}
+
+/* 6) Mobile: place the create-buttons inline (stack) and keep them usable */
+@media (max-width: 640px) {
+  .practitioner-create-area {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+  .practitioner-create-area .practitioner-create-buttons {
+    position: static !important;
+    transform: none !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+  .practitioner-open-create,
+  .practitioner-cancel-create {
+    width: 48% !important;
+    min-width: 120px !important;
+  }
+
+  .practitioner-footer {
+    gap: 12px !important;
+    padding-bottom: 12px !important;
+  }
+}

@@ -1,14 +1,20 @@
-# app/__init__.py
+# UPDATED app/__init__.py
+# (Full file with corrected blueprint registration — no lines skipped)
+
 import os
 import logging
-from flask import Flask, send_from_directory, jsonify
+from flask import Flask, send_from_directory, jsonify, current_app
 from flask_jwt_extended import JWTManager
 from flask_cors import CORS
 from dotenv import load_dotenv
 from logging.handlers import RotatingFileHandler
 
-# Load .env first
-load_dotenv()
+# adjust this absolute path if your backend folder is elsewhere
+ENV_PATH = r"C:\Users\Shyam\New\GIA Homecare Services\Backend\.env"
+
+# load the explicit path first, then a fallback to default locations
+load_dotenv(ENV_PATH)
+load_dotenv()   # idempotent, safe
 
 # Import Blueprints
 from .routes.login import login_bp
@@ -27,21 +33,36 @@ from .routes.forgot_password import forgot_password_route_bp
 from .routes.customer_homepage import Customer_bp
 from .routes.data import data_bp
 from .routes.Save_branding import branding_bp
+from .routes.patient_practitioners_bp import patient_practitioners_bp
 
+# Optional forms management blueprint
+try:
+    from .routes.forms_manage_bp import forms_manage_bp
+except Exception:
+    forms_manage_bp = None
+
+# Optional patient API blueprints
+try:
+    from .routes.api_patient import api_patient_bp
+except Exception:
+    api_patient_bp = None
+
+try:
+    from .routes.patient_actions import patient_actions_bp
+except Exception:
+    patient_actions_bp = None
 
 DEBUG = True
 
 # Load environment variables and JWT secret
 try:
-    from .database import SECRET_KEY  # if provided there
+    from .database import SECRET_KEY
 except Exception:
     SECRET_KEY = os.environ.get("SECRET_KEY", "change-me")
 
 jwt = JWTManager()
 
-# ======================================================================================
-#   APP FACTORY
-# ======================================================================================
+
 def create_app():
     app = Flask(
         __name__,
@@ -56,12 +77,10 @@ def create_app():
     app.config["SECRET_KEY"] = app_secret
     app.config["JWT_SECRET_KEY"] = app_secret
 
-    # Read tokens from Authorization: Bearer <token>
     app.config["JWT_TOKEN_LOCATION"] = ["headers"]
     app.config["JWT_HEADER_NAME"] = "Authorization"
     app.config["JWT_HEADER_TYPE"] = "Bearer"
 
-    # (Optional) SQLAlchemy-style DSN kept for parity; not used by this profile module
     app.config["SQLALCHEMY_DATABASE_URI"] = (
         f"postgresql+psycopg2://{os.getenv('DB_USER')}:{os.getenv('DB_PASSWORD')}"
         f"@{os.getenv('DB_HOST')}:{os.getenv('DB_PORT', 5432)}/{os.getenv('DB_NAME')}"
@@ -80,7 +99,7 @@ def create_app():
             "http://127.0.0.1:5173",
             "http://localhost:5174",
             "http://127.0.0.1:5174",
-            "https://gianewfrontend.onrender.com",
+            "http://127.0.0.1:5000",
         ],
         methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
         allow_headers=["Content-Type", "Authorization"],
@@ -88,7 +107,6 @@ def create_app():
         supports_credentials=True,
     )
 
-    # Friendlier JWT errors → 401 (instead of 422)
     @jwt.unauthorized_loader
     def _unauth(msg):
         return jsonify({"error": "Unauthorized", "detail": msg}), 401
@@ -126,6 +144,27 @@ def create_app():
     app.logger.setLevel(logging.INFO)
 
     # -------------------------------------------------------------------------
+    # ENV CHECK (log whether critical email creds are present in this process)
+    # -------------------------------------------------------------------------
+    app.logger.info(
+        "ENV CHECK: SENDER_EMAIL present=%s, SENDER_PASSWORD present=%s",
+        bool(os.getenv("SENDER_EMAIL")), bool(os.getenv("SENDER_PASSWORD"))
+    )
+
+    # -------------------------------------------------------------------------
+    # Temporary debug endpoint (returns booleans only; does NOT return secrets)
+    # Remove this in production if you prefer not to expose it.
+    # -------------------------------------------------------------------------
+    @app.route("/_debug/env", methods=["GET"])
+    def _debug_env():
+        return jsonify({
+            "SENDER_EMAIL_set": bool(os.getenv("SENDER_EMAIL")),
+            "SENDER_PASSWORD_set": bool(os.getenv("SENDER_PASSWORD")),
+            "SMTP_HOST": os.getenv("SMTP_HOST") or "(default smtp.gmail.com)",
+            "SMTP_PORT": os.getenv("SMTP_PORT") or "(default 587)"
+        })
+
+    # -------------------------------------------------------------------------
     # BLUEPRINTS
     # -------------------------------------------------------------------------
     app.register_blueprint(login_bp)
@@ -137,29 +176,56 @@ def create_app():
     app.register_blueprint(logout_bp)
     app.register_blueprint(Appointment_bp)
 
-    # Register forgot under /api (keeps previous behaviour for forgot-password endpoints)
     app.register_blueprint(forgot_bp, url_prefix="/api")
-
-    # Register customer, profile, customer homepage and other blueprints
     app.register_blueprint(customer_bp)
     app.register_blueprint(profile_bp)
     app.register_blueprint(Customer_bp)
-
-    # Mount data API under /api (endpoints available at /api/data)
     app.register_blueprint(data_bp, url_prefix="/api")
 
     app.register_blueprint(bp_exports)
     app.register_blueprint(bp_export_compat)
     app.register_blueprint(bp_export_csv, url_prefix="/exports/forms")
 
-    # IMPORTANT: register homepage_bp under /api so endpoints like /api/home/forms
-    # are served by the real handlers that query your database (not by demo stubs).
     app.register_blueprint(homepage_bp, url_prefix="/api")
-
     app.register_blueprint(branding_bp)
 
+    app.register_blueprint(patient_practitioners_bp, url_prefix="/api")
+
+    if forms_manage_bp is not None:
+        app.register_blueprint(forms_manage_bp, url_prefix="/api")
+    else:
+        app.logger.warning("forms_manage_bp not imported — /api/patients/*forms endpoints unavailable.")
+
+    # ---------------------------------------------------------------------
+    # FIXED PATIENT BLUEPRINT REGISTRATION (NO MORE /api/api/... BUG)
+    # ---------------------------------------------------------------------
+
+    if api_patient_bp is not None:
+        try:
+            app.register_blueprint(api_patient_bp, url_prefix="/api")
+            app.logger.info("Registered api_patient_bp under /api")
+        except Exception:
+            try:
+                app.register_blueprint(api_patient_bp)
+                app.logger.info("Registered api_patient_bp without prefix (fallback)")
+            except Exception:
+                app.logger.exception("Failed to register api_patient_bp")
+
+    if patient_actions_bp is not None:
+        try:
+            app.register_blueprint(patient_actions_bp)
+            app.logger.info("Registered patient_actions_bp WITHOUT url_prefix (correct)")
+        except Exception:
+            try:
+                app.register_blueprint(patient_actions_bp, url_prefix="/api")
+                app.logger.info("Registered patient_actions_bp under /api (fallback)")
+            except Exception:
+                app.logger.exception("Failed to register patient_actions_bp")
+    else:
+        app.logger.info("No patient-related blueprint found")
+
     # -------------------------------------------------------------------------
-    # STATIC FILES & FRONTEND
+    # STATIC + FRONTEND
     # -------------------------------------------------------------------------
     forms_path = os.path.join(os.path.dirname(__file__), "static", "forms")
 
@@ -176,7 +242,7 @@ def create_app():
         return send_from_directory(app.static_folder, "index.html")
 
     # -------------------------------------------------------------------------
-    # ROUTE MAP PRINT (for debugging)
+    # ROUTE MAP PRINT
     # -------------------------------------------------------------------------
     print("\n=== ROUTE MAP ===")
     for rule in sorted(app.url_map.iter_rules(), key=lambda r: r.rule):
@@ -184,4 +250,5 @@ def create_app():
         print(f"{methods:10s} -> {rule.rule}")
     print("=== END MAP ===\n")
     app.logger.info("Flask app started successfully.")
+
     return app

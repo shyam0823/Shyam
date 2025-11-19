@@ -2,7 +2,7 @@ import axios from "axios";
 
 export const registerUser = async (formData) => {
   try {
-    const response = await axios.post("https://gia-xosi.onrender.com/register", formData, {
+    const response = await axios.post("http://127.0.0.1:5000/register", formData, {
       headers: { "Content-Type": "application/json" },
     });
     // Return backend JSON directly for flexibility

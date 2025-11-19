@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import "./FeedbackDemo.css";
-
+import { useNavigate } from "react-router-dom";
 
 function FeedbackDemo() {
+  const navigate = useNavigate();
   const [visible, setVisible] = useState(true);
 
   if (!visible) return null; // hide component when closed
@@ -39,7 +40,16 @@ function FeedbackDemo() {
           </li>
         </ul>
 
-        <button className="feedback-demo-btn">Schedule a demo</button>
+        <button
+          type="button"
+          className="feedback-demo-btn"
+          onClick={() => {
+            // example action for scheduling a demo — replace as needed
+            window.open("https://calendly.com/", "_blank", "noopener,noreferrer");
+          }}
+        >
+          Schedule a demo
+        </button>
       </div>
 
       {/* ===== Right Section (Phone + Reviews) ===== */}
@@ -96,8 +106,21 @@ function FeedbackDemo() {
 
       {/* ===== Close Button ===== */}
       <button
+        type="button"
         className="feedback-close-btn"
-        onClick={() => setVisible(false)}
+        aria-label="Close and return to dashboard"
+        onClick={() => {
+          // close visually first, then navigate
+          setVisible(false);
+          navigate("/dash");
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setVisible(false);
+            navigate("/dash");
+          }
+        }}
       >
         Close ×
       </button>

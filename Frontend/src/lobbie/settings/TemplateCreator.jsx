@@ -144,7 +144,7 @@ function TemplateCreator({ onClose }) {
       return alert("Add template name and fields");
  
     try {
-      const res = await axios.post("https://gia-xosi.onrender.com/home/forms", {
+      const res = await axios.post("http://127.0.0.1:5000/home/forms", {
         name: templateName,
         fields,
       });

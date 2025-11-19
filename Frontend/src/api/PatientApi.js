@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_BASE = "https://gia-xosi.onrender.com/patients";
+const API_BASE = "http://127.0.0.1:5000/patients";
 
 // ---------------------------
 // GET all patients

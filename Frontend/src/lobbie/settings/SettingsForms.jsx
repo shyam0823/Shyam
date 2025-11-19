@@ -92,8 +92,6 @@ function SettingsForms() {
     <div className="settings-forms-container">
       {/* Header */}
       <div className="settings-forms-header">
-        <strong>My Form Templates</strong>
-        <span> Lobbie Form Template Library</span>
       </div>
 
       {/* Title Bar */}

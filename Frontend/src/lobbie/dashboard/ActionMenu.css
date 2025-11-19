@@ -150,3 +150,57 @@
   color: var(--primary-contrast) !important;
   border: none;
 }
+/* modal overlay & card for ExpireDeleteModal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 12000;
+  background: rgba(6, 12, 34, 0.45);
+}
+
+.modal-card {
+  background: var(--surface, #fff);
+  color: var(--text, #12263a);
+  padding: 18px;
+  border-radius: 12px;
+  min-width: 420px;
+  max-width: 880px;
+  box-shadow: 0 12px 40px rgba(8, 16, 48, 0.4);
+}
+
+.modal-head {
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.modal-body {
+  max-height: 48vh;
+  overflow: auto;
+  padding-bottom: 8px;
+}
+
+.modal-foot {
+  margin-top: 12px;
+}
+
+/* table inside modal */
+.modal-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.modal-table th, .modal-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  text-align: left;
+}
+
+.btn { padding: 8px 12px; border-radius: 8px; border: none; cursor: pointer; background: var(--primary, #2563eb); color: #fff; font-weight:600; }
+.btn-ghost { background: transparent; border:1px solid var(--border,#e2e8f0); color: var(--text,#12263a); padding:6px 10px; border-radius:8px;}
+.btn-danger { background:#ef4444; color:#fff; }

@@ -19,7 +19,7 @@ function PatientFormsList() {
     const fetchForms = async () => {
       try {
         const res = await fetch(
-          `https://gia-xosi.onrender.com/home/patient_forms/${patientId}`
+          `http://127.0.0.1:5000/home/patient_forms/${patientId}`
         );
         const data = await res.json();
 

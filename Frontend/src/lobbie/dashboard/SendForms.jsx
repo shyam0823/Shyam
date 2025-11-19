@@ -1,19 +1,32 @@
-import React, { useState, useEffect } from "react";
+// SendForms.jsx
+import React, { useState, useEffect, useRef } from "react";
 import QRCode from "react-qr-code";
 import "./SendForms.css";
 
-// Prefer env var; fallback to local API.
-const API_BASE =
-  (import.meta?.env && import.meta.env.VITE_API_BASE) ||
-  "https://gia-xosi.onrender.com/home";
+// If you use VITE_API_PREFIX in env, it'll be used; otherwise default to /api
+const API_PREFIX = import.meta?.env?.VITE_API_PREFIX || "/api";
+
+// helper to safely join paths
+function joinUrl(base, path) {
+  if (!base) return path;
+  return `${base.replace(/\/+$/, "")}/${path.replace(/^\/+/, "")}`;
+}
 
 async function getJSON(url) {
+  console.log("GET ->", url);
   const r = await fetch(url, { credentials: "omit" });
-  if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
+  if (!r.ok) {
+    const txt = await r.text().catch(() => "");
+    console.error("GET failed:", r.status, r.statusText, txt);
+    const err = new Error(txt || `${r.status} ${r.statusText}`);
+    err.status = r.status;
+    throw err;
+  }
   return r.json();
 }
 
 async function postJSON(url, body) {
+  console.log("POST ->", url, body);
   const r = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -22,6 +35,7 @@ async function postJSON(url, body) {
   });
   if (!r.ok) {
     const text = await r.text().catch(() => "");
+    console.error("POST failed:", r.status, r.statusText, text);
     const err = new Error(text || `${r.status} ${r.statusText}`);
     err.status = r.status;
     throw err;
@@ -29,6 +43,112 @@ async function postJSON(url, body) {
   return r.json().catch(() => ({}));
 }
 
+/* ---------- Simple icons (inline SVG small) ---------- */
+const IconEmail = ({ className = "" }) => (
+  <svg className={className} width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+    <path d="M3 8.5v7A2.5 2.5 0 0 0 5.5 18h13a2.5 2.5 0 0 0 2.5-2.5v-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M21 7l-9 6L3 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+);
+
+const IconSms = ({ className = "" }) => (
+  <svg className={className} width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+);
+
+const IconQr = ({ className = "" }) => (
+  <svg className={className} width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+    <path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M15 15h2v2h-2zM19 19h2v2h-2zM19 15h2v2h-2z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+);
+
+/* ---------- DeliveryControl component (glassy dropdown) ---------- */
+function DeliveryControl({ value, onChange }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  const options = [
+    { key: "patient", label: "Email", desc: "Send to patient email", icon: <IconEmail /> },
+    { key: "sms", label: "SMS", desc: "Send a text message", icon: <IconSms /> },
+    { key: "office", label: "QR Code", desc: "Generate in-office QR", icon: <IconQr /> },
+  ];
+
+  useEffect(() => {
+    const onDoc = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+    };
+    const onEsc = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onEsc);
+    return () => {
+      document.removeEventListener("mousedown", onDoc);
+      document.removeEventListener("keydown", onEsc);
+    };
+  }, []);
+
+  const selected = options.find((o) => o.key === value) || options[0];
+
+  return (
+    <div className="delivery-control" ref={ref}>
+      <label className="delivery-control-label">Delivery method</label>
+
+      <div
+        className="delivery-pill"
+        role="button"
+        tabIndex={0}
+        onClick={() => setOpen((v) => !v)}
+        onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-haspopup="menu"
+        title="Choose delivery method"
+      >
+        <div className="pill-icon" aria-hidden>
+          {selected.icon}
+        </div>
+
+        <div className="pill-text">
+          {selected.label}
+          <div style={{ fontSize: 12, color: "var(--text-muted)", fontWeight: 600 }}>
+            {selected.desc}
+          </div>
+        </div>
+
+        <div className="pill-caret" aria-hidden>
+          ▾
+        </div>
+      </div>
+
+      <div className={`delivery-popover ${open ? "open" : ""}`} style={{ display: open ? "block" : "none" }}>
+        {options.map((opt) => (
+          <div
+            key={opt.key}
+            className={`delivery-item ${opt.key === value ? "active" : ""}`}
+            onClick={() => {
+              onChange(opt.key);
+              setOpen(false);
+            }}
+            role="menuitem"
+            tabIndex={0}
+            onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (onChange(opt.key), setOpen(false))}
+          >
+            <div className="delivery-item-icon" aria-hidden>
+              {opt.icon}
+            </div>
+            <div className="delivery-item-body">
+              <div className="delivery-item-title">{opt.label}</div>
+              <div className="delivery-item-desc muted">{opt.desc}</div>
+            </div>
+            {opt.key === value && <div className="delivery-item-check">✓</div>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Main SendForms component (unchanged logic, step UI updated) ---------- */
 function SendForms() {
   const [step, setStep] = useState(1);
   const [delivery, setDelivery] = useState("patient");
@@ -53,11 +173,19 @@ function SendForms() {
   const [loading, setLoading] = useState(false);
   const [deliveryLog, setDeliveryLog] = useState([]);
 
-  // Fetch forms on step 3
+  // Fetch forms on step 3 — use API_PREFIX -> Vite proxy -> backend /home/forms
   useEffect(() => {
-    if (step === 3) {                                                         
-      fetch("https://gia-xosi.onrender.com/home/forms")
-        .then((res) => res.json())
+    if (step === 3) {
+      const url = joinUrl(API_PREFIX, "/home/forms");
+      fetch(url)
+        .then((res) => {
+          if (!res.ok) {
+            return res.text().then((t) => {
+              throw new Error(`${res.status} ${res.statusText} ${t}`);
+            });
+          }
+          return res.json();
+        })
         .then(setForms)
         .catch((err) => console.error("Error fetching forms", err));
     }
@@ -70,10 +198,11 @@ function SendForms() {
       return;
     }
     try {
-      const data = await getJSON(
-        `${API_BASE}/patients/search?q=${encodeURIComponent(value)}`
-      );
-      setPatientSuggestions(data);
+      // IMPORTANT: backend route is /home/patients/search under the homepage blueprint registered at /api
+      const url = joinUrl(API_PREFIX, `/home/patients/search?q=${encodeURIComponent(value)}`);
+      const data = await getJSON(url);
+      // backend may return rows as array of dicts or tuples — assume objects with patient_id/name/email/phone/dob
+      setPatientSuggestions(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error("Error fetching patients", err);
     }
@@ -90,10 +219,11 @@ function SendForms() {
   // Select patient from suggestions
   const selectPatient = (index, patient) => {
     const updated = [...recipients];
-    updated[index].name = patient.name;
-    updated[index].email = patient.email;
-    updated[index].phone = patient.phone;
-    updated[index].patientId = patient.patient_id;
+    // Some backends use patient_id or id; handle both
+    updated[index].name = patient.name || `${patient.first_name || ""} ${patient.last_name || ""}`.trim();
+    updated[index].email = patient.email || "";
+    updated[index].phone = patient.phone || "";
+    updated[index].patientId = patient.patient_id ?? patient.id ?? null;
     setRecipients(updated);
     setPatientSuggestions([]);
   };
@@ -144,7 +274,7 @@ function SendForms() {
     try {
       // Build payloads
       const formIds = selectedForms.slice();
-      const selectedFormObjs = forms.filter((f) => selectedForms.includes(f.id)); // <-- for /send_forms
+      const selectedFormObjs = forms.filter((f) => selectedForms.includes(f.id)); // for send_forms
       const compactRecipients = recipients.map((r) => ({
         name: r.name,
         email: r.email,
@@ -156,23 +286,25 @@ function SendForms() {
       }));
 
       let result = {};
-      // Try /send_forms first — it expects { recipients, forms, delivery }
+      // Try /home/send_forms first — it expects { recipients, forms, delivery }
       try {
-        result = await postJSON(`${API_BASE}/send_forms`, {
+        const url = joinUrl(API_PREFIX, "/home/send_forms");
+        result = await postJSON(url, {
           delivery,
           recipients: compactRecipients,
-          forms: selectedFormObjs, // ✅ backend expects "forms" here
+          forms: selectedFormObjs,
         });
       } catch (err) {
         const isRouteMissing = err?.status === 404;
         const maybeCors = /Failed to fetch/i.test(String(err.message));
         if (isRouteMissing || maybeCors) {
-          // Fallback: create assignments so local dev keeps working
+          // Fallback: create assignments using /home/assign_forms so local dev keeps working
           const withPid = compactRecipients.filter((r) => r.patientId);
           for (const r of withPid) {
-            await postJSON(`${API_BASE}/assign_forms`, {
+            const url = joinUrl(API_PREFIX, "/home/assign_forms");
+            await postJSON(url, {
               patientId: r.patientId,
-              formIds, // ✅ assign_forms expects ids
+              formIds,
               status: "Active",
               dueDate: r.dueDate,
               location: r.location,
@@ -237,39 +369,15 @@ function SendForms() {
       {step === 1 && (
         <div className="sendforms-step">
           <h2 className="sendforms-step-title">Delivery</h2>
-          <p>Select how forms should be delivered to the patient(s).</p>
+          <p className="sendforms-step-info">Select how forms should be delivered to the patient(s).</p>
+
           <div className="sendforms-options">
-            <label className={`sendforms-radio ${delivery === "patient" ? "checked" : ""}`}>
-              <input
-                type="radio"
-                name="delivery"
-                checked={delivery === "patient"}
-                onChange={() => setDelivery("patient")}
-              />
-              <span className="custom-radio"></span>
-              Send to Patients <span className="sendforms-option-sub">(Email)</span>
-            </label>
-            <label className={`sendforms-radio ${delivery === "sms" ? "checked" : ""}`}>
-              <input
-                type="radio"
-                name="delivery"
-                checked={delivery === "sms"}
-                onChange={() => setDelivery("sms")}
-              />
-              <span className="custom-radio"></span>
-              Send via SMS <span className="sendforms-option-sub">(Text Message)</span>
-            </label>
-            <label className={`sendforms-radio ${delivery === "office" ? "checked" : ""}`}>
-              <input
-                type="radio"
-                name="delivery"
-                checked={delivery === "office"}
-                onChange={() => setDelivery("office")}
-              />
-              <span className="custom-radio"></span>
-              Patient in-office <span className="sendforms-option-sub">(QR Code)</span>
-            </label>
+            <div className="delivery-group">
+              {/* DeliveryControl (glassy dropdown) */}
+              <DeliveryControl value={delivery} onChange={(v) => setDelivery(v)} />
+            </div>
           </div>
+
           <button className="sendforms-next-btn" onClick={handleNext}>
             Next Step
           </button>
@@ -292,8 +400,9 @@ function SendForms() {
                 {patientSuggestions.length > 0 && (
                   <ul className="suggestion-list">
                     {patientSuggestions.map((p) => (
-                      <li key={p.patient_id} onClick={() => selectPatient(index, p)}>
-                        <strong>{p.name}</strong> ({p.email}) {p.phone} DOB: {p.dob}
+                      <li key={p.patient_id ?? p.id} onClick={() => selectPatient(index, p)}>
+                        <strong>{p.name || `${p.first_name || ""} ${p.last_name || ""}`.trim()}</strong>{" "}
+                        ({p.email}) {p.phone} DOB: {p.dob}
                       </li>
                     ))}
                   </ul>

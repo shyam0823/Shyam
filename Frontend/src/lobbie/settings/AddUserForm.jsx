@@ -23,7 +23,7 @@ function AddUserForm() {
 
   // Fetch locations for dropdown
   useEffect(() => {
-    fetch("https://gia-xosi.onrender.com/locations")
+    fetch("http://127.0.0.1:5000/locations")
       .then((res) => res.json())
       .then((data) => setLocations(data))
       .catch((err) => console.error("Error fetching locations:", err));

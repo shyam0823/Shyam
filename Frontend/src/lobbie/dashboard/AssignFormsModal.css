@@ -131,3 +131,74 @@
     transform: translateY(0);
   }
 }
+/* ---------- modal footer: equal split buttons ---------- */
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(0,0,0,0.08);
+
+  /* ensure children stretch to same height */
+  align-items: stretch;
+}
+
+/* both buttons share equal space */
+.cancel-btn,
+.assign-btn {
+  flex: 1 1 0;           /* share available width equally */
+  min-width: 0;          /* prevent overflow on small screens */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  /* consistent sizing */
+  padding: 12px 18px;    /* comfortable click area */
+  min-height: 48px;      /* equal height across buttons */
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+
+  /* smooth transition */
+  transition: all 0.18s ease-in-out;
+}
+
+/* cancel button look */
+.cancel-btn {
+  background: var(--panel);    /* or a muted color */
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--text) 6%, transparent);
+  box-shadow: none;
+}
+
+/* assign button look (brand) */
+.assign-btn {
+  background: linear-gradient(135deg, var(--brand-a, #3a7bd5), var(--brand-b, #00d2ff));
+  color: var(--primary-contrast, #fff);
+  box-shadow: 0 6px 18px rgba(58,123,213,0.16);
+}
+
+/* hover states */
+.cancel-btn:hover {
+  background: color-mix(in srgb, var(--panel) 85%, black 2%);
+  transform: translateY(-1px);
+}
+
+.assign-btn:hover {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+}
+
+/* Responsive: if viewport is narrow, stack vertically but still equal widths */
+@media (max-width: 520px) {
+  .modal-actions {
+    flex-direction: column;
+  }
+  .cancel-btn,
+  .assign-btn {
+    width: 100%;
+    min-width: unset;
+  }
+}

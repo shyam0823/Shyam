@@ -1,24 +1,39 @@
-/*Customer Appointment Page */
+:root {
+  --bg: #f6fbfb;
+  --surface: #ffffff;
+  --border: #e6efef;
+  --shadow: 0 10px 30px rgba(28, 45, 50, 0.06);
+  --primary-strong: #0f5670;
+  --primary-contrast: #ffffff;
+  --brand-a: #0f7a73;
+  --brand-b: #0f5670;
+  --focus-ring: rgba(15, 86, 112, 0.12);
+  --text: #203736;
+}
+
+/* Page */
 .appointment-page {
   background: var(--bg);
   min-height: 100vh;
-  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-family: "Inter", system-ui;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  padding-top: 40px;
+  padding: 48px 20px;
 }
 
-/* Container */
-.appointment-container { width: 100%; max-width: 900px; padding: 0 24px; }
+/* Wrapper */
+.appointment-container {
+  width: 100%;
+  max-width: 900px;
+}
 
 /* Title */
 .appointment-title {
   text-align: center;
-  font-size: 26px;
-  color: var(--primary-strong);
+  font-size: 28px;
   font-weight: 700;
-  margin-bottom: 24px;
+  color: var(--primary-strong);
+  margin-bottom: 22px;
 }
 
 /* Card */
@@ -26,74 +41,147 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
+  padding: 38px;
   box-shadow: var(--shadow);
-  padding: 40px 45px;
-  transition: box-shadow 0.3s ease, transform 0.2s ease;
-  width: 100%;
+  transition: transform 0.2s ease;
 }
-.appointment-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
 
-/* Fields */
-.appointment-form { display: flex; flex-direction: column; gap: 16px; }
+.appointment-card:hover {
+  transform: translateY(-2px);
+}
 
-.appointment-form input,
-.appointment-form select {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid var(--border);
+/* Grid form */
+.appointment-form {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px 18px;
+}
+
+/* Inputs */
+.appointment-form input {
+  padding: 13px 15px;
   border-radius: 10px;
-  background-color: var(--bg);
-  font-size: 15px;
-  color: var(--text);
+  border: 1px solid var(--border);
+  background-color: #fdfefe;
   outline: none;
-  transition: all 0.25s ease;
+  font-size: 15px;
+  transition: 0.2s ease;
 }
-.appointment-form input:focus,
-.appointment-form select:focus {
-  border-color: var(--primary-strong);
-  box-shadow: 0 0 0 3px var(--focus-ring);
+
+.appointment-form input:focus {
+  border-color: var(--brand-b);
+  box-shadow: 0 6px 18px var(--focus-ring);
+}
+
+/* Grid placements */
+.name {
+  grid-column: span 4;
+}
+
+.email {
+  grid-column: span 8;
+}
+
+.phone {
+  grid-column: span 3;
+}
+
+.specialist {
+  grid-column: span 3;
+}
+
+.date {
+  grid-column: span 3;
+}
+
+.time {
+  grid-column: span 3;
 }
 
 /* Submit button */
-.appointment-form button {
+.btn-submit {
+  grid-column: span 4;
   background: linear-gradient(92deg, var(--brand-a) 0%, var(--brand-b) 100%);
-  color: var(--primary-contrast);
-  font-weight: 600;
+  color: white;
+  padding: 12px 18px;
   border: none;
-  border-radius: 10px;
-  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 700;
   cursor: pointer;
-  font-size: 16px;
-  margin-top: 10px;
-  transition: 0.3s ease;
-  width: 100%;
-  box-shadow: var(--shadow);
+  transition: 0.2s ease;
 }
-.appointment-form button:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+
+.btn-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn-submit:disabled {
+  opacity: 0.6;
+}
 
 /* Toast */
 .toast-message {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
-  padding: 14px 20px;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 16px;
   border-radius: 10px;
   font-weight: 600;
-  font-size: 14px;
-  box-shadow: var(--shadow);
+  color: #fff;
   animation: fadeIn 0.3s ease;
-  z-index: 9999;
 }
-.toast-message.success { background: #00c851; color: #ffffff; }
-.toast-message.error { background: #ff4444; color: #ffffff; }
+
+.toast-message.success {
+  background: #00c851;
+}
+
+.toast-message.error {
+  background: #ff4444;
+}
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-  .appointment-card { padding: 24px 20px; }
-  .appointment-title { font-size: 22px; }
+  .appointment-form {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .name,
+  .email,
+  .btn-submit {
+    grid-column: span 6;
+  }
+
+  .phone,
+  .specialist,
+  .date,
+  .time {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 480px) {
+  .appointment-form {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .name,
+  .email,
+  .phone,
+  .specialist,
+  .date,
+  .time,
+  .btn-submit {
+    grid-column: span 1;
+  }
 }

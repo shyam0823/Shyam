@@ -10,7 +10,7 @@ import bcrypt  # used only to VERIFY legacy $2b$ hashes
 profile_bp = Blueprint("profile", __name__)
 
 # Adjust if your server base/ports differ
-BASE_URL = "https://gia-xosi.onrender.com"
+BASE_URL = "http://127.0.0.1:5000"
 SESSION_GAP_MINUTES = 15
 UPLOAD_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "uploads")
 os.makedirs(UPLOAD_DIR, exist_ok=True)

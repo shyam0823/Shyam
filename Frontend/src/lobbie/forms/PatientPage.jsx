@@ -241,10 +241,10 @@ function PatientPage() {
   // ===== Form preview (unchanged) =====
   const handlePreviewForm = async (formId) => {
     try {
-      const resForm = await fetch(`https://gia-xosi.onrender.com/home/forms/${formId}`);
+      const resForm = await fetch(`http://127.0.0.1:5000/home/forms/${formId}`);
       const formData = await resForm.json();
       const resFields = await fetch(
-        `https://gia-xosi.onrender.com/home/forms/${formId}/fields`
+        `http://127.0.0.1:5000/home/forms/${formId}/fields`
       );
       const fieldsData = await resFields.json();
       setPreviewForm({ ...formData, fields: fieldsData });

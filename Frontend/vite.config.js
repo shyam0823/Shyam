@@ -1,26 +1,25 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+// vite.config.js
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
-// ✅ Vite configuration
 export default defineConfig({
   plugins: [react()],
   server: {
-    host: 'localhost',
+    host: "localhost",
     port: 5174,
-
-    // ✅ Proxy API requests to Flask backend
     proxy: {
-      '/api': {
-        target: 'http://127.0.0.1:5000',  // Flask backend URL (no leading space)
+      // forward /api/* -> http://127.0.0.1:5000/api/*
+      "/api": {
+        target: "http://127.0.0.1:5000",
         changeOrigin: true,
         secure: false,
-        // rewrite is not required because we keep the same path,
-        // but leaving this here is harmless and explicit.
-        rewrite: (path) => path.replace(/^\/api/, '/api'),
+        // <-- DO NOT strip /api. Keep the path exactly as requested.
+        // remove the rewrite line entirely or make it a no-op.
+        // rewrite: (path) => path,  // optional no-op if you prefer explicitness
       },
     },
   },
   build: {
-    outDir: 'dist',
+    outDir: "dist",
   },
-})
+});

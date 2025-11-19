@@ -3,12 +3,15 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./ProfilePage.css";
 import IconAvatar from "../assets/avatars/IconAvatar.svg";
+import SignaturePage from "../lobbie/SignaturePage"; 
 
-const API_BASE = import.meta.env.VITE_API_BASE || "https://gia-xosi.onrender.com/";
+const API_BASE = import.meta.env.VITE_API_BASE || "http://127.0.0.1:5000/";
 
+// NAV now includes "signature" between "security" and "devices"
 const NAV = [
   { key: "overview", label: "Overview" },
   { key: "security", label: "Security info" },
+  { key: "signature", label: "Signature" }, // <-- added
   { key: "devices",  label: "Devices" },
   { key: "password", label: "Change password" },
 ];
@@ -24,6 +27,7 @@ function Toast({ message }) {
 }
 
 /* ---------- Time bars (Instagram-like) ---------- */
+// (unchanged UsageBars component from your original file)
 function UsageBars({ days }) {
   if (!days || !days.length) {
     return (
@@ -137,7 +141,6 @@ export default function ProfilePage() {
     `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m`;
 
   /* ---------- LOCAL DATE HELPERS (fix duplicate Sunday / UTC shift) ---------- */
-  // format a Date as local YYYY-MM-DD (no UTC conversion)
   const toLocalDate = (d) => {
     const y = d.getFullYear();
     const m = String(d.getMonth() + 1).padStart(2, "0");
@@ -145,12 +148,10 @@ export default function ProfilePage() {
     return `${y}-${m}-${day}`;
   };
 
-  // Compute Monday of current week (local time), return local YYYY-MM-DDs
   function getCurrentWeekStartEnd() {
-    const today = new Date(); // local
-    const day = today.getDay(); // 0=Sun, 1=Mon, ..., 6=Sat
-    // We want Monday as start. Compute diff from Monday.
-    const diffToMonday = (day + 6) % 7; // Mon->0, Tue->1, ..., Sun->6
+    const today = new Date();
+    const day = today.getDay();
+    const diffToMonday = (day + 6) % 7;
     const monday = new Date(today);
     monday.setHours(0, 0, 0, 0);
     monday.setDate(today.getDate() - diffToMonday);
@@ -159,12 +160,10 @@ export default function ProfilePage() {
     sunday.setDate(monday.getDate() + 6);
     sunday.setHours(23, 59, 59, 999);
 
-    // return local YYYY-MM-DD strings for API
     return { start: toLocalDate(monday), end: toLocalDate(sunday) };
   }
 
-  // ---------- Avatar version state (cache-bust) ----------
-  // increment this to force browsers to re-request the avatar (avoid 304 cached stale image)
+  // avatar version
   const [avatarVersion, setAvatarVersion] = useState(Date.now());
 
   async function loadAll(initial = true) {
@@ -176,7 +175,6 @@ export default function ProfilePage() {
       }).then((r) => r.json()),
     ]);
     setMe(meRes);
-    // bump avatar version when we load user so avatar gets a fresh query param
     setAvatarVersion(Date.now());
 
     setUsage(usRes);
@@ -196,7 +194,6 @@ export default function ProfilePage() {
     if (rangeType === "today") {
       url += "?days=1";
     } else if (rangeType === "week") {
-      // Force Monday→Sunday window using LOCAL dates
       const { start, end } = getCurrentWeekStartEnd();
       url += `?start=${start}&end=${end}`;
     } else if (rangeType === "month") {
@@ -204,7 +201,6 @@ export default function ProfilePage() {
     } else if (rangeType === "custom" && start && end) {
       url += `?start=${start}&end=${end}`;
     } else if (initial) {
-      // default to this week on first paint if not “today”
       const { start: s, end: e } = getCurrentWeekStartEnd();
       url += `?start=${s}&end=${e}`;
     } else {
@@ -214,21 +210,19 @@ export default function ProfilePage() {
     const dRes = await fetch(url, { headers: authHeader }).then((r) => r.json());
     let rows = dRes.days || [];
 
-    // Normalize to exactly 7 days (Mon→Sun) for week view or initial load
     if (rangeType === "week" || initial) {
       const { start } = getCurrentWeekStartEnd();
       const [y, m, d] = start.split("-").map(Number);
       const mon = new Date(y, m - 1, d);
       mon.setHours(0, 0, 0, 0);
 
-      // Map incoming seconds by date for quick lookup
       const byDate = new Map(rows.map((x) => [x.date, x.seconds || 0]));
 
       const seven = [];
       for (let i = 0; i < 7; i++) {
         const cur = new Date(mon);
         cur.setDate(mon.getDate() + i);
-        const dateStr = toLocalDate(cur); // local date string
+        const dateStr = toLocalDate(cur);
         seven.push({ date: dateStr, seconds: byDate.get(dateStr) || 0 });
       }
       rows = seven;
@@ -245,7 +239,7 @@ export default function ProfilePage() {
     reloadDaily(); // eslint-disable-next-line
   }, [rangeType, start, end]);
 
-  // heartbeat for "Time management" + live refresh
+  // heartbeat
   useEffect(() => {
     if (!authToken) return;
 
@@ -261,18 +255,16 @@ export default function ProfilePage() {
         }).then((r) => r.json());
         setUsage(summary);
 
-        // keep the current range selection
         await reloadDaily(false);
       } catch {
         /* ignore */
       }
     };
 
-    // run once quickly, then every minute
     pingAndRefresh();
     const t = setInterval(pingAndRefresh, 60000);
     return () => clearInterval(t);
-  }, [authToken, rangeType, start, end]); // include deps so it respects selected range
+  }, [authToken, rangeType, start, end]);
 
   // avatar upload
   const onPhotoChange = async (e) => {
@@ -290,35 +282,29 @@ export default function ProfilePage() {
     }).then((r) => r.json());
     setMe(updated);
 
-    // bump avatarVersion to force browser to re-request the image and avoid caching
     setAvatarVersion(Date.now());
 
     setPhotoMsg("Profile picture updated successfully.");
     showToast("Profile picture updated successfully.");
-    // write to localStorage so the topbar (or others) can pick it up
     try {
       const prev = JSON.parse(localStorage.getItem("user") || "{}");
       localStorage.setItem(
         "user",
         JSON.stringify({ ...prev, avatar_url: updated?.avatar_url })
       );
-      // optional: let other tabs/components know
       window.dispatchEvent(new Event("storage"));
     } catch {}
 
     setOverlayOpen(false);
-    // small toast-like timeout (optional for legacy notice)
     setTimeout(() => setPhotoMsg(""), 3500);
   };
 
-  // change password (snake_case keys + reads {success,message})
   const onChangePassword = async (e) => {
     e.preventDefault();
     if (pwSaving) return;
     setPwSaving(true);
     setPwMsg("");
 
-    // 🔧 Keep a stable reference to the form (React pools events)
     const form = e.currentTarget;
 
     try {
@@ -340,8 +326,7 @@ export default function ProfilePage() {
       try { out = raw ? JSON.parse(raw) : {}; } catch {}
 
       if (res.ok) {
-        // ✅ success
-        form.reset();                          // ← use the saved form ref
+        form.reset();
         if (confRef.current) confRef.current.value = "";
         setPwMsg("");
         setPwModalOpen(false);
@@ -355,14 +340,12 @@ export default function ProfilePage() {
       setPwMsg(msg);
     } catch (err) {
       console.error("Change password failed:", err);
-      // Show the real error if present; otherwise the generic text
       setPwMsg(err?.message || "Network error. Please try again.");
     } finally {
       setPwSaving(false);
     }
   };
 
-  // email 2FA
   const sendMfaEmail = async () => {
     setMfaMsg("Sending code…");
     const res = await fetch(`${API_BASE}/api/mfa/email/send`, {
@@ -396,7 +379,6 @@ export default function ProfilePage() {
 
   const lastSession = sessions?.[0];
 
-  // helper: eye hover → show password (confirm field only)
   const makeHoverHandlers = (ref) => ({
     onMouseEnter: () => {
       if (ref.current) ref.current.type = "text";
@@ -411,7 +393,6 @@ export default function ProfilePage() {
     setPwModalOpen(true);
   };
 
-  // build avatar src with cache-bust version param
   const avatarSrc = me?.avatar_url
     ? `${me.avatar_url}${me.avatar_url.includes("?") ? "&" : "?"}v=${avatarVersion}`
     : IconAvatar;
@@ -599,7 +580,7 @@ export default function ProfilePage() {
                 onClick={() => {
                   setPwModalOpen(false);
                   setPwMsg("");
-                  setActive("overview"); // also route back to Overview
+                  setActive("overview");
                 }}
                 aria-label="Close"
                 title="Close"
@@ -645,7 +626,6 @@ export default function ProfilePage() {
                     minLength={6}
                     placeholder="Re-enter new password"
                   />
-                  {/* Transparent eye icon (no background), shows on hover */}
                   <span
                     className="eye-icon"
                     {...makeHoverHandlers(confRef)}
@@ -678,7 +658,7 @@ export default function ProfilePage() {
                   onClick={() => {
                     setPwModalOpen(false);
                     setPwMsg("");
-                    setActive("overview"); // go back to Overview on Cancel
+                    setActive("overview");
                   }}
                 >
                   Cancel
@@ -827,6 +807,17 @@ export default function ProfilePage() {
                 </button>
               </div>
             </div>
+          </section>
+        )}
+
+        {/* Signature tab section (renders SignaturePage component) */}
+        {active === "signature" && (
+          <section className="card">
+            <h2>Signature</h2>
+            {/* Render the Signature UI here. SignaturePage returns the signature UI used earlier.
+                If SignaturePage is a full-page component you may want to extract just the signature widget
+                into a smaller component and render it here instead. For now we render it directly. */}
+            <SignaturePage />
           </section>
         )}
 

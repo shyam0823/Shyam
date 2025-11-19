@@ -5,6 +5,7 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import datetime
+from flask import Blueprint, request, jsonify, current_app, redirect
 import datetime as dtmod
 import random, smtplib, ssl
 import os
@@ -1001,31 +1002,83 @@ Open here: {qr_url}
         "delivery_method": delivery,
         "recipients": updated_recipients
     })
-
-@homepage_bp.route("/fill-form/<string:token>", methods=["GET"])
+@homepage_bp.route("/fill-form/<token>", methods=["GET"])
 def fill_form_qr(token):
+    """
+    Accept token like "<pid>-<uuid>" and redirect to frontend form-editor route.
+
+    Behavior:
+      - If FRONTEND_URL env var is set (e.g. http://127.0.0.1:5173), redirect there.
+      - Otherwise do a relative redirect so Flask can serve the SPA if it's hosting the static build.
+    """
     try:
-        parts = token.split("-")
-        if len(parts) < 3:
-            return "Invalid token", 400
+        current_app.logger.info("fill_form_qr: token received -> %s", token)
 
-        patient_id = parts[0]
-        form_ids = parts[1]
-
-        rows = fetch_all(
-            "SELECT 1 FROM form_status WHERE patient_id = %s AND qr = %s",
-            (patient_id, token),
-        )
-        if not rows:
+        if not token or "-" not in token:
+            current_app.logger.info("fill_form_qr: invalid token format: %s", token)
             return "Form not assigned or invalid link", 404
 
-        first_form_id = form_ids.split(",")[0]
+        pid_part, token_part = token.split("-", 1)
+        try:
+            pid = int(pid_part)
+        except Exception:
+            current_app.logger.info("fill_form_qr: pid not integer: %s", pid_part)
+            return "Form not assigned or invalid link", 404
 
-        return redirect(f"https://gianewfrontend.onrender.com/form-editor/{first_form_id}?patient={patient_id}&forms={form_ids}")
+        rows = fetch_all(
+            "SELECT token, form_ids, expires_at FROM patient_form_links WHERE patient_id=%s AND token=%s LIMIT 1",
+            (pid, token_part),
+        )
+        if not rows:
+            current_app.logger.info("fill_form_qr: token not found for pid=%s token=%s", pid, token_part)
+            return "Form not assigned or invalid link", 404
+
+        row = rows[0] if isinstance(rows[0], dict) else None
+        form_ids_csv = row.get("form_ids") if row else (rows[0][1] if len(rows[0]) > 1 else None)
+        expires_at = row.get("expires_at") if row else (rows[0][2] if len(rows[0]) > 2 else None)
+
+        if expires_at:
+            try:
+                if isinstance(expires_at, datetime.datetime):
+                    if datetime.datetime.utcnow() > expires_at:
+                        current_app.logger.info("fill_form_qr: token expired for pid=%s token=%s", pid, token_part)
+                        return "Link expired", 410
+                else:
+                    expires_dt = datetime.datetime.fromisoformat(str(expires_at))
+                    if datetime.datetime.utcnow() > expires_dt:
+                        current_app.logger.info("fill_form_qr: token expired (parsed) for pid=%s token=%s", pid, token_part)
+                        return "Link expired", 410
+            except Exception:
+                current_app.logger.debug("fill_form_qr: couldn't parse expires_at: %s", expires_at)
+
+        if not form_ids_csv:
+            current_app.logger.info("fill_form_qr: no form_ids for pid=%s token=%s", pid, token_part)
+            return "Form not assigned or invalid link", 404
+
+        form_ids = [s.strip() for s in str(form_ids_csv).split(",") if s.strip()]
+        if not form_ids:
+            return "Form not assigned or invalid link", 404
+
+        first_form_id = form_ids[0]
+        frontend_path = f"/form-editor/{first_form_id}?patient={pid}&forms={','.join(form_ids)}"
+
+        # Prefer explicit FRONTEND_URL if provided (useful during local dev: e.g. http://127.0.0.1:5173)
+        frontend_url = os.environ.get("FRONTEND_URL")
+        if frontend_url:
+            # ensure no trailing slash duplication
+            frontend_url = frontend_url.rstrip("/")
+            target = f"{frontend_url}{frontend_path}"
+            current_app.logger.info("fill_form_qr: redirecting to external frontend %s", target)
+            return redirect(target, code=302)
+
+        # Fallback: relative redirect — works if Flask serves the built SPA at app.static_folder
+        current_app.logger.info("fill_form_qr: redirecting to frontend_path=%s", frontend_path)
+        return redirect(frontend_path, code=302)
+
     except Exception as e:
-        traceback.print_exc()
-        return f"Error: {str(e)}", 500
-
+        current_app.logger.exception("fill_form_qr error: %s", str(e))
+        return "Internal server error", 500
+    
 @homepage_bp.route("/home/forms/<int:form_id>/fields", methods=["GET"])
 def get_form_fields(form_id):
     rows = fetch_all(

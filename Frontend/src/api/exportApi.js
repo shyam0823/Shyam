@@ -3,7 +3,7 @@
 // Prefer env var when present; fallback to localhost Flask
 const API_BASE =
   (typeof import.meta !== "undefined" && import.meta.env?.VITE_API_BASE) ||
-  "https://gia-xosi.onrender.com";
+  "http://127.0.0.1:5000";
 
 const BASE = `${API_BASE.replace(/\/+$/, "")}/api/exports`;
 

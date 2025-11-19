@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_BASE_URL = "https://gia-xosi.onrender.com/";
+const API_BASE_URL = "http://127.0.0.1:5000/";
  // adjust if backend runs elsewhere
 
 // Create new user

@@ -3733,3 +3733,1267 @@ Traceback (most recent call last):
     raise RuntimeError(
 RuntimeError: You must call `@jwt_required()` or `verify_jwt_in_request()` before using this method
  [in C:\Users\Shyam\Pavan\newproject\app\routes\profile.py:575]
+2025-11-18 12:19:46,913 [ERROR] - list_all_practitioners failed: current transaction is aborted, commands ignored until end of transaction block
+ [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_practitioners_bp.py:64]
+2025-11-18 15:33:16,480 [ERROR] - get_overdue_forms failed: column fs.completion does not exist
+LINE 19:                 COALESCE(fs.completion, 0) AS completion
+                                  ^
+ [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\forms_manage_bp.py:107]
+2025-11-18 16:40:21,550 [ERROR] - generate_link error [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\api_patient.py:113]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\api_patient.py", line 100, in generate_link
+    form_ids_csv = ",".join(str(int(f)) for f in form_ids)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\api_patient.py", line 100, in <genexpr>
+    form_ids_csv = ",".join(str(int(f)) for f in form_ids)
+                                ^^^^^^
+ValueError: invalid literal for int() with base 10: 'form_id'
+2025-11-18 16:45:13,586 [ERROR] - generate_link error [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\api_patient.py:113]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\api_patient.py", line 100, in generate_link
+    form_ids_csv = ",".join(str(int(f)) for f in form_ids)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\api_patient.py", line 100, in <genexpr>
+    form_ids_csv = ",".join(str(int(f)) for f in form_ids)
+                                ^^^^^^
+ValueError: invalid literal for int() with base 10: 'form_id'
+2025-11-18 16:55:00,456 [ERROR] - generate_link error [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py:81]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py", line 20, in generate_link
+    rows = fetch_all(
+           ^^^^^^^^^
+NameError: name 'fetch_all' is not defined
+2025-11-18 17:55:45,633 [ERROR] - resend email failed: SENDER_EMAIL or SENDER_PASSWORD not configured in environment [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py:363]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py", line 326, in resend
+    raise RuntimeError("SENDER_EMAIL or SENDER_PASSWORD not configured in environment")
+RuntimeError: SENDER_EMAIL or SENDER_PASSWORD not configured in environment
+2025-11-18 17:56:03,025 [ERROR] - resend email failed: SENDER_EMAIL or SENDER_PASSWORD not configured in environment [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py:363]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py", line 326, in resend
+    raise RuntimeError("SENDER_EMAIL or SENDER_PASSWORD not configured in environment")
+RuntimeError: SENDER_EMAIL or SENDER_PASSWORD not configured in environment
+2025-11-18 17:56:06,789 [ERROR] - resend email failed: SENDER_EMAIL or SENDER_PASSWORD not configured in environment [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py:363]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py", line 326, in resend
+    raise RuntimeError("SENDER_EMAIL or SENDER_PASSWORD not configured in environment")
+RuntimeError: SENDER_EMAIL or SENDER_PASSWORD not configured in environment
+2025-11-18 17:58:14,943 [ERROR] - resend email failed: SENDER_EMAIL or SENDER_PASSWORD not configured in environment [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py:363]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py", line 326, in resend
+    raise RuntimeError("SENDER_EMAIL or SENDER_PASSWORD not configured in environment")
+RuntimeError: SENDER_EMAIL or SENDER_PASSWORD not configured in environment
+2025-11-18 18:01:34,788 [ERROR] - resend email failed: SENDER_EMAIL or SENDER_PASSWORD not configured in environment [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py:363]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py", line 326, in resend
+    raise RuntimeError("SENDER_EMAIL or SENDER_PASSWORD not configured in environment")
+RuntimeError: SENDER_EMAIL or SENDER_PASSWORD not configured in environment
+2025-11-18 18:14:58,753 [ERROR] - resend email failed: SENDER_EMAIL or SENDER_PASSWORD not configured in environment [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py:363]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py", line 326, in resend
+    raise RuntimeError("SENDER_EMAIL or SENDER_PASSWORD not configured in environment")
+RuntimeError: SENDER_EMAIL or SENDER_PASSWORD not configured in environment
+2025-11-18 18:19:00,004 [ERROR] - resend email failed: SENDER_EMAIL or SENDER_PASSWORD not configured in environment [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py:363]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py", line 326, in resend
+    raise RuntimeError("SENDER_EMAIL or SENDER_PASSWORD not configured in environment")
+RuntimeError: SENDER_EMAIL or SENDER_PASSWORD not configured in environment
+2025-11-19 10:27:26,398 [ERROR] - resend email failed: SENDER_EMAIL or SENDER_PASSWORD not configured in environment [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py:363]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py", line 326, in resend
+    raise RuntimeError("SENDER_EMAIL or SENDER_PASSWORD not configured in environment")
+RuntimeError: SENDER_EMAIL or SENDER_PASSWORD not configured in environment
+2025-11-19 10:37:35,172 [ERROR] - resend email failed: SENDER_EMAIL or SENDER_PASSWORD not configured in environment [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py:363]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py", line 326, in resend
+    raise RuntimeError("SENDER_EMAIL or SENDER_PASSWORD not configured in environment")
+RuntimeError: SENDER_EMAIL or SENDER_PASSWORD not configured in environment
+2025-11-19 10:38:43,379 [ERROR] - resend email failed: SENDER_EMAIL or SENDER_PASSWORD not configured in environment [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py:363]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py", line 326, in resend
+    raise RuntimeError("SENDER_EMAIL or SENDER_PASSWORD not configured in environment")
+RuntimeError: SENDER_EMAIL or SENDER_PASSWORD not configured in environment
+2025-11-19 10:45:15,561 [ERROR] - resend email failed: SENDER_EMAIL or SENDER_PASSWORD not configured in environment [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py:363]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py", line 326, in resend
+    raise RuntimeError("SENDER_EMAIL or SENDER_PASSWORD not configured in environment")
+RuntimeError: SENDER_EMAIL or SENDER_PASSWORD not configured in environment
+2025-11-19 10:53:04,751 [ERROR] - resend email failed: SENDER_EMAIL or SENDER_PASSWORD not configured in environment [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py:363]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py", line 326, in resend
+    current_app.logger.warning("resend: delivery includes email but patient has no email (pid=%s)", pid)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: SENDER_EMAIL or SENDER_PASSWORD not configured in environment
+2025-11-19 10:53:58,313 [ERROR] - resend email failed: SENDER_EMAIL or SENDER_PASSWORD not configured in environment [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py:335]
+2025-11-19 10:54:01,103 [ERROR] - resend email failed: SENDER_EMAIL or SENDER_PASSWORD not configured in environment [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py:335]
+2025-11-19 10:56:12,216 [ERROR] - resend email failed: SENDER_EMAIL or SENDER_PASSWORD not configured in environment [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py:335]
+2025-11-19 11:00:41,746 [ERROR] - resend email failed: SENDER_EMAIL or SENDER_PASSWORD not configured in environment [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py:335]
+2025-11-19 12:04:11,403 [ERROR] - update_patient_location error: column "location_id" does not exist
+LINE 1: ...ts SET location_id = 8 WHERE id = 3 RETURNING id, location_i...
+                                                             ^
+ [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py:521]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\patient_actions.py", line 501, in update_patient_location
+    cur.execute(
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.UndefinedColumn: column "location_id" does not exist
+LINE 1: ...ts SET location_id = 8 WHERE id = 3 RETURNING id, location_i...
+                                                             ^
+
+2025-11-19 16:16:07,955 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:16:07,966 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:16:22,811 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:16:22,916 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:16:23,893 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:16:23,922 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:17:24,636 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:18:24,537 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:19:24,689 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:20:22,604 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:20:24,531 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:20:29,757 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:21:24,593 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:21:26,862 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:22:02,036 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:22:09,416 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:22:20,857 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:22:24,525 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:22:28,306 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:23:24,635 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:24:57,613 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:25:57,990 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:26:57,561 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:27:57,567 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:28:57,856 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:29:25,849 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:29:25,920 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:30:24,712 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:31:43,725 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:31:43,733 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:31:46,415 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:31:46,565 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:32:14,854 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:32:46,516 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:33:01,090 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:33:33,381 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:33:46,395 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:34:46,567 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:35:21,720 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:35:46,730 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:36:45,925 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:36:46,625 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:36:46,739 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:36:47,026 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:36:51,907 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:36:52,134 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:37:52,711 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:38:52,713 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:39:52,567 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:40:47,693 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:40:50,306 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:40:50,516 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:40:51,090 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:40:51,153 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:41:22,723 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:41:50,961 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:42:51,081 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:43:50,985 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:44:50,997 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:45:23,183 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:45:23,278 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:45:24,776 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:45:24,915 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:46:07,091 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:46:07,092 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:46:08,415 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:46:08,466 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:47:08,637 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:47:21,190 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:47:23,512 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:47:23,516 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:47:23,962 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:47:24,036 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:48:24,529 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:48:31,908 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:48:33,012 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+
+2025-11-19 16:48:33,021 [ERROR] - usage_ping failed: ForeignKeyViolation('insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"\nDETAIL:  Key (user_id)=(8) is not present in table "users".\n') [in C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py:495]
+Traceback (most recent call last):
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 456, in usage_ping
+    _exec_commit(
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\routes\profile.py", line 48, in _exec_commit
+    return execute_query(sql, params, commit=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shyam\New\GIA Homecare Services\Backend\app\database.py", line 81, in execute_query
+    cur.execute(sql, params)
+  File "C:\Users\Shyam\AppData\Local\Programs\Python\Python311\Lib\site-packages\psycopg2\extras.py", line 236, in execute
+    return super().execute(query, vars)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.errors.ForeignKeyViolation: insert or update on table "session_logs" violates foreign key constraint "session_logs_user_id_fkey"
+DETAIL:  Key (user_id)=(8) is not present in table "users".
+

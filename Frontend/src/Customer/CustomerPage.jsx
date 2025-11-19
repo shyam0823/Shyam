@@ -1,12 +1,15 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+import { api } from "../api/api"; // centralized axios with auth interceptor
 import { fetchPatientById } from "../api/PatientApi.js";
 import "./CustomerPage.css";
 
 /* ---------------- helpers ---------------- */
 const getToken = () =>
-  localStorage.getItem("token") || localStorage.getItem("access_token") || "";
+  localStorage.getItem("auth_token") ||
+  localStorage.getItem("token") ||
+  localStorage.getItem("access_token") ||
+  "";
 
 const getUser = () => {
   try {
@@ -136,23 +139,36 @@ export default function CustomerPage() {
 
   /* ---------------- Assigned forms (for dashboard summary) ---------------- */
   useEffect(() => {
-    const source = axios.CancelToken.source();
+    let mounted = true;
     setFormsLoading(true);
 
-    axios
-      .get(`/home/patient_forms/${patientId}`, {
-        headers: { Authorization: `Bearer ${token}` },
-        cancelToken: source.token,
-      })
-      .then((res) => setForms(Array.isArray(res.data) ? res.data : []))
-      .catch((err) => {
-        console.error("Load patient forms failed:", err);
-        setForms([]);
-      })
-      .finally(() => setFormsLoading(false));
+    (async () => {
+      try {
+        // <<-- CHANGED: call the endpoint that returns form_status-based assignments
+        const res = await api.get(`/api/home/patient_forms/${patientId}`);
 
-    return () => source.cancel();
-  }, [patientId, token]);
+
+        // DEBUG: show what backend returned (paste this if still empty)
+        console.log("DEBUG: /home/patient_forms payload:", res?.data);
+
+        if (!mounted) return;
+        setForms(Array.isArray(res?.data) ? res.data : []);
+      } catch (err) {
+        // ignore cancellation-like errors (shouldn't occur with this pattern)
+        console.error(
+          "Load patient forms failed:",
+          err?.response?.data || err?.message || err
+        );
+        if (mounted) setForms([]);
+      } finally {
+        if (mounted) setFormsLoading(false);
+      }
+    })();
+
+    return () => {
+      mounted = false;
+    };
+  }, [patientId]);
 
   // forms KPIs + next due
   const formsAssigned = forms.length;
@@ -192,33 +208,34 @@ export default function CustomerPage() {
 
   /* ---------------- Next appointment (booked) ---------------- */
   useEffect(() => {
-    const source = axios.CancelToken.source();
+    let mounted = true;
     setApptLoading(true);
 
-    // Prefer email; fall back to name if email missing
-    const email =
-      user?.email || user?.Email || user?.username || "";
-    const name =
-      (!email &&
-        (user?.full_name ||
-          [user?.first_name, user?.last_name].filter(Boolean).join(" ") ||
-          user?.name)) ||
-      "";
-    const phone = (!email && !name && (user?.phone || user?.Phone)) || "";
+    (async () => {
+      try {
+        // Prefer email; fall back to name if email missing
+        const email =
+          user?.email || user?.Email || user?.username || "";
+        const name =
+          (!email &&
+            (user?.full_name ||
+              [user?.first_name, user?.last_name].filter(Boolean).join(" ") ||
+              user?.name)) ||
+          "";
+        const phone = (!email && !name && (user?.phone || user?.Phone)) || "";
 
-    axios
-      .get(`/appointment`, {
-        headers: { Authorization: `Bearer ${token}` },
-        cancelToken: source.token,
-        params: {
-          email: email || undefined,
-          name: name || undefined,
-          phone: phone || undefined,
-          upcoming: 1,
-        },
-      })
-      .then(({ data }) => {
-        const arr = Array.isArray(data) ? data : [];
+        const res = await api.get("/appointment", {
+          params: {
+            email: email || undefined,
+            name: name || undefined,
+            phone: phone || undefined,
+            upcoming: 1,
+          },
+        });
+
+        if (!mounted) return;
+        const arr = Array.isArray(res?.data) ? res.data : [];
+
         if (!arr.length) {
           setNextAppt(null);
           return;
@@ -245,14 +262,17 @@ export default function CustomerPage() {
             .sort((a, b) => a.dt - b.dt)[0] || null;
 
         setNextAppt(next);
-      })
-      .catch((err) => {
-        console.error("Failed to fetch appointments:", err);
-        setNextAppt(null);
-      })
-      .finally(() => setApptLoading(false));
+      } catch (err) {
+        console.error("Failed to fetch appointments:", err?.response?.data || err?.message || err);
+        if (mounted) setNextAppt(null);
+      } finally {
+        if (mounted) setApptLoading(false);
+      }
+    })();
 
-    return () => source.cancel();
+    return () => {
+      mounted = false;
+    };
   }, [token, user]);
 
   return (
@@ -279,9 +299,6 @@ export default function CustomerPage() {
               </div>
 
               <div className="row">
-                {/* <Link className="btn" to="/customer/appointment">
-                 View / Manage
-                </Link>*/}
                 <button
                   className="btn outline"
                   onClick={() => navigate("/customer/appointment")}
@@ -353,14 +370,6 @@ export default function CustomerPage() {
               >
                 Open Assigned Forms
               </button>
-             {/* <a
-                className="btn outline"
-                href="/forms-list"
-                target="_blank"
-                rel="noreferrer"
-              >
-                View All (Read-Only)
-              </a>*/}
             </div>
           </div>
         </div>

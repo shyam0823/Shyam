@@ -6,7 +6,7 @@ import axios from "axios";
  * - Change baseURL if your backend path changes.
  */
 const api = axios.create({
-  baseURL: "https://gia-xosi.onrender.com",
+  baseURL: "http://127.0.0.1:5000",
   timeout: 15000,
 });
 

@@ -53,6 +53,7 @@
   color: var(--text);
   margin: 5px 0 10px 8px;
   letter-spacing: -0.5px;
+  
 }
 
 /* ---------------- Signature Box ---------------- */
@@ -239,4 +240,41 @@
     width: 100%;
     height: 180px;
   }
+}
+.signature-wrapper {
+  max-width: 500px;      /* Controls width */
+  width:0%;
+  margin: 0 auto;        /* Center horizontally */
+}
+
+.sig-box {
+  background: white;
+  padding: 10px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  text-align: center;
+  max-width: 600px;      /* Reduce box width */
+  margin: 0 auto;        /* Keep centered */
+}
+/* Wrapper that fits inside ProfilePage card */
+.signature-embed {
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* Signature card box */
+.sig-box {
+  background: #fff;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+  text-align: center;
+  width: 100%;
+  margin: 20px auto;
+}
+
+/* Center the signature image */
+.sig-image {
+  max-width: 100%;
+  height: auto;
 }

@@ -4,7 +4,7 @@ import Papa from "papaparse";
 import "./Data.css";
 
 // Use API under /api/data so it doesn't collide with file-serving /uploads/*
-const API_BASE = "https://gia-xosi.onrender.com/api/data";
+const API_BASE = "http://127.0.0.1:5000/api/data";
 
 // Fetch JSON safely (helpful errors if backend returns HTML or non-JSON)
 async function jsonFetch(path, opts = {}) {

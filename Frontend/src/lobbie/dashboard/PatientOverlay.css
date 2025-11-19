@@ -1,0 +1,174 @@
+/* PatientOverlay.css */
+.patient-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 24, 32, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 12000;
+  padding: 20px;
+}
+
+.patient-overlay-card {
+  width: 720px;
+  max-width: calc(100% - 40px);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.patient-overlay-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  border-bottom: 1px solid #f0f3f7;
+}
+
+.patient-name {
+  margin: 0 0 6px 0;
+  font-size: 20px;
+}
+
+.patient-meta {
+  color: #556;
+  font-size: 13px;
+}
+
+.patient-overlay-body {
+  padding: 16px 20px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.forms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.forms-list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fbfdff;
+  border: 1px solid #eef3f7;
+}
+
+.forms-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-title {
+  font-weight: 600;
+}
+
+.form-sub {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.forms-right {
+  text-align: right;
+  min-width: 140px;
+}
+
+.form-due {
+  font-size: 13px;
+}
+
+.form-comp {
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.empty-forms {
+  color: #667085;
+  padding: 20px 0;
+}
+
+.patient-overlay-footer {
+  padding: 12px 20px;
+  border-top: 1px solid #f0f3f7;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+/* --- Bootstrap 5 "btn-close" (often uses an SVG) --- */
+.btn-close {
+  background-image: none !important;   /* remove svg */
+  background-color: transparent !important;
+  border: none !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0.25rem 0.5rem !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+/* place the X with ::before so we don't rely on existing inner text */
+.btn-close::before {
+  content: "✕";                        /* uses a nice multipurpose X */
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--text, #0f172a) !important;
+  display: inline-block;
+  transform: none;
+  opacity: 1 !important;
+}
+
+/* --- Generic/alternate close selectors (pick any that match your markup) --- */
+button.close,
+.close-btn,
+.modal-close,
+.popup-close,
+.action-close {
+  background: none !important;
+  border: none !important;
+  padding: 0.2rem 0.5rem !important;
+  font-size: 1rem !important;
+  color: var(--text, #0f172a) !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+/* insert X for those alternate selectors */
+button.close::before,
+.close-btn::before,
+.modal-close::before,
+.popup-close::before,
+.action-close::before {
+  content: "✕" !important;
+  font-size: 1rem !important;
+  line-height: 1 !important;
+  color: var(--text, #0f172a) !important;
+}
+
+/* Hide any background images or <img> icons that may still show */
+.btn-close img,
+button.close img,
+.close-btn img,
+.btn-close svg,
+button.close svg { display: none !important; }
+
+/* make clickable area comfortable */
+.btn-close, button.close, .close-btn {
+  cursor: pointer !important;
+  border-radius: 6px !important;
+}
+
+/* Optional: give it a subtle hover */
+.btn-close:hover::before,
+button.close:hover::before,
+.close-btn:hover::before {
+  transform: scale(1.05);
+}
